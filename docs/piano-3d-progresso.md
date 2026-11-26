@@ -39,3 +39,9 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   senza righe malformate o doppie; nessun errore trovato. Nessun nuovo codice aggiunto finché
   il workflow non può verificarlo. Prossimo passo appena Actions è attivo: avviare il workflow
   su `autocad-it`, correggere se rosso, poi COPYTOLAYER / LAYPREV / LAYWALK (richiesta 5).
+- 26/11/2026: PC dell'utente acceso, **GitHub Actions ancora disattivato** (stessa risposta
+  all'avvio manuale). Ultima esecuzione verde resta la n. 21 del 22/10 (commit `9894f2e`); le
+  modifiche dal 12/11 restano non compilate. Nessun nuovo codice: senza compilazione ogni riga
+  in più aumenta il rischio di un workflow rosso difficile da correggere. Chiesto di nuovo
+  all'utente di riattivare Actions (Settings → Actions → General → "Allow all actions and
+  reusable workflows" → Save; se il pulsante manca, controllare Billing/limiti dell'account).
