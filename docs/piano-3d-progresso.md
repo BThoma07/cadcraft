@@ -45,3 +45,12 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   in più aumenta il rischio di un workflow rosso difficile da correggere. Chiesto di nuovo
   all'utente di riattivare Actions (Settings → Actions → General → "Allow all actions and
   reusable workflows" → Save; se il pulsante manca, controllare Billing/limiti dell'account).
+- 30/11/2026: PC raggiungibile ma **schermo bloccato** (LockApp attivo) e **CADCraft non
+  installata** in "C:\Program Files\CADCraft" (né l'originale né l'edizione italiana): nessun
+  confronto dal vivo possibile. **GitHub Actions ancora disattivato** (avvio manuale: "Actions
+  has been disabled for this repository"); ultima Release resta it-21 del 22/10. Nessun nuovo
+  codice, per lo stesso motivo del 17 e 26/11. Ricontrollata la catena di presentazione per la
+  richiesta 1 (mirino disegnato dall'app con cursore di sistema nascosto, `canvas.rs`; vsync
+  spento e latenza 1 fotogramma, `apps/cadcraft/src/main.rs`): nulla da aggiungere finché
+  l'utente non prova it-21 sul suo PC. Da fare appena Actions torna attivo: workflow verde sulle
+  modifiche del 12/11, poi COPYTOLAYER / LAYPREV / LAYWALK (richiesta 5).
