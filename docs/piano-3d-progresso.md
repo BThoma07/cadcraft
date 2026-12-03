@@ -54,3 +54,13 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   spento e latenza 1 fotogramma, `apps/cadcraft/src/main.rs`): nulla da aggiungere finché
   l'utente non prova it-21 sul suo PC. Da fare appena Actions torna attivo: workflow verde sulle
   modifiche del 12/11, poi COPYTOLAYER / LAYPREV / LAYWALK (richiesta 5).
+- 03/12/2026: PC raggiungibile ma **schermo di nuovo bloccato** (LockApp attivo), CADCraft
+  ancora **non installata** sul PC (nell'elenco app c'è solo AutoCAD 2025). **GitHub Actions
+  ancora disattivato** (avvio manuale: "Actions has been disabled for this repository");
+  ultima esecuzione verde resta quella del 22/10 (`9894f2e`). Nessun nuovo codice, stesso
+  motivo delle volte precedenti: senza compilazione (crates.io bloccato nel cloud) ogni
+  modifica rischia un workflow rosso. Controllato quali comandi layer esistono già
+  (`crates/engine/src/cmd/layer.rs`: LAYMCH, LAYCUR, LAYISO/LAYUNISO, LAYFRZ, LAYOFF,
+  LAYLCK/LAYULK, LAYON, LAYTHW, LAYMRG, LAYDEL con alias italiani in `italiano.rs`); per la
+  richiesta 5 mancano ancora COPYTOLAYER, LAYPREV, LAYWALK. Richiesto di nuovo all'utente di
+  riattivare Actions.
