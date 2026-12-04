@@ -64,3 +64,9 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   LAYLCK/LAYULK, LAYON, LAYTHW, LAYMRG, LAYDEL con alias italiani in `italiano.rs`); per la
   richiesta 5 mancano ancora COPYTOLAYER, LAYPREV, LAYWALK. Richiesto di nuovo all'utente di
   riattivare Actions.
+- 04/12/2026: PC raggiungibile; CADCraft ancora **non installata** (nell'elenco app c'è solo
+  AutoCAD 2025). **GitHub Actions ancora disattivato** (avvio manuale del workflow: "Actions
+  has been disabled for this repository"); ultima esecuzione verde resta quella del 22/10
+  (`9894f2e`). Nessun nuovo codice, stesso motivo delle volte precedenti (nel cloud non si
+  compila: crates.io bloccato). Chiesto di nuovo all'utente di riattivare Actions; appena
+  attivo: workflow verde sulle modifiche del 12/11, poi COPYTOLAYER / LAYPREV / LAYWALK.
