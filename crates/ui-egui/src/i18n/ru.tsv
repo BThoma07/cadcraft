@@ -1009,3 +1009,5 @@
 	Not a number or distance: {text}	Не число и не расстояние: {text}
 	Query Texts	Запрос текстов
 	Analyze Shapes	Анализ фигур
+	Copy Objects to New Layer	Копировать объекты на новый слой
+	Previous Layer Mode	Режим предыдущего слоя

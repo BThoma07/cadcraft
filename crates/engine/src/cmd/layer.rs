@@ -54,6 +54,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("layon", "Turn All Layers On", |s, _| all_layers(s, |l| l.on = true)),
         CommandSpec::new("laythw", "Thaw All Layers", |s, _| all_layers(s, |l| l.frozen = false)),
         CommandSpec::new("layerp", "Previous Layer", run_layerp).menu(&["Format", "Layer Tools", "Previous Layer"]),
+        CommandSpec::new("layerpmode", "Previous Layer Mode", run_layerpmode)
+            .params("{on?: bool | \"ON\" | \"OFF\"} (LAYERP tracking; default on)")
+            .interactive(|_| Ok(Box::new(LayerPMode))),
         CommandSpec::new("layerstate.save", "Save Layer State", run_state_save).menu(&["Format", "Layer States Manager..."]).params("{name}"),
         CommandSpec::new("layerstate.restore", "Restore Layer State", run_state_restore).params("{name}"),
         CommandSpec::new("layerstate.list", "List Layer States", run_state_list).params("{} → states").noundo(),
@@ -239,6 +242,7 @@ fn run_set(s: &mut Session, p: &Value) -> Result<Value> {
         }
     }
     let d = s.doc_mut()?;
+    prev_push(d);
     let l = d.layer_mut(&old).ok_or_else(|| bad("layer.set", format!("no layer `{name}`")))?;
     *l = updated;
     if let Some(nn) = new_name {
@@ -278,17 +282,125 @@ fn run_current(s: &mut Session, p: &Value) -> Result<Value> {
     ok()
 }
 
+/// Most layer changes LAYERP remembers.
+const MAX_LAYERP: usize = 20;
+
+/// One remembered layer setting for LAYERP: every layer's properties and the current layer.
+#[derive(serde::Serialize, serde::Deserialize)]
+struct LayerSnap {
+    layers: Vec<Layer>,
+    #[serde(default)]
+    clayer: String,
+}
+
+/// The LAYERP history, oldest first. An older drawing stored a single bare layer list.
+fn prev_stack(d: &cadcraft_doc::Drawing) -> Vec<LayerSnap> {
+    let raw = d.header.str("CADCRAFT_LAYERP", "");
+    if raw.is_empty() {
+        return Vec::new();
+    }
+    if let Ok(v) = serde_json::from_str::<Vec<LayerSnap>>(&raw) {
+        return v;
+    }
+    match serde_json::from_str::<Vec<Layer>>(&raw) {
+        Ok(layers) => vec![LayerSnap { layers, clayer: String::new() }],
+        Err(_) => Vec::new(),
+    }
+}
+
+/// LAYERPMODE: whether layer changes are tracked for LAYERP (on unless turned off).
+fn layerp_tracking(d: &cadcraft_doc::Drawing) -> bool {
+    d.header.str("CADCRAFT_LAYERPMODE", "1") != "0"
+}
+
+/// Remember the layer settings before a change, for LAYERP.
 fn prev_push(d: &mut cadcraft_doc::Drawing) {
-    let snap = serde_json::to_string(&d.layers).unwrap_or_default();
+    if !layerp_tracking(d) {
+        return;
+    }
+    let mut stack = prev_stack(d);
+    stack.push(LayerSnap { layers: d.layers.clone(), clayer: d.header.str("CLAYER", "0") });
+    if stack.len() > MAX_LAYERP {
+        let extra = stack.len() - MAX_LAYERP;
+        stack.drain(..extra);
+    }
+    let snap = serde_json::to_string(&stack).unwrap_or_default();
     d.header.set_str("CADCRAFT_LAYERP", &snap);
 }
 
+/// LAYERP: undo the last change to layer settings (on, frozen, locked, colour, linetype…, and
+/// the current layer). As in the reference program it doesn't remove new layers, bring back
+/// deleted ones or undo renames: layers are matched by name and the others are left alone.
 fn run_layerp(s: &mut Session, _p: &Value) -> Result<Value> {
     let d = s.doc_mut()?;
-    let snap = d.header.str("CADCRAFT_LAYERP", "");
-    let layers: Vec<Layer> = serde_json::from_str(&snap).map_err(|_| bad("layerp", "No previous layer state."))?;
-    d.layers = layers;
+    let mut stack = prev_stack(d);
+    let snap = stack.pop().ok_or_else(|| bad("layerp", "*Nothing to undo*"))?;
+    for old in snap.layers {
+        if let Some(l) = d.layer_mut(&old.name) {
+            *l = old;
+        }
+    }
+    if !snap.clayer.is_empty() && d.layer(&snap.clayer).is_some() {
+        d.header.set_str("CLAYER", &snap.clayer);
+    }
+    let rest = if stack.is_empty() { String::new() } else { serde_json::to_string(&stack).unwrap_or_default() };
+    d.header.set_str("CADCRAFT_LAYERP", &rest);
     Ok(json!({"message": "Restored previous layer states."}))
+}
+
+/// LAYERPMODE `{on?: bool}`: turn LAYERP tracking on (default) or off. Turning it off forgets
+/// the remembered changes.
+fn run_layerpmode(s: &mut Session, p: &Value) -> Result<Value> {
+    let on = match p.get("on") {
+        None => true,
+        Some(Value::Bool(b)) => *b,
+        Some(Value::String(t)) => match t.trim().to_ascii_lowercase().as_str() {
+            "on" => true,
+            "off" => false,
+            _ => return Err(bad("layerpmode", "`on` must be true/false or \"ON\"/\"OFF\"")),
+        },
+        Some(_) => return Err(bad("layerpmode", "`on` must be true or false")),
+    };
+    let d = s.doc_mut()?;
+    d.header.set_str("CADCRAFT_LAYERPMODE", if on { "1" } else { "0" });
+    if !on {
+        d.header.set_str("CADCRAFT_LAYERP", "");
+    }
+    Ok(json!({ "on": on, "message": if on { "LAYERP tracking is on." } else { "LAYERP tracking is off." } }))
+}
+
+/// Typed LAYERPMODE: "Enter LAYERP mode [ON/OFF] <ON>:".
+struct LayerPMode;
+
+impl crate::Interactive for LayerPMode {
+    fn name(&self) -> &'static str {
+        "LAYERPMODE"
+    }
+    fn prompt(&self, s: &Session) -> crate::Prompt {
+        let on = s.doc().map(layerp_tracking).unwrap_or(true);
+        crate::Prompt::new("Enter LAYERP mode", crate::Accept::TEXT).kw(&["ON", "OFF"]).default(if on { "ON" } else { "OFF" })
+    }
+    fn input(&mut self, s: &mut Session, i: crate::Input) -> Result<crate::Step> {
+        let word = match i {
+            crate::Input::Cancel => return Ok(crate::Step::Cancel),
+            crate::Input::Enter => return Ok(crate::Step::Done),
+            crate::Input::Text(t) | crate::Input::Keyword(t) => t.trim().to_ascii_lowercase(),
+            _ => return Ok(crate::Step::Continue),
+        };
+        let on = match word.as_str() {
+            "on" => true,
+            "of" | "off" => false,
+            _ => {
+                s.echo("Invalid option keyword.");
+                return Ok(crate::Step::Continue);
+            }
+        };
+        let r = run_layerpmode(s, &json!({ "on": on }))?;
+        if let Some(m) = r.get("message").and_then(Value::as_str) {
+            s.echo(m.to_string());
+        }
+        Ok(crate::Step::Done)
+    }
 }
 
 fn run_delete(s: &mut Session, p: &Value) -> Result<Value> {

@@ -1396,3 +1396,8 @@ menu	Help	?
 	Select object on destination layer or	Selezionare un oggetto sul layer di destinazione o
 	Enter layer name	Immettere il nome del layer
 	Specify displacement	Specificare lo spostamento
+	Previous Layer Mode	Modalità layer precedente
+	Enter LAYERP mode	Immettere la modalità di LAYERP
+	LAYERP tracking is on.	Il rilevamento delle modifiche per LAYERP è attivo.
+	LAYERP tracking is off.	Il rilevamento delle modifiche per LAYERP è disattivato.
+	Restored previous layer states.	Ripristinati gli stati precedenti dei layer.

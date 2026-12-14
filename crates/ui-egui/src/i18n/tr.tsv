@@ -1344,3 +1344,5 @@ menu	Dimension	Ölçülendirme
 menu	Draw	Çiz
 menu	Modify	Değiştir
 menu	View	Görünüm
+	Copy Objects to New Layer	Nesneleri Yeni Katmana Kopyala
+	Previous Layer Mode	Önceki Katman Modu

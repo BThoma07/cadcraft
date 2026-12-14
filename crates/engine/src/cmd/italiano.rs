@@ -100,6 +100,7 @@ const NOMI: &[(&str, &str)] = &[
     ("statolay", "layerstate.list"),
     ("cancellay", "laydel"),
     ("unisclay", "laymrg"),
+    ("copiasulay", "copytolayer"),
     // Blocchi e gruppi
     ("blocco", "block"),
     ("inser", "insert"),

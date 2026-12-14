@@ -1218,3 +1218,5 @@ menu	Modify	Modifikace
 	Not a number or distance: {text}	Není číslo ani vzdálenost: {text}
 	Query Texts	Dotaz na texty
 	Analyze Shapes	Analyzovat tvary
+	Copy Objects to New Layer	Kopírovat objekty do nové hladiny
+	Previous Layer Mode	Režim předchozí hladiny

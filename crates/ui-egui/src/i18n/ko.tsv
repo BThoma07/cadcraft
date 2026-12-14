@@ -1238,3 +1238,5 @@ menu	View	보기
 menu	Draw	그리기
 menu	Dimension	치수
 menu	Modify	수정
+	Copy Objects to New Layer	새 도면층에 객체 복사
+	Previous Layer Mode	이전 도면층 모드
