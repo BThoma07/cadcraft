@@ -315,23 +315,16 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             let left = std::time::Duration::try_from_secs_f64((5000.0 - (crate::now_ms() - at)) / 1000.0).unwrap_or_default();
             ui.ctx().request_repaint_after(left);
         }
-        let mut list_button = None;
         // As in the reference program: the layout list button, Model, the layouts, then "+".
-        for (icon, tip) in [(Icon::Menu, "Layout list")] {
+        let list_button = {
+            let tip = "Layout list";
             let br = Rect::from_min_size(pos2(x, r.top() + 4.0), vec2(18.0, 18.0));
             let resp = ui.interact(br, ui.id().with(("sb", tip)), Sense::click());
-            icons::paint(&p, br.shrink(2.0), icon, false);
+            icons::paint(&p, br.shrink(2.0), Icon::Menu, false);
             icons::describe_control(ui, &resp, tip, None, false);
-            let resp = resp.on_hover_text(crate::i18n::t(tip));
-            if icon == Icon::Plus {
-                if resp.clicked() {
-                    let _ = app.run("layout.new", json!({}));
-                }
-            } else {
-                list_button = Some(resp);
-            }
             x += 22.0;
-        }
+            Some(resp.on_hover_text(crate::i18n::t(tip)))
+        };
         x = x.max(r.left() + if app.ui.show_toolsets { 232.0 } else { 34.0 });
         // Right side: toggles, right-aligned.
         let s = app.session.settings.clone();

@@ -81,11 +81,12 @@ fn undo_during_line_removes_the_last_segment_and_keeps_line_running() {
     let mut s = Session::new();
     s.cmdline("line 0,0 10,0 10,10 20,10").unwrap();
     assert_eq!(kinds(&s), vec!["Line", "Line", "Line"]);
-    // Ctrl+Z / the U command / the menu (Session::start) act as the Undo keyword.
-    s.start("u").unwrap();
+    // Ctrl+Z / the U command / the menu (Session::start) act as the Undo keyword. The UI starts
+    // ids as `_U`: typed, U is the Italian edition's alias of UNISCI (JOIN).
+    s.start("_u").unwrap();
     assert!(s.running.is_some());
     assert_eq!(kinds(&s), vec!["Line", "Line"]);
-    s.start("u").unwrap();
+    s.start("_u").unwrap();
     assert!(s.running.is_some());
     assert_eq!(kinds(&s), vec!["Line"]);
     // The command goes on from the last remaining point.
@@ -102,13 +103,13 @@ fn undo_during_a_command_without_undo_keyword_ends_it_and_undoes() {
     // LINE at its first point offers no Undo: Ctrl+Z ends it, then undoes the earlier line.
     s.cmdline("line").unwrap();
     assert!(s.running.is_some());
-    s.start("u").unwrap();
+    s.start("_u").unwrap();
     assert!(s.running.is_none());
     assert!(kinds(&s).is_empty());
     // TEXT offers no Undo keyword either.
     s.execute("line", &json!({"points": [[0, 0], [10, 0]]})).unwrap();
     s.script("TEXT 0,0 5 0 HELLO\n").unwrap();
-    s.start("u").unwrap();
+    s.start("_u").unwrap();
     assert!(s.running.is_none());
     assert_eq!(kinds(&s), vec!["Line"]);
 }
@@ -130,7 +131,8 @@ fn polar_and_direct_distance() {
 fn circle_variants() {
     let mut s = Session::new();
     s.cmdline("circle 0,0 5").unwrap();
-    s.cmdline("c 10,0 d 4").unwrap();
+    // Italian edition: typed, C is COPIA (COPY); CIRCLE keeps its full name.
+    s.cmdline("circle 10,0 d 4").unwrap();
     s.cmdline("circle 3p 0,0 2,2 4,0").unwrap();
     s.cmdline("circle 2p 0,0 0,6").unwrap();
     let d = s.doc().unwrap();

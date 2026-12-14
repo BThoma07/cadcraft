@@ -436,7 +436,12 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
     for dx in [3.0, 6.0] {
         p.vline(handle.left() + dx, handle.top() + 6.0..=handle.bottom() - 6.0, Stroke::new(1.0, Color32::from_gray(0x80)));
     }
-    crate::icons::paint(&p, Rect::from_center_size(pos2(handle.left() + 18.0, handle.center().y), vec2(10.0, 10.0)), crate::icons::Icon::Close, false);
+    crate::icons::paint(
+        &p,
+        Rect::from_center_size(pos2(handle.left() + 18.0, handle.center().y), vec2(10.0, 10.0)),
+        crate::icons::Icon::Close,
+        false,
+    );
     crate::icons::paint(&p, Rect::from_center_size(pos2(handle.left() + 34.0, handle.center().y), vec2(13.0, 13.0)), crate::icons::Icon::Gear, false);
     p.rect_filled(field, egui::CornerRadius { nw: 0, sw: 0, ne: 2, se: 2 }, FIELD_BG);
     // Prompt glyph.

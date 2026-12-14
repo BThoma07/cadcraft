@@ -67,6 +67,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .menu(&["Format", "Layer Tools", "Layer Delete"])
             .params("{names: [...]} (deletes the layers and every object on them)")
             .interactive(|_| Ok(Box::new(merge::LayerRemove::delete()))),
+        CommandSpec::new("copytolayer", "Copy Objects to New Layer", copyto::run_copytolayer)
+            .menu(&["Format", "Layer Tools", "Copy Objects to New Layer"])
+            .params("{handles?, layer, delta? | from, to} (copies of the objects on `layer`, created if missing, moved by delta)")
+            .interactive(|_| Ok(Box::new(copyto::CopyToLayer::default()))),
     ]
 }
 
@@ -451,6 +455,7 @@ fn run_state_rename(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 // LAYMRG and LAYDEL.
+mod copyto;
 mod merge;
 
 #[cfg(test)]

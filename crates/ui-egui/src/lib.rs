@@ -378,7 +378,12 @@ impl CadApp {
         if menus::run_ui_command(self, name, &Value::Null).is_some() {
             return;
         }
-        if let Err(e) = self.session.start(name) {
+        // Menus, toolbars and shortcuts pass command ids: an id means that command even where an
+        // Italian alias has the same spelling (typed, U is UNISCI; Ctrl+Z and the Undo button
+        // still undo). The leading underscore asks for the English (global) name.
+        let exact = cadcraft_engine::cmd::find_command(name).is_some_and(|c| c.id == name) && cadcraft_engine::cmd::resolve_alias(name) != name;
+        let r = if exact { self.session.start(&format!("_{name}")) } else { self.session.start(name) };
+        if let Err(e) = r {
             self.session.echo(e.to_string());
         }
     }

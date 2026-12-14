@@ -249,8 +249,26 @@ mod tests {
     #[test]
     fn i_comandi_piu_usati_esistono() {
         for n in [
-            "sposta", "plinea", "copia", "taglia", "corrisprop", "ruota", "xlinea", "estendi", "cerchio", "unisci", "rigent",
-            "rimisolay", "specchio", "isolay", "esplodi", "scala", "linea", "blocco", "allinea", "tratteggio",
+            "sposta",
+            "plinea",
+            "copia",
+            "taglia",
+            "corrisprop",
+            "ruota",
+            "xlinea",
+            "estendi",
+            "cerchio",
+            "unisci",
+            "rigent",
+            "rimisolay",
+            "specchio",
+            "isolay",
+            "esplodi",
+            "scala",
+            "linea",
+            "blocco",
+            "allinea",
+            "tratteggio",
         ] {
             assert!(command(n).is_some(), "{n} non trovato");
         }

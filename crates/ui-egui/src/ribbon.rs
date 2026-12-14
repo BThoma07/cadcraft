@@ -82,14 +82,22 @@ const HOME: &[Panel] = &[
         title: "Gruppi",
         cols: &[
             Col::Big((Icon::SelectObjects, "group", "Gruppo")),
-            Col::Icons(&[(Icon::Close, "ungroup", "Separa gruppo"), (Icon::PickAdd, "groupedit", "Modifica gruppo"), (Icon::QuickSelect, "qselect", "Selezione rapida")]),
+            Col::Icons(&[
+                (Icon::Close, "ungroup", "Separa gruppo"),
+                (Icon::PickAdd, "groupedit", "Modifica gruppo"),
+                (Icon::QuickSelect, "qselect", "Selezione rapida"),
+            ]),
         ],
     },
     Panel {
         title: "Utilità",
         cols: &[
             Col::Big((Icon::Measure, "measuregeom", "Misura")),
-            Col::Icons(&[(Icon::QuickSelect, "qselect", "Selezione rapida"), (Icon::SelectObjects, "selectall", "Seleziona tutto"), (Icon::List, "cal", "Calcolatrice")]),
+            Col::Icons(&[
+                (Icon::QuickSelect, "qselect", "Selezione rapida"),
+                (Icon::SelectObjects, "selectall", "Seleziona tutto"),
+                (Icon::List, "cal", "Calcolatrice"),
+            ]),
         ],
     },
     Panel {
@@ -114,21 +122,33 @@ const INSERT: &[Panel] = &[
         cols: &[
             Col::Big((Icon::Insert, "insert", "Inserisci")),
             Col::Big((Icon::BlockCreate, "block", "Crea\nblocco")),
-            Col::Small(&[(Icon::BlockEdit, "bedit", "Editor blocchi"), (Icon::Blocks, "ui.dialog.blocks", "Blocchi"), (Icon::Save, "wblock", "Scrivi blocco")]),
+            Col::Small(&[
+                (Icon::BlockEdit, "bedit", "Editor blocchi"),
+                (Icon::Blocks, "ui.dialog.blocks", "Blocchi"),
+                (Icon::Save, "wblock", "Scrivi blocco"),
+            ]),
         ],
     },
     Panel {
         title: "Definizione blocco",
         cols: &[
             Col::Big((Icon::AttDef, "attdef", "Definisci\nattributi")),
-            Col::Small(&[(Icon::AttDef, "attedit", "Edita attributi"), (Icon::List, "battman", "Gestione attributi"), (Icon::Redo, "attsync", "Sincronizza")]),
+            Col::Small(&[
+                (Icon::AttDef, "attedit", "Edita attributi"),
+                (Icon::List, "battman", "Gestione attributi"),
+                (Icon::Redo, "attsync", "Sincronizza"),
+            ]),
         ],
     },
     Panel {
         title: "Riferimento",
         cols: &[
             Col::Big((Icon::Attach, "attach", "Allega")),
-            Col::Small(&[(Icon::Attach, "xref", "Riferimenti esterni"), (Icon::Wipeout, "vpclip", "Ritaglia"), (Icon::BlockEdit, "refedit", "Modifica riferimento")]),
+            Col::Small(&[
+                (Icon::Attach, "xref", "Riferimenti esterni"),
+                (Icon::Wipeout, "vpclip", "Ritaglia"),
+                (Icon::BlockEdit, "refedit", "Modifica riferimento"),
+            ]),
         ],
     },
     Panel { title: "Importa", cols: &[Col::Big((Icon::Import, "import", "Importa")), Col::Big((Icon::Table, "datalink", "Collegamento\ndati"))] },
@@ -139,28 +159,61 @@ const ANNOTATE: &[Panel] = &[
         title: "Testo",
         cols: &[
             Col::Big((Icon::MText, "mtext", "Testo\nmultilinea")),
-            Col::Small(&[(Icon::Text, "text", "Testo riga singola"), (Icon::Text, "textedit", "Modifica testo"), (Icon::Text, "style", "Stile di testo")]),
+            Col::Small(&[
+                (Icon::Text, "text", "Testo riga singola"),
+                (Icon::Text, "textedit", "Modifica testo"),
+                (Icon::Text, "style", "Stile di testo"),
+            ]),
         ],
     },
     Panel {
         title: "Quote",
         cols: &[
             Col::Big((Icon::DimLinear, "dim", "Quota")),
-            Col::Small(&[(Icon::DimLinear, "dimlinear", "Lineare"), (Icon::DimAligned, "dimaligned", "Allineata"), (Icon::DimAngular, "dimangular", "Angolare")]),
-            Col::Small(&[(Icon::DimRadius, "dimradius", "Raggio"), (Icon::DimDiameter, "dimdiameter", "Diametro"), (Icon::DimArc, "dimarc", "Lunghezza arco")]),
-            Col::Small(&[(Icon::DimContinue, "dimcontinue", "Continua"), (Icon::DimBaseline, "dimbaseline", "Linea di base"), (Icon::QDim, "qdim", "Quotatura rapida")]),
-            Col::Icons(&[(Icon::DimOrdinate, "dimordinate", "Coordinata"), (Icon::Gear, "dimstyle", "Stile di quota"), (Icon::Break, "dimbreak", "Interruzione quota")]),
+            Col::Small(&[
+                (Icon::DimLinear, "dimlinear", "Lineare"),
+                (Icon::DimAligned, "dimaligned", "Allineata"),
+                (Icon::DimAngular, "dimangular", "Angolare"),
+            ]),
+            Col::Small(&[
+                (Icon::DimRadius, "dimradius", "Raggio"),
+                (Icon::DimDiameter, "dimdiameter", "Diametro"),
+                (Icon::DimArc, "dimarc", "Lunghezza arco"),
+            ]),
+            Col::Small(&[
+                (Icon::DimContinue, "dimcontinue", "Continua"),
+                (Icon::DimBaseline, "dimbaseline", "Linea di base"),
+                (Icon::QDim, "qdim", "Quotatura rapida"),
+            ]),
+            Col::Icons(&[
+                (Icon::DimOrdinate, "dimordinate", "Coordinata"),
+                (Icon::Gear, "dimstyle", "Stile di quota"),
+                (Icon::Break, "dimbreak", "Interruzione quota"),
+            ]),
         ],
     },
     Panel {
         title: "Direttrici",
         cols: &[
             Col::Big((Icon::MLeader, "mleader", "Multidirettrice")),
-            Col::Small(&[(Icon::AddLeader, "mleaderedit.add", "Aggiungi direttrice"), (Icon::RemoveLeader, "mleaderedit.remove", "Rimuovi direttrice"), (Icon::AlignLeaders, "mleaderalign", "Allinea")]),
+            Col::Small(&[
+                (Icon::AddLeader, "mleaderedit.add", "Aggiungi direttrice"),
+                (Icon::RemoveLeader, "mleaderedit.remove", "Rimuovi direttrice"),
+                (Icon::AlignLeaders, "mleaderalign", "Allinea"),
+            ]),
         ],
     },
-    Panel { title: "Tabelle", cols: &[Col::Big((Icon::Table, "table", "Tabella")), Col::Small(&[(Icon::Gear, "tablestyle", "Stile tabella"), (Icon::Export, "tableexport", "Esporta tabella")])] },
-    Panel { title: "Contrassegni", cols: &[Col::Big((Icon::RevCloud, "revcloud", "Nuvola\nrevisione")), Col::Big((Icon::Wipeout, "wipeout", "Copertura"))] },
+    Panel {
+        title: "Tabelle",
+        cols: &[
+            Col::Big((Icon::Table, "table", "Tabella")),
+            Col::Small(&[(Icon::Gear, "tablestyle", "Stile tabella"), (Icon::Export, "tableexport", "Esporta tabella")]),
+        ],
+    },
+    Panel {
+        title: "Contrassegni",
+        cols: &[Col::Big((Icon::RevCloud, "revcloud", "Nuvola\nrevisione")), Col::Big((Icon::Wipeout, "wipeout", "Copertura"))],
+    },
 ];
 
 const PARAMETRIC: &[Panel] = &[
@@ -168,7 +221,11 @@ const PARAMETRIC: &[Panel] = &[
         title: "Geometrici",
         cols: &[
             Col::Big((Icon::Constraint, "autoconstrain", "Vincolo\nautomatico")),
-            Col::Icons(&[(Icon::Coincident, "geomconstraint", "Coincidente"), (Icon::Parallel, "geomconstraint", "Parallelo"), (Icon::Perpendicular, "geomconstraint", "Perpendicolare")]),
+            Col::Icons(&[
+                (Icon::Coincident, "geomconstraint", "Coincidente"),
+                (Icon::Parallel, "geomconstraint", "Parallelo"),
+                (Icon::Perpendicular, "geomconstraint", "Perpendicolare"),
+            ]),
             Col::Small(&[
                 (Icon::Constraint, "constraintbar.showall", "Mostra tutto"),
                 (Icon::Close, "constraintbar.hideall", "Nascondi tutto"),
@@ -183,7 +240,13 @@ const PARAMETRIC: &[Panel] = &[
             Col::Small(&[(Icon::Constraint, "dcdisplay.showall", "Mostra tutto"), (Icon::Close, "dcdisplay.hideall", "Nascondi tutto")]),
         ],
     },
-    Panel { title: "Gestisci", cols: &[Col::Big((Icon::DelConstraint, "delconstraint", "Elimina\nvincoli")), Col::Big((Icon::Parameters, "parameters", "Gestione\nparametri"))] },
+    Panel {
+        title: "Gestisci",
+        cols: &[
+            Col::Big((Icon::DelConstraint, "delconstraint", "Elimina\nvincoli")),
+            Col::Big((Icon::Parameters, "parameters", "Gestione\nparametri")),
+        ],
+    },
 ];
 
 const VIEW: &[Panel] = &[
@@ -192,18 +255,29 @@ const VIEW: &[Panel] = &[
         cols: &[
             Col::Big((Icon::ZoomExtents, "zoom.extents", "Estensioni")),
             Col::Small(&[(Icon::ZoomWindow, "zoom.window", "Finestra"), (Icon::Pan, "pan", "Pan"), (Icon::LayerPrev, "zoom.previous", "Precedente")]),
-            Col::Small(&[(Icon::Plus, "zoom.in", "Zoom avanti"), (Icon::Close, "zoom.out", "Zoom indietro"), (Icon::ZoomExtents, "zoom.all", "Tutto")]),
+            Col::Small(&[
+                (Icon::Plus, "zoom.in", "Zoom avanti"),
+                (Icon::Close, "zoom.out", "Zoom indietro"),
+                (Icon::ZoomExtents, "zoom.all", "Tutto"),
+            ]),
         ],
     },
     Panel {
         title: "Finestre modello",
-        cols: &[Col::Big((Icon::Workspace, "vports", "Configurazione\nfinestre")), Col::Small(&[(Icon::Workspace, "vports.1", "Una"), (Icon::Workspace, "vports.2", "Due"), (Icon::Workspace, "vports.4", "Quattro")])],
+        cols: &[
+            Col::Big((Icon::Workspace, "vports", "Configurazione\nfinestre")),
+            Col::Small(&[(Icon::Workspace, "vports.1", "Una"), (Icon::Workspace, "vports.2", "Due"), (Icon::Workspace, "vports.4", "Quattro")]),
+        ],
     },
     Panel {
         title: "Palette",
         cols: &[
             Col::Big((Icon::Properties, "ui.toggle.palettes", "Proprietà")),
-            Col::Small(&[(Icon::Layers, "ui.dialog.layers", "Proprietà layer"), (Icon::Blocks, "ui.dialog.blocks", "Blocchi"), (Icon::Measure, "quickcalc.pick", "CalcRapida")]),
+            Col::Small(&[
+                (Icon::Layers, "ui.dialog.layers", "Proprietà layer"),
+                (Icon::Blocks, "ui.dialog.blocks", "Blocchi"),
+                (Icon::Measure, "quickcalc.pick", "CalcRapida"),
+            ]),
         ],
     },
 ];
@@ -211,15 +285,24 @@ const VIEW: &[Panel] = &[
 const MANAGE: &[Panel] = &[
     Panel {
         title: "Personalizzazione",
-        cols: &[Col::Big((Icon::Gear, "aliasedit", "Modifica\nalias")), Col::Small(&[(Icon::Gear, "options", "Opzioni"), (Icon::Snap, "dsettings", "Impostazioni disegno")])],
+        cols: &[
+            Col::Big((Icon::Gear, "aliasedit", "Modifica\nalias")),
+            Col::Small(&[(Icon::Gear, "options", "Opzioni"), (Icon::Snap, "dsettings", "Impostazioni disegno")]),
+        ],
     },
     Panel {
         title: "Applicazioni",
-        cols: &[Col::Big((Icon::Import, "appload", "Carica\napplicazione")), Col::Small(&[(Icon::List, "script", "Esegui script"), (Icon::Text, "lisp", "LISP")])],
+        cols: &[
+            Col::Big((Icon::Import, "appload", "Carica\napplicazione")),
+            Col::Small(&[(Icon::List, "script", "Esegui script"), (Icon::Text, "lisp", "LISP")]),
+        ],
     },
     Panel {
         title: "Pulizia",
-        cols: &[Col::Big((Icon::Erase, "purge", "Elimina")), Col::Small(&[(Icon::Erase, "overkill", "Elimina duplicati"), (Icon::Search, "audit", "Controllo"), (Icon::Open, "recover", "Recupera")])],
+        cols: &[
+            Col::Big((Icon::Erase, "purge", "Elimina")),
+            Col::Small(&[(Icon::Erase, "overkill", "Elimina duplicati"), (Icon::Search, "audit", "Controllo"), (Icon::Open, "recover", "Recupera")]),
+        ],
     },
     Panel { title: "Confronto", cols: &[Col::Big((Icon::Switcher, "compare", "Confronto\nDWG"))] },
 ];
@@ -230,47 +313,120 @@ const OUTPUT: &[Panel] = &[
         cols: &[
             Col::Big((Icon::Plot, "plot", "Stampa")),
             Col::Big((Icon::Publish, "publish", "Pubblica")),
-            Col::Small(&[(Icon::PageSetup, "pagesetup", "Gestione impostazioni pagina"), (Icon::Preview, "preview", "Anteprima"), (Icon::Gear, "plottermanager", "Gestione plotter")]),
+            Col::Small(&[
+                (Icon::PageSetup, "pagesetup", "Gestione impostazioni pagina"),
+                (Icon::Preview, "preview", "Anteprima"),
+                (Icon::Gear, "plottermanager", "Gestione plotter"),
+            ]),
         ],
     },
-    Panel { title: "Esporta in DWF/PDF", cols: &[Col::Big((Icon::Export, "exportpdf", "Esporta\nPDF")), Col::Small(&[(Icon::Export, "export", "Esporta"), (Icon::Publish, "pdfbook", "Fascicolo PDF")])] },
+    Panel {
+        title: "Esporta in DWF/PDF",
+        cols: &[
+            Col::Big((Icon::Export, "exportpdf", "Esporta\nPDF")),
+            Col::Small(&[(Icon::Export, "export", "Esporta"), (Icon::Publish, "pdfbook", "Fascicolo PDF")]),
+        ],
+    },
 ];
 
 const TOOLS3D: &[Panel] = &[
     Panel {
         title: "Navigazione",
-        cols: &[Col::Big((Icon::Orbit, "3dorbit", "Orbita")), Col::Small(&[(Icon::Pan, "pan", "Pan"), (Icon::ZoomExtents, "zoom.extents", "Estensioni"), (Icon::ZoomWindow, "zoom.window", "Finestra")])],
+        cols: &[
+            Col::Big((Icon::Orbit, "3dorbit", "Orbita")),
+            Col::Small(&[
+                (Icon::Pan, "pan", "Pan"),
+                (Icon::ZoomExtents, "zoom.extents", "Estensioni"),
+                (Icon::ZoomWindow, "zoom.window", "Finestra"),
+            ]),
+        ],
     },
-    Panel { title: "Finestre", cols: &[Col::Small(&[(Icon::Workspace, "vports.1", "Una finestra"), (Icon::Workspace, "vports.2", "Due finestre"), (Icon::Workspace, "vports.4", "Quattro finestre")])] },
+    Panel {
+        title: "Finestre",
+        cols: &[Col::Small(&[
+            (Icon::Workspace, "vports.1", "Una finestra"),
+            (Icon::Workspace, "vports.2", "Due finestre"),
+            (Icon::Workspace, "vports.4", "Quattro finestre"),
+        ])],
+    },
 ];
 
 const RENDER: &[Panel] = &[
-    Panel { title: "Visualizzazione", cols: &[Col::Big((Icon::Redo, "regenall", "Rigenera\ntutto")), Col::Small(&[(Icon::Redo, "regen", "Rigenera"), (Icon::Preview, "redraw", "Ridisegna")])] },
-    Panel { title: "Ordine", cols: &[Col::Small(&[(Icon::Layers, "draworder.front", "Porta in primo piano"), (Icon::Layers, "draworder.back", "Porta in fondo"), (Icon::Text, "texttofront", "Testo in primo piano")])] },
+    Panel {
+        title: "Visualizzazione",
+        cols: &[
+            Col::Big((Icon::Redo, "regenall", "Rigenera\ntutto")),
+            Col::Small(&[(Icon::Redo, "regen", "Rigenera"), (Icon::Preview, "redraw", "Ridisegna")]),
+        ],
+    },
+    Panel {
+        title: "Ordine",
+        cols: &[Col::Small(&[
+            (Icon::Layers, "draworder.front", "Porta in primo piano"),
+            (Icon::Layers, "draworder.back", "Porta in fondo"),
+            (Icon::Text, "texttofront", "Testo in primo piano"),
+        ])],
+    },
 ];
 
 const ADDINS: &[Panel] = &[Panel {
     title: "Applicazioni",
-    cols: &[Col::Big((Icon::Import, "appload", "Carica\napplicazione")), Col::Small(&[(Icon::List, "script", "Esegui script"), (Icon::Text, "lisp", "LISP")])],
+    cols: &[
+        Col::Big((Icon::Import, "appload", "Carica\napplicazione")),
+        Col::Small(&[(Icon::List, "script", "Esegui script"), (Icon::Text, "lisp", "LISP")]),
+    ],
 }];
 
 const COLLABORATE: &[Panel] = &[
     Panel { title: "Confronto", cols: &[Col::Big((Icon::Switcher, "compare", "Confronto\nDWG"))] },
-    Panel { title: "Condividi", cols: &[Col::Big((Icon::Share, "share", "Condividi")), Col::Small(&[(Icon::Attach, "xref", "Riferimenti esterni"), (Icon::Publish, "publish", "Pubblica")])] },
+    Panel {
+        title: "Condividi",
+        cols: &[
+            Col::Big((Icon::Share, "share", "Condividi")),
+            Col::Small(&[(Icon::Attach, "xref", "Riferimenti esterni"), (Icon::Publish, "publish", "Pubblica")]),
+        ],
+    },
 ];
 
 const AUTOMATION: &[Panel] = &[Panel {
     title: "Automazione",
-    cols: &[Col::Big((Icon::List, "script", "Esegui\nscript")), Col::Small(&[(Icon::Import, "appload", "Carica applicazione"), (Icon::Gear, "aliasedit", "Modifica alias"), (Icon::Redo, "reinit", "Reinizializza")])],
+    cols: &[
+        Col::Big((Icon::List, "script", "Esegui\nscript")),
+        Col::Small(&[
+            (Icon::Import, "appload", "Carica applicazione"),
+            (Icon::Gear, "aliasedit", "Modifica alias"),
+            (Icon::Redo, "reinit", "Reinizializza"),
+        ]),
+    ],
 }];
 
 const EXPRESS: &[Panel] = &[
-    Panel { title: "Blocchi", cols: &[Col::Small(&[(Icon::Explode, "burst", "Esplodi con attributi"), (Icon::Copy, "ncopy", "Copia nidificati"), (Icon::Blocks, "count", "Conteggio")])] },
-    Panel { title: "Testo", cols: &[Col::Small(&[(Icon::MText, "txt2mtxt", "Converti in testo multilinea"), (Icon::Text, "texttofront.all", "Testo in primo piano")])] },
-    Panel { title: "Modifica", cols: &[Col::Small(&[(Icon::Erase, "overkill", "Elimina duplicati"), (Icon::Break, "breakline", "Linea di interruzione")])] },
+    Panel {
+        title: "Blocchi",
+        cols: &[Col::Small(&[
+            (Icon::Explode, "burst", "Esplodi con attributi"),
+            (Icon::Copy, "ncopy", "Copia nidificati"),
+            (Icon::Blocks, "count", "Conteggio"),
+        ])],
+    },
+    Panel {
+        title: "Testo",
+        cols: &[Col::Small(&[(Icon::MText, "txt2mtxt", "Converti in testo multilinea"), (Icon::Text, "texttofront.all", "Testo in primo piano")])],
+    },
+    Panel {
+        title: "Modifica",
+        cols: &[Col::Small(&[(Icon::Erase, "overkill", "Elimina duplicati"), (Icon::Break, "breakline", "Linea di interruzione")])],
+    },
     Panel {
         title: "Layer",
-        cols: &[Col::Small(&[(Icon::LayerIso, "layiso", "Isola layer"), (Icon::LayerPrev, "layuniso", "Rimuovi isolamento"), (Icon::Join, "laymrg", "Unisci layer")]), Col::Small(&[(Icon::Erase, "laydel", "Elimina layer"), (Icon::LayerMatch, "laymch", "Corrispondenza layer")])],
+        cols: &[
+            Col::Small(&[
+                (Icon::LayerIso, "layiso", "Isola layer"),
+                (Icon::LayerPrev, "layuniso", "Rimuovi isolamento"),
+                (Icon::Join, "laymrg", "Unisci layer"),
+            ]),
+            Col::Small(&[(Icon::Erase, "laydel", "Elimina layer"), (Icon::LayerMatch, "laymch", "Corrispondenza layer")]),
+        ],
     },
 ];
 
@@ -334,11 +490,21 @@ const VARIANTS: &[(&str, &[Btn])] = &[
         ],
     ),
     ("rectang", &[(Icon::Rectangle, "rectang", "Rettangolo"), (Icon::Polygon, "polygon", "Poligono")]),
-    ("ellipse", &[(Icon::Ellipse, "ellipse", "Centro"), (Icon::Ellipse, "ellipse.axis", "Asse, Fine"), (Icon::Ellipse, "ellipse.arc", "Arco ellittico")]),
+    (
+        "ellipse",
+        &[(Icon::Ellipse, "ellipse", "Centro"), (Icon::Ellipse, "ellipse.axis", "Asse, Fine"), (Icon::Ellipse, "ellipse.arc", "Arco ellittico")],
+    ),
     ("hatch", &[(Icon::Hatch, "hatch", "Tratteggio"), (Icon::Gradient, "gradient", "Sfumatura"), (Icon::Boundary, "boundary", "Contorno")]),
     ("trim", &[(Icon::Trim, "trim", "Taglia"), (Icon::Extend, "extend", "Estendi")]),
     ("fillet", &[(Icon::Fillet, "fillet", "Raccordo"), (Icon::Chamfer, "chamfer", "Cima"), (Icon::Spline, "blend", "Raccorda curve")]),
-    ("arrayrect", &[(Icon::ArrayRect, "arrayrect", "Serie rettangolare"), (Icon::Spline, "arraypath", "Serie lungo percorso"), (Icon::ArrayPolar, "arraypolar", "Serie polare")]),
+    (
+        "arrayrect",
+        &[
+            (Icon::ArrayRect, "arrayrect", "Serie rettangolare"),
+            (Icon::Spline, "arraypath", "Serie lungo percorso"),
+            (Icon::ArrayPolar, "arraypolar", "Serie polare"),
+        ],
+    ),
     ("mtext", &[(Icon::MText, "mtext", "Testo multilinea"), (Icon::Text, "text", "Testo su riga singola")]),
     (
         "dimlinear",
@@ -375,7 +541,14 @@ const VARIANTS: &[(&str, &[Btn])] = &[
             (Icon::Area, "area", "Area"),
         ],
     ),
-    ("pasteclip", &[(Icon::Insert, "pasteclip", "Incolla"), (Icon::Blocks, "pasteblock", "Incolla come blocco"), (Icon::Insert, "pasteorig", "Incolla alle coordinate originali")]),
+    (
+        "pasteclip",
+        &[
+            (Icon::Insert, "pasteclip", "Incolla"),
+            (Icon::Blocks, "pasteblock", "Incolla come blocco"),
+            (Icon::Insert, "pasteorig", "Incolla alle coordinate originali"),
+        ],
+    ),
     ("copyclip", &[(Icon::Copy, "copyclip", "Copia negli Appunti"), (Icon::Move, "copybase", "Copia con punto base")]),
 ];
 
@@ -418,7 +591,12 @@ const EXTRA: &[(&str, &[Btn])] = &[
     ),
     (
         "Annotazione",
-        &[(Icon::Text, "style", "Stile di testo"), (Icon::Gear, "dimstyle", "Stile di quota"), (Icon::MLeader, "mleaderstyle", "Stile multidirettrice"), (Icon::Table, "tablestyle", "Stile tabella")],
+        &[
+            (Icon::Text, "style", "Stile di testo"),
+            (Icon::Gear, "dimstyle", "Stile di quota"),
+            (Icon::MLeader, "mleaderstyle", "Stile multidirettrice"),
+            (Icon::Table, "tablestyle", "Stile tabella"),
+        ],
     ),
     (
         "Layer",
@@ -433,11 +611,37 @@ const EXTRA: &[(&str, &[Btn])] = &[
             (Icon::Unlock, "layulk", "Sblocca layer"),
         ],
     ),
-    ("Blocco", &[(Icon::AttDef, "attdef", "Definisci attributi"), (Icon::List, "battman", "Gestione attributi"), (Icon::Redo, "attsync", "Sincronizza attributi"), (Icon::Save, "wblock", "Scrivi blocco")]),
-    ("Proprietà", &[(Icon::Transparency, "transparencydisplay", "Trasparenza"), (Icon::List, "list", "Lista"), (Icon::Lineweight, "lwdisplay", "Visualizza spessori di linea")]),
+    (
+        "Blocco",
+        &[
+            (Icon::AttDef, "attdef", "Definisci attributi"),
+            (Icon::List, "battman", "Gestione attributi"),
+            (Icon::Redo, "attsync", "Sincronizza attributi"),
+            (Icon::Save, "wblock", "Scrivi blocco"),
+        ],
+    ),
+    (
+        "Proprietà",
+        &[
+            (Icon::Transparency, "transparencydisplay", "Trasparenza"),
+            (Icon::List, "list", "Lista"),
+            (Icon::Lineweight, "lwdisplay", "Visualizza spessori di linea"),
+        ],
+    ),
     ("Gruppi", &[(Icon::SelectObjects, "groupedit", "Modifica gruppo"), (Icon::PickAdd, "pickstyle", "Selezione gruppi")]),
-    ("Utilità", &[(Icon::Point, "id", "Coordinate punto"), (Icon::Distance, "dist", "Distanza"), (Icon::Area, "area", "Area"), (Icon::List, "list", "Lista")]),
-    ("Vista", &[(Icon::ZoomWindow, "zoom.window", "Zoom finestra"), (Icon::ZoomExtents, "zoom.all", "Zoom tutto"), (Icon::LayerPrev, "zoom.previous", "Zoom precedente"), (Icon::Workspace, "vports", "Finestre")]),
+    (
+        "Utilità",
+        &[(Icon::Point, "id", "Coordinate punto"), (Icon::Distance, "dist", "Distanza"), (Icon::Area, "area", "Area"), (Icon::List, "list", "Lista")],
+    ),
+    (
+        "Vista",
+        &[
+            (Icon::ZoomWindow, "zoom.window", "Zoom finestra"),
+            (Icon::ZoomExtents, "zoom.all", "Zoom tutto"),
+            (Icon::LayerPrev, "zoom.previous", "Zoom precedente"),
+            (Icon::Workspace, "vports", "Finestre"),
+        ],
+    ),
 ];
 
 fn variants(cmd: &str) -> Option<&'static [Btn]> {
@@ -737,7 +941,7 @@ fn variants_popup(_ui: &mut egui::Ui, anchor: &egui::Response, list: &'static [B
             }
             icons::describe_control(ui, &row, label, None, false);
             if row.clicked() {
-                *action = Some(Action::Start(*cmd));
+                *action = Some(Action::Start(cmd));
                 ui.close();
             }
         }
@@ -752,7 +956,7 @@ fn slide_out(_ui: &mut egui::Ui, anchor: &egui::Response, list: &'static [Btn], 
                 ui.spacing_mut().item_spacing = vec2(2.0, 2.0);
                 for (icon, cmd, label) in row {
                     if icons::button(ui, *icon, 26.0, label, false).clicked() {
-                        *action = Some(Action::Start(*cmd));
+                        *action = Some(Action::Start(cmd));
                         ui.close();
                     }
                 }
@@ -774,7 +978,11 @@ fn layer_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
     p.rect_stroke(combo, 2.0, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
     if let Some((name, on, frozen, locked, color)) = layers.iter().find(|l| l.0.eq_ignore_ascii_case(&cur)) {
         let mut x = combo.left() + 4.0;
-        for icon in [if *on { Icon::Bulb } else { Icon::BulbOff }, if *frozen { Icon::Snowflake } else { Icon::Sun }, if *locked { Icon::Lock } else { Icon::Unlock }] {
+        for icon in [
+            if *on { Icon::Bulb } else { Icon::BulbOff },
+            if *frozen { Icon::Snowflake } else { Icon::Sun },
+            if *locked { Icon::Lock } else { Icon::Unlock },
+        ] {
             icons::paint(&p, Rect::from_min_size(pos2(x, combo.center().y - 7.0), vec2(14.0, 14.0)), icon, false);
             x += 16.0;
         }
@@ -809,11 +1017,21 @@ fn layer_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
     // Two rows of layer tools, as on the reference program's Layer panel.
     let rows: [(&[Btn], Btn); 2] = [
         (
-            &[(Icon::LayerOff, "layoff", "Disattiva"), (Icon::LayerIso, "layiso", "Isola"), (Icon::LayerFreeze, "layfrz", "Congela"), (Icon::LayerLock, "laylck", "Blocca")],
+            &[
+                (Icon::LayerOff, "layoff", "Disattiva"),
+                (Icon::LayerIso, "layiso", "Isola"),
+                (Icon::LayerFreeze, "layfrz", "Congela"),
+                (Icon::LayerLock, "laylck", "Blocca"),
+            ],
             (Icon::MakeCurrent, "laymcur", "Rendi corrente"),
         ),
         (
-            &[(Icon::Bulb, "layon", "Attiva tutti"), (Icon::LayerPrev, "layuniso", "Rimuovi isolamento"), (Icon::Sun, "laythw", "Scongela tutti"), (Icon::Unlock, "layulk", "Sblocca")],
+            &[
+                (Icon::Bulb, "layon", "Attiva tutti"),
+                (Icon::LayerPrev, "layuniso", "Rimuovi isolamento"),
+                (Icon::Sun, "laythw", "Scongela tutti"),
+                (Icon::Unlock, "layulk", "Sblocca"),
+            ],
             (Icon::LayerMatch, "laymch", "Corrispondenza layer"),
         ),
     ];

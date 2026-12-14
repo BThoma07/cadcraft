@@ -79,7 +79,18 @@ fn la_finestra_e_come_autocad() {
 
 #[test]
 fn comandi_italiani_e_alias() {
-    for (typed, id) in [("linea", "line"), ("SPOSTA", "move"), ("taglia", "trim"), ("cerchio", "circle"), ("tt", "trim"), ("2", "line"), ("rr", "hatch"), ("u", "join"), ("c", "copy"), ("e", "extend")] {
+    for (typed, id) in [
+        ("linea", "line"),
+        ("SPOSTA", "move"),
+        ("taglia", "trim"),
+        ("cerchio", "circle"),
+        ("tt", "trim"),
+        ("2", "line"),
+        ("rr", "hatch"),
+        ("u", "join"),
+        ("c", "copy"),
+        ("e", "extend"),
+    ] {
         assert_eq!(resolve_alias(typed), id, "{typed}");
     }
     let mut s = Session::new();
@@ -108,13 +119,12 @@ fn proprieta_di_tutti_i_tipi() {
         let mut h = harness("home");
         let Ok(r) = h.state_mut().run(cmd, params) else { continue };
         let mut handle = r["handle"].as_str().or_else(|| r["handles"][0].as_str()).map(str::to_string);
-        if name == "regione" {
-            if let Some(hd) = handle.clone() {
-                // REGION replaces the rectangle: pick the new region below.
-                if h.state_mut().run("region", json!({ "handles": [hd] })).is_ok() {
-                    handle = None;
-                }
-            }
+        // REGION replaces the rectangle: pick the new region below.
+        if name == "regione"
+            && let Some(hd) = handle.clone()
+            && h.state_mut().run("region", json!({ "handles": [hd] })).is_ok()
+        {
+            handle = None;
         }
         if handle.is_none() {
             handle = h.state().session.doc().ok().and_then(|d| d.model.last().map(|e| e.handle.hex()));
@@ -127,4 +137,20 @@ fn proprieta_di_tutti_i_tipi() {
             h.render().unwrap().save(format!("{dir}/autocad-it-proprieta-{name}.png")).unwrap();
         }
     }
+}
+
+/// Ctrl+Z, the Undo button and the menu start the command id `u`: it undoes, even though the
+/// Italian edition's alias U (typed) is UNISCI.
+#[test]
+fn annulla_da_menu_non_avvia_unisci() {
+    let mut app = CadApp::new(Session::default(), Services::default());
+    app.run("new", serde_json::json!({})).unwrap();
+    app.apply_autocad_edition();
+    let _ = app.session.cmdline("line 0,0 10,0 ");
+    assert_eq!(app.session.doc().unwrap().model.len(), 1);
+    app.start("u");
+    assert!(app.session.running.is_none(), "U from a menu must not start JOIN");
+    assert_eq!(app.session.doc().unwrap().model.len(), 0, "the line is undone");
+    // Typed, U stays the alias of UNISCI.
+    assert_eq!(resolve_alias("u"), "join");
 }

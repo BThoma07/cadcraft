@@ -458,6 +458,7 @@
 	Layer Delete	Видалити шар з об'єктами
 	Layer Match	Узгодити шар
 	Layer Merge	Об'єднати шари
+	Copy Objects to New Layer	Копіювати об'єкти на новий шар
 	Layer Off	Вимкнути шар
 	Layer Properties	Властивості шару
 	Layer Properties Manager	Диспетчер властивостей шарів

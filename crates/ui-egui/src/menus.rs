@@ -557,7 +557,11 @@ fn autocad_menus(app: &CadApp, out: &mut Vec<(String, Vec<Entry>)>) {
     let parametric = vec![
         Entry::Sub {
             label: "Vincoli geometrici".into(),
-            children: vec![item("geomconstraint", "Coincidente, Parallelo, Perpendicolare…"), item("autoconstrain", "Vincolo automatico"), item("constraintinfer", "Deduci vincoli")],
+            children: vec![
+                item("geomconstraint", "Coincidente, Parallelo, Perpendicolare…"),
+                item("autoconstrain", "Vincolo automatico"),
+                item("constraintinfer", "Deduci vincoli"),
+            ],
         },
         Entry::Sub {
             label: "Vincoli dimensionali".into(),
@@ -574,14 +578,29 @@ fn autocad_menus(app: &CadApp, out: &mut Vec<(String, Vec<Entry>)>) {
     let express = vec![
         Entry::Sub {
             label: "Layer".into(),
-            children: vec![item("layiso", "Isola layer"), item("layuniso", "Rimuovi isolamento layer"), item("laymrg", "Unisci layer"), item("laydel", "Elimina layer")],
+            children: vec![
+                item("layiso", "Isola layer"),
+                item("layuniso", "Rimuovi isolamento layer"),
+                item("laymrg", "Unisci layer"),
+                item("laydel", "Elimina layer"),
+            ],
         },
         Entry::Sub {
             label: "Blocchi".into(),
-            children: vec![item("burst", "Esplodi mantenendo attributi"), item("ncopy", "Copia oggetti nidificati"), item("count", "Conteggio blocchi")],
+            children: vec![
+                item("burst", "Esplodi mantenendo attributi"),
+                item("ncopy", "Copia oggetti nidificati"),
+                item("count", "Conteggio blocchi"),
+            ],
         },
-        Entry::Sub { label: "Testo".into(), children: vec![item("txt2mtxt", "Converti testo in testo multilinea"), item("texttofront.all", "Porta testo in primo piano")] },
-        Entry::Sub { label: "Modifica".into(), children: vec![item("overkill", "Elimina oggetti duplicati"), item("breakline", "Simbolo linea di interruzione")] },
+        Entry::Sub {
+            label: "Testo".into(),
+            children: vec![item("txt2mtxt", "Converti testo in testo multilinea"), item("texttofront.all", "Porta testo in primo piano")],
+        },
+        Entry::Sub {
+            label: "Modifica".into(),
+            children: vec![item("overkill", "Elimina oggetti duplicati"), item("breakline", "Simbolo linea di interruzione")],
+        },
     ];
     let at = out.iter().position(|(m, _)| m == "Modify").map_or(out.len(), |i| i + 1);
     out.insert(at, ("Parametrico".to_string(), parametric));

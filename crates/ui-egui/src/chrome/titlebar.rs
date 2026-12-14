@@ -143,7 +143,16 @@ fn paint_win_button(p: &egui::Painter, c: egui::Pos2, kind: WinButton, maximized
         }
         WinButton::Maximize if maximized => {
             p.rect_stroke(Rect::from_min_size(pos2(c.x - 5.0, c.y - 3.0), vec2(8.0, 8.0)), 0.0, s, egui::StrokeKind::Middle);
-            p.line(vec![pos2(c.x - 3.0, c.y - 3.0), pos2(c.x - 3.0, c.y - 5.0), pos2(c.x + 5.0, c.y - 5.0), pos2(c.x + 5.0, c.y + 3.0), pos2(c.x + 3.0, c.y + 3.0)], s);
+            p.line(
+                vec![
+                    pos2(c.x - 3.0, c.y - 3.0),
+                    pos2(c.x - 3.0, c.y - 5.0),
+                    pos2(c.x + 5.0, c.y - 5.0),
+                    pos2(c.x + 5.0, c.y + 3.0),
+                    pos2(c.x + 3.0, c.y + 3.0),
+                ],
+                s,
+            );
         }
         WinButton::Maximize => {
             p.rect_stroke(Rect::from_center_size(c, vec2(10.0, 10.0)), 0.0, s, egui::StrokeKind::Middle);

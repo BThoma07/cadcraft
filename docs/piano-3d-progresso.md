@@ -11,8 +11,8 @@ riferimento entra nel repository.
 | 1 | Velocità mentre si disegna | In verifica. Prova automatica `velocita_disegno`: con 2000 linee e LINEA attiva il lavoro del processore per fotogramma è circa 1 ms (mediana) su 2560x1440, quindi il ritardo non nasce dal calcolo dell'anteprima. Presentazione senza vsync a bassa latenza, limite fotogrammi 1 ms su Windows (it-21), GRAPHICSCONFIG mostra scheda grafica e tempi. **Manca:** prova dell'utente sul suo PC con l'ultima versione installata, confronto affiancato. |
 | 2 | Aspetto "come AutoCAD" | In corso: barra del titolo con accesso rapido e ricerca, riga di comando grigia mobile, icone grandi colorate del Ribbon (disegni nostri). **Manca:** confronto sullo stesso schermo di sfumature dei pannelli, schede dei file, barra di stato, ViewCube e barra di navigazione. |
 | 3 | Dimensioni identiche | In corso: misure prese il 21 ottobre a 2560x1440 (Ribbon, schede, palette). **Manca:** verifica con zoom su tutte le zone. |
-| 4 | Palette Proprietà | Fatto il 12 novembre: punto, raggio e xlinea (punto base modificabile), spline (metodo, grado, vertici, lunghezza, area), direttrice, multidirettrice (dimensione freccia modificabile), tabella, finestra (Attiva, Visualizzazione bloccata e Scala personalizzata modificabili), regione (area, perimetro); quote con **Unità alternative** e **Tolleranze** modificabili; ellisse (centro e raggi), inclinazione del testo ed elevazione della polilinea ora modificabili. **Manca:** confronto riga per riga con il programma di riferimento (nomi e ordine). |
-| 5 | CORRISPROP e layer | Da fare. |
+| 4 | Palette Proprietà | Fatto il 12 novembre (compilato e provato il 14 dicembre, prove `proprieta_*` verdi): punto, raggio e xlinea (punto base modificabile), spline (metodo, grado, vertici, lunghezza, area), direttrice, multidirettrice (dimensione freccia modificabile), tabella, finestra (Attiva, Visualizzazione bloccata e Scala personalizzata modificabili), regione (area, perimetro); quote con **Unità alternative** e **Tolleranze** modificabili; ellisse (centro e raggi), inclinazione del testo ed elevazione della polilinea ora modificabili. **Manca:** confronto riga per riga con il programma di riferimento (nomi e ordine). |
+| 5 | CORRISPROP e layer | In corso. Comandi layer già presenti: LAYMCH, LAYCUR, LAYISO/LAYUNISO, LAYFRZ/LAYTHW, LAYOFF/LAYON, LAYLCK/LAYULK, LAYERP (layer precedente), LAYMRG, LAYDEL. **14 dicembre:** COPYTOLAYER (copia oggetti su un layer, per oggetto o per Nome, poi punto base / Spostamento / eSci; crea il layer se manca; anteprima trascinata). **Manca:** LAYWALK, confronto del Gestore proprietà layer col programma di riferimento, nome italiano di COPYTOLAYER (da osservare). |
 | 6 | Prova dei comandi uno per uno | Da fare. |
 
 ## Piano 3D
@@ -70,3 +70,15 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   (`9894f2e`). Nessun nuovo codice, stesso motivo delle volte precedenti (nel cloud non si
   compila: crates.io bloccato). Chiesto di nuovo all'utente di riattivare Actions; appena
   attivo: workflow verde sulle modifiche del 12/11, poi COPYTOLAYER / LAYPREV / LAYWALK.
+- 14/12/2026: PC raggiungibile ma **schermo bloccato** (LockApp attivo) e CADCraft non
+  installata: nessun confronto dal vivo. **GitHub Actions ancora disattivato** (avvio manuale:
+  "Actions has been disabled for this repository"). Novità: **crates.io ora è raggiungibile
+  dal cloud**, quindi compilazione e prove si fanno qui. Le modifiche del 12/11 compilano e le
+  prove passano (engine 329/329, `aliases`, `autocad_edition`, `alias_dialog`, ui-egui lib).
+  Trovato e corretto un errore vero: **Ctrl+Z, il pulsante Annulla e il menu avviavano UNISCI**
+  (l'alias `U` del file alias dell'utente vale UNISCI); ora menu, barre e scorciatoie avviano il
+  comando per id (`CadApp::start` usa `_U`), mentre `U` digitato resta UNISCI. Aggiornate di
+  conseguenza tre prove storiche (`tests.rs`: `_u` e `circle` al posto di `c`, che è COPIA).
+  Aggiunto **COPYTOLAYER** (`crates/engine/src/cmd/layer/copyto.rs`, menu Formato → Strumenti
+  layer, prove JSON, valori ostili e sequenza digitata). `cargo fmt` applicato al ramo. Resta
+  da fare appena Actions torna attivo: l'installatore .msi (si crea solo col workflow).
