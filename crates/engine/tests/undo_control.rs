@@ -100,7 +100,7 @@ fn group_from_a_script_and_nested_begin() {
     s.cmdline("undo be").unwrap();
     circle(&mut s, 9.0);
     circle(&mut s, 12.0);
-    s.cmdline("u").unwrap();
+    s.cmdline("_u").unwrap();
     assert_eq!(circles(&s), base + 1);
     assert_eq!(getvar(&mut s, "UNDOCTL").as_i64().unwrap() & 8, 0, "the group was ended");
 }

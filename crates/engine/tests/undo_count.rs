@@ -43,7 +43,7 @@ fn undo_options_and_u() {
     assert!(s.running.is_none(), "{}", s.prompt_text());
     assert_eq!(count(&s), 3, "{:?}", s.log);
     // U undoes one operation without asking.
-    s.cmdline("U").unwrap();
+    s.cmdline("_U").unwrap();
     assert!(s.running.is_none());
     assert_eq!(count(&s), 2);
 }

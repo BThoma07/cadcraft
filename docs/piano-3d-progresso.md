@@ -80,5 +80,7 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   comando per id (`CadApp::start` usa `_U`), mentre `U` digitato resta UNISCI. Aggiornate di
   conseguenza tre prove storiche (`tests.rs`: `_u` e `circle` al posto di `c`, che è COPIA).
   Aggiunto **COPYTOLAYER** (`crates/engine/src/cmd/layer/copyto.rs`, menu Formato → Strumenti
-  layer, prove JSON, valori ostili e sequenza digitata). `cargo fmt` applicato al ramo. Resta
+  layer, prove JSON, valori ostili e sequenza digitata). `cargo fmt` applicato al ramo, clippy
+  pulito; **tutte le prove di `cadcraft-engine` e `cadcraft-ui-egui` sono verdi** (prima ne
+  fallivano 6 che digitavano `U` o `C` come in inglese, e una sull'icona Linea ridisegnata). Resta
   da fare appena Actions torna attivo: l'installatore .msi (si crea solo col workflow).

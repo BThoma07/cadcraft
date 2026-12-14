@@ -18,7 +18,7 @@ fn undo_and_redo_of_a_rename_follow_the_current_layout() {
     s.execute("layout.rename", &json!({"to": "Sheet"})).unwrap();
     assert_eq!(s.layout_space(), paper("Sheet"));
 
-    s.cmdline("u").unwrap();
+    s.cmdline("_u").unwrap();
     assert_eq!(s.layout_space(), paper("Layout1"));
     assert_eq!(s.state().unwrap().paper_view(), paper_view, "the sheet view is kept");
     // The layout is shown again: its sheet is drawn.

@@ -321,7 +321,7 @@ fn join_adds_connected_curves_and_undo_brings_them_back() {
     let (lo, hi) = j.domain();
     assert!(j.eval(lo).near(Vec2::ZERO, 1e-9) && j.eval(hi).near(Vec2::new(8.0, 0.0), 1e-9));
     assert_eq!(s.doc().unwrap().model.len(), 1, "the line is joined in");
-    s.cmdline("u").unwrap();
+    s.cmdline("_u").unwrap();
     assert_eq!(s.doc().unwrap().model.len(), 2, "undo brings the line back");
     assert!(spline(&s, &sp).eval(spline(&s, &sp).domain().1).near(Vec2::new(4.0, 0.0), 1e-9));
     s.cmdline("x").unwrap();

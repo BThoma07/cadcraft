@@ -48,8 +48,10 @@ fn drafting_button_preserves_multicolor_selection_and_accessibility() {
     let out = button_frame(&ctx, &mut state, vec![Event::PointerMoved(center), pointer(center, true)]);
     let t = theme::Tokens::get();
     assert!(out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Rect(r) if r.fill == t.tab_active)));
-    assert!(out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::LineSegment { stroke, .. } if stroke.color == t.icon_accent)));
-    assert!(out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::Circle(c) if c.fill == t.icon_point)));
+    // The Italian edition's line icon: a pale line with blue square grips at its ends.
+    let blue = egui::Color32::from_rgb(0x3d, 0x9b, 0xf0);
+    assert!(out.shapes.iter().any(|s| matches!(&s.shape, egui::Shape::LineSegment { .. } | egui::Shape::Path(_))));
+    assert!(out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::Rect(r) if r.fill == blue)).count() >= 2);
     let update = out.platform_output.accesskit_update.unwrap();
     let node = &update.nodes.iter().find(|(_, n)| n.label() == Some("Draw line")).unwrap().1;
     assert_eq!(node.role(), egui::accesskit::Role::Button);

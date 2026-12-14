@@ -100,7 +100,7 @@ fn draworder_typed_options_and_undo() {
     s.cmdline("draworder").unwrap();
     s.input(Input::Pick(vec![h[0]])).unwrap();
     s.cmdline("").unwrap();
-    s.cmdline("u").unwrap();
+    s.cmdline("_u").unwrap();
     s.cmdline("").unwrap();
     assert!(s.running.is_none());
     assert_eq!(order(&s), before);
