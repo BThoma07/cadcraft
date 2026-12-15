@@ -102,6 +102,7 @@ fn default(d: &str, keywords: &[String], italian: &[String]) -> String {
     }
     match d {
         "exit" | "eXit" | "Exit" => "esci".into(),
+        "real time" => "tempo reale".into(),
         "select all" => "seleziona tutto".into(),
         "Offset" => "Offset".into(),
         "use first point as displacement" => "usa il primo punto come spostamento".into(),
@@ -236,6 +237,7 @@ mod tests {
             ("Specify next point or [Close/Undo]: 10,10", "Specificare il punto successivo o [Chiudi/ANnulla]: 10,10"),
             ("Specify next point or [Close/Undo]: Close", "Specificare il punto successivo o [Chiudi/ANnulla]: Chiudi"),
             ("Erase source objects? [Yes/No] <No>:", "Cancellare gli oggetti di origine? [Sì/No] <No>:"),
+            ("Specify first point or [Undo] <real time>: e", "Specificare il primo punto o [ANnulla] <tempo reale>: e"),
             ("3 found, 7 total", "3 trovati, 7 in totale"),
             ("Current line-width is 0.0000", "La larghezza di linea corrente è 0.0000"),
             ("2 attributes changed.", "2 attributi modificati."),

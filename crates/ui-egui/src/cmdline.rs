@@ -424,7 +424,16 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
         let hr = Rect::from_min_size(pos2(bar.left(), bar.top() - lh * lines.len() as f32 - 4.0), vec2(bar.width(), lh * lines.len() as f32 + 2.0));
         p.rect_filled(hr, 3.0, t.cmd_history);
         for (i, l) in lines.iter().enumerate() {
-            p.text(pos2(hr.left() + 8.0, hr.top() + 1.0 + lh * i as f32), egui::Align2::LEFT_TOP, l, crate::theme::small(), t.text_dim);
+            // A line too long for the strip ends in an ellipsis (F2 shows the whole history).
+            let mut job = egui::text::LayoutJob::simple_singleline(l.clone(), crate::theme::small(), t.text_dim);
+            job.wrap = egui::text::TextWrapping {
+                max_width: (hr.width() - 16.0).max(0.0),
+                max_rows: 1,
+                break_anywhere: true,
+                overflow_character: Some('…'),
+            };
+            let g = p.layout_job(job);
+            p.galley(pos2(hr.left() + 8.0, hr.top() + 1.0 + lh * i as f32), g, t.text_dim);
         }
     }
     // As in the reference program: a dark handle with the close and customize buttons, then a

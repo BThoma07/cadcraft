@@ -8,12 +8,12 @@ riferimento entra nel repository.
 
 | # | Richiesta | Stato |
 |---|-----------|-------|
-| 1 | Velocità mentre si disegna | In verifica. Prova automatica `velocita_disegno`: con 2000 linee e LINEA attiva il lavoro del processore per fotogramma è circa 1 ms (mediana) su 2560x1440, quindi il ritardo non nasce dal calcolo dell'anteprima. Presentazione senza vsync a bassa latenza, limite fotogrammi 1 ms su Windows (it-21), GRAPHICSCONFIG mostra scheda grafica e tempi. **Manca:** prova dell'utente sul suo PC con l'ultima versione installata, confronto affiancato. |
-| 2 | Aspetto "come AutoCAD" | In corso: barra del titolo con accesso rapido e ricerca, riga di comando grigia mobile, icone grandi colorate del Ribbon (disegni nostri). **Manca:** confronto sullo stesso schermo di sfumature dei pannelli, schede dei file, barra di stato, ViewCube e barra di navigazione. |
+| 1 | Velocità mentre si disegna | In verifica. Prova automatica `velocita_disegno`: con 2000 linee e LINEA attiva il lavoro del processore per fotogramma è circa 1 ms (mediana) su 2560x1440, quindi il ritardo non nasce dal calcolo dell'anteprima. **15 dicembre:** l'area di lavoro non è più confrontata due volte a ogni fotogramma né scritta su disco a ogni passo mentre si trascina il bordo di una palette. Presentazione senza vsync a bassa latenza, limite fotogrammi 1 ms su Windows (it-21), GRAPHICSCONFIG mostra scheda grafica e tempi. **Manca:** prova dell'utente sul suo PC con l'ultima versione installata, confronto affiancato. |
+| 2 | Aspetto "come AutoCAD" | In corso: barra del titolo con accesso rapido e ricerca, riga di comando grigia mobile, icone grandi colorate del Ribbon (disegni nostri). **15 dicembre:** colore, spessore e tipo di linea del Ribbon come elenchi con campione; pannello Layer non più tagliato; palette Proprietà con elenco del tipo di oggetto in alto e valori allineati. **Manca:** confronto sullo stesso schermo di sfumature dei pannelli, schede dei file, barra di stato, ViewCube e barra di navigazione. |
 | 3 | Dimensioni identiche | In corso: misure prese il 21 ottobre a 2560x1440 (Ribbon, schede, palette). **Manca:** verifica con zoom su tutte le zone. |
 | 4 | Palette Proprietà | Fatto il 12 novembre (compilato e provato il 14 dicembre, prove `proprieta_*` verdi): punto, raggio e xlinea (punto base modificabile), spline (metodo, grado, vertici, lunghezza, area), direttrice, multidirettrice (dimensione freccia modificabile), tabella, finestra (Attiva, Visualizzazione bloccata e Scala personalizzata modificabili), regione (area, perimetro); quote con **Unità alternative** e **Tolleranze** modificabili; ellisse (centro e raggi), inclinazione del testo ed elevazione della polilinea ora modificabili. **Manca:** confronto riga per riga con il programma di riferimento (nomi e ordine). |
 | 5 | CORRISPROP e layer | In corso. Comandi layer già presenti: LAYMCH, LAYCUR, LAYISO/LAYUNISO, LAYFRZ/LAYTHW, LAYOFF/LAYON, LAYLCK/LAYULK, LAYERP (layer precedente), LAYMRG, LAYDEL. **14 dicembre:** COPYTOLAYER (copia oggetti su un layer, per oggetto o per Nome, poi punto base / Spostamento / eSci; crea il layer se manca; anteprima trascinata). Poi: COPYTOLAYER nel pannello Layer espanso del Ribbon con alias `copiasulay`; **LAYERP** torna indietro fino a 20 passi, ricorda anche il layer corrente e le modifiche fatte dal Gestore proprietà layer, non elimina i layer nuovi né annulla le rinomine; nuovo **LAYERPMODE** (ON/OFF). **Manca:** LAYWALK, LAYVPI, LAYTRANS, confronto del Gestore proprietà layer col programma di riferimento, nome italiano di COPYTOLAYER (da osservare), parole chiave dei prompt in italiano. |
-| 6 | Prova dei comandi uno per uno | Da fare. |
+| 6 | Prova dei comandi uno per uno | In corso. **15 dicembre:** riga di comando in italiano: richieste, opzioni (`[Chiudi/ANnulla]`, digitabili in italiano; `_Close` per l'inglese), modi di selezione (F, I, INT, TUtto, U, P…), cronologia con richieste e risposte. **Manca:** confronto delle abbreviazioni con il programma di riferimento, comando per comando. |
 
 ## Piano 3D
 
@@ -90,3 +90,13 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   a un solo passo, valori ostili ignorati), LAYERPMODE con richiesta digitata ON/OFF, LAYERP
   anche dopo `layer.set` (Gestore proprietà layer), COPYTOLAYER nel pannello Layer espanso,
   traduzioni dei due nuovi comandi in tutte le lingue; prova `layer_previous.rs`.
+- 15/12/2026: PC raggiungibile ma **schermo bloccato** e CADCraft non installata: nessun confronto
+  dal vivo. **GitHub Actions ancora disattivato.** Novità importante: **l'installatore Windows si
+  crea anche senza Actions**, dal cloud: `packaging/windows/build-su-linux.sh` (MinGW, libreria
+  standard di Rust compilata da `rust-1.97-src` di Ubuntu, `.msi` con `wixl`). L'installatore
+  è stato provato con Wine (installa, crea i collegamenti, la finestra si apre e disegna; Wine va
+  avviato con `env -i`, altrimenti si chiude subito), non ancora su un Windows vero. Aggiunti `crates/engine/src/cmd/parole.rs` (opzioni italiane),
+  `crates/ui-egui/src/i18n/riga.rs` e `it_cmdline.tsv` (cronologia e messaggi); tutte le prove di
+  `cadcraft-engine` e `cadcraft-ui-egui` verdi, clippy pulito. Le abbreviazioni italiane sono state
+  scritte a memoria e con parole nostre: vanno confrontate con il programma di riferimento appena
+  lo schermo del PC è sbloccato.
