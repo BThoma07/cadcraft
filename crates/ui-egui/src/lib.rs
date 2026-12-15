@@ -636,6 +636,8 @@ impl CadApp {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
         }
         let language = self.language();
+        // Italian options at the prompts, and prompts kept in the history.
+        self.session.italian = language == "it";
         if self.fonts_language != Some(language) {
             theme::install_fonts(ctx, language);
             self.fonts_language = Some(language);

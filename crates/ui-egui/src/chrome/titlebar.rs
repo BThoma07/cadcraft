@@ -95,8 +95,8 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui) {
             let edit = egui::TextEdit::singleline(&mut app.title_search)
                 .hint_text("Digitare parola chiave o frase")
                 .font(crate::theme::small())
-                .frame(egui::Frame::NONE)
-                .margin(egui::Margin::symmetric(6, 2));
+                .frame(egui::Frame::NONE.inner_margin(egui::Margin::symmetric(6, 0)))
+                .vertical_align(egui::Align::Center);
             let resp = ui.put(field, edit);
             if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                 let typed = std::mem::take(&mut app.title_search);

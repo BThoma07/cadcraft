@@ -641,6 +641,11 @@ pub struct Session {
     /// it resumes when that command ends. One level, as in AutoCAD.
     pub suspended: Option<Running>,
     pub log: Vec<String>,
+    /// The Italian edition: prompts take the Italian options ([`cmd::parole`]), and the history
+    /// keeps each prompt with its answer, as the reference program's text window does.
+    pub italian: bool,
+    /// What was typed for the input being handled (for the history).
+    typing: Option<String>,
     pub last_command: Option<String>,
     /// LASTPOINT.
     pub last_point: Vec2,
@@ -722,6 +727,8 @@ impl Session {
             in_script: false,
             suspended: None,
             log: Vec::new(),
+            italian: false,
+            typing: None,
             last_command: None,
             last_point: Vec2::ZERO,
             last_segment: None,
@@ -1079,6 +1086,7 @@ impl Session {
             }
             return Ok(());
         }
+        self.echo_answer(&input);
         if !self.point_mods.is_empty() {
             return self.modifier_input(input);
         }
@@ -1529,6 +1537,27 @@ impl Session {
 
     /// One token typed while a command runs.
     fn typed(&mut self, t: &str) -> Result<()> {
+        self.typing = self.italian.then(|| t.trim().to_string());
+        let r = self.typed_token(t);
+        self.typing = None;
+        r
+    }
+
+    /// The history line of a prompt and its answer, in the Italian edition.
+    fn echo_answer(&mut self, input: &Input) {
+        let typed = self.typing.take().unwrap_or_default();
+        if !self.italian || matches!(input, Input::Cancel) {
+            return;
+        }
+        let Some(p) = self.current_prompt().filter(|p| !p.raw && !p.message.is_empty()) else { return };
+        let typed = match input {
+            Input::Keyword(k) if typed.is_empty() => k.clone(),
+            _ => typed,
+        };
+        self.echo(format!("{} {typed}", p.display()).trim_end().to_string());
+    }
+
+    fn typed_token(&mut self, t: &str) -> Result<()> {
         let Some(prompt) = self.current_prompt() else { return Ok(()) };
         let tt = t.trim();
         if tt.is_empty() {
@@ -1572,6 +1601,20 @@ impl Session {
         // keyword sharing the letter (HATCH's "picK internal point" against `P`).
         let selection_mode = prompt.accept.select
             && matches!(tt.strip_prefix('_').unwrap_or(tt).to_ascii_lowercase().as_str(), "all" | "l" | "last" | "p" | "previous");
+        // The Italian edition takes the Italian options and selection modes first; what none of
+        // them answers to is read as the English ones below.
+        if self.italian && !tt.starts_with('_') && !(prompt.accept.number && tt.parse::<f64>().is_ok()) {
+            let mode = if prompt.accept.select { cmd::parole::selection_mode(tt) } else { None };
+            if let Some(m) = mode.filter(|m| matches!(*m, "all" | "l" | "p")) {
+                return self.input(Input::Text(m.into()));
+            }
+            if let Some(k) = cmd::parole::match_keyword(&prompt.keywords, tt) {
+                return self.input(Input::Keyword(k));
+            }
+            if let Some(m) = mode {
+                return self.input(Input::Text(m.into()));
+            }
+        }
         // A leading underscore asks for a keyword by its English name, whatever the interface
         // language (`_M`, `_Yes`): scripts and LISP routines write them that way. (Snap
         // overrides such as `_cen` were taken above.)

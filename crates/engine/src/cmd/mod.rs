@@ -50,6 +50,7 @@ pub mod helpers;
 pub mod italiano;
 pub mod machines;
 pub mod options;
+pub mod parole;
 
 use cadcraft_doc::Handle;
 use cadcraft_geom::Vec2;

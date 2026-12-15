@@ -77,7 +77,7 @@ const HOME: &[Panel] = &[
             Col::Small(&[(Icon::BlockCreate, "block", "Crea"), (Icon::BlockEdit, "bedit", "Modifica"), (Icon::AttDef, "attedit", "Edita attributi")]),
         ],
     },
-    Panel { title: "Proprietà", cols: &[Col::Big((Icon::MatchProp, "matchprop", "Corrispondenza\ncon proprietà")), Col::Props] },
+    Panel { title: "Proprietà", cols: &[Col::Big((Icon::MatchProp, "matchprop", "Corrispondi\nproprietà")), Col::Props] },
     Panel {
         title: "Gruppi",
         cols: &[
@@ -660,6 +660,8 @@ const BODY_H: f32 = 76.0;
 const TITLE_H: f32 = 22.0;
 const ROW_H: f32 = 24.0;
 const PAD: f32 = 6.0;
+/// The longest label of the Layer panel's tools: the panel is as wide as it needs.
+const LAYER_MATCH: &str = "Corrispondenza layer";
 
 /// Every command a ribbon button starts, for the test that they all exist.
 pub fn commands() -> Vec<&'static str> {
@@ -796,7 +798,8 @@ fn col_width(ui: &egui::Ui, col: &Col) -> f32 {
                 24.0
             }
         }
-        Col::Layer => 214.0,
+        // Four icons, then the longest labelled tool.
+        Col::Layer => (4.0 * 19.0 + 4.0 + 22.0 + text_w(ui, LAYER_MATCH) + 12.0).max(214.0),
         Col::Props => 170.0,
     }
 }
@@ -1033,7 +1036,7 @@ fn layer_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
                 (Icon::Sun, "laythw", "Scongela tutti"),
                 (Icon::Unlock, "layulk", "Sblocca"),
             ],
-            (Icon::LayerMatch, "laymch", "Corrispondenza layer"),
+            (Icon::LayerMatch, "laymch", LAYER_MATCH),
         ),
     ];
     for (i, (icons_row, labelled)) in rows.iter().enumerate() {
@@ -1046,6 +1049,78 @@ fn layer_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
         let (icon, cmd, label) = labelled;
         small_button(ui, Rect::from_min_size(pos2(x + 4.0, y), vec2(cr.right() - x - 10.0, ROW_H - 2.0)), *icon, cmd, label, true, action);
     }
+}
+
+/// What a list shows before a name: a colour, or a line as thick as the lineweight.
+#[derive(Clone, Copy)]
+enum Sample {
+    Color(Color),
+    Weight(f32),
+}
+
+impl Sample {
+    /// Width kept for the sample.
+    fn width(self) -> f32 {
+        match self {
+            Sample::Color(_) => 20.0,
+            Sample::Weight(_) => 46.0,
+        }
+    }
+
+    fn paint(self, p: &egui::Painter, r: Rect) {
+        let at = pos2(r.left() + 6.0, r.center().y);
+        match self {
+            Sample::Color(c) => crate::layers::swatch(p, Rect::from_min_size(pos2(at.x, at.y - 5.0), vec2(10.0, 10.0)), c),
+            Sample::Weight(w) => {
+                p.hline(at.x..=at.x + 34.0, at.y, Stroke::new(w, Tokens::get().text));
+            }
+        }
+    }
+}
+
+/// The millimetres in a lineweight's name ("0.35 mm").
+fn sample_mm(name: &str) -> Option<f64> {
+    name.trim_end_matches("mm").trim().parse().ok()
+}
+
+/// How thick a lineweight's sample is drawn.
+fn sample_px(name: &str) -> f32 {
+    sample_mm(name).map_or(1.0, |mm| ((mm * 4.5) as f32).clamp(1.0, 9.0))
+}
+
+/// A list box of the Properties panel: sample, current value and arrow in a framed field, the
+/// rows of `rows` in the list it opens.
+fn list_box(ui: &mut egui::Ui, r: Rect, name: &'static str, sample: Sample, value: &str, rows: impl FnOnce(&mut egui::Ui)) {
+    let t = Tokens::get();
+    let resp = ui.interact(r, ui.id().with(("rb_list", name)), Sense::click());
+    let p = ui.painter().with_clip_rect(r.intersect(ui.clip_rect()));
+    p.rect_filled(r, 2.0, if resp.hovered() { t.control } else { t.field });
+    p.rect_stroke(r, 2.0, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
+    sample.paint(&p, r);
+    let text = Rect::from_min_max(pos2(r.left() + sample.width(), r.top()), pos2(r.right() - 16.0, r.bottom()));
+    p.with_clip_rect(text).text(pos2(text.left(), r.center().y), Align2::LEFT_CENTER, value, ribbon_font(), t.text);
+    icons::paint(&p, Rect::from_center_size(pos2(r.right() - 9.0, r.center().y), vec2(10.0, 10.0)), Icon::ChevronDown, false);
+    icons::describe_control(ui, &resp, name, None, false);
+    let resp = resp.on_hover_text(name);
+    egui::Popup::from_toggle_button_response(&resp).width(r.width()).close_behavior(egui::PopupCloseBehavior::CloseOnClick).show(|ui| {
+        egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 0.0;
+            rows(ui);
+        });
+    });
+}
+
+/// A row of a [`list_box`]; returns whether it was chosen.
+fn list_row(ui: &mut egui::Ui, sample: Sample, name: &str, current: bool) -> bool {
+    let t = Tokens::get();
+    let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width().max(150.0), 21.0), Sense::click());
+    if resp.hovered() || current {
+        ui.painter().rect_filled(r, 2.0, t.control_hover.gamma_multiply(if resp.hovered() { 0.6 } else { 0.3 }));
+    }
+    sample.paint(ui.painter(), r);
+    ui.painter().text(pos2(r.left() + sample.width(), r.center().y), Align2::LEFT_CENTER, name, ribbon_font(), t.text);
+    icons::describe_control(ui, &resp, name, Some(current), false);
+    resp.clicked()
 }
 
 /// Colour, linetype and lineweight for new objects ("DaLayer" and so on).
@@ -1064,61 +1139,53 @@ fn props_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
     };
     let row = |i: usize| Rect::from_min_size(pos2(cr.left(), cr.top() + i as f32 * ROW_H + 1.0), vec2(cr.width() - 6.0, ROW_H - 2.0));
     let mut set: Option<Action> = None;
-    ui.scope_builder(egui::UiBuilder::new().max_rect(row(0)), |ui| {
-        ui.spacing_mut().button_padding = vec2(4.0, 1.0);
-        let shown = match aci {
-            256 => "DaLayer".to_string(),
-            0 => "DaBlocco".to_string(),
-            n => crate::i18n::t(&Color::from_aci(n).name()).to_string(),
-        };
-        ui.menu_button(format!("■ {shown}"), |ui| {
-            for (n, c) in [
-                ("DaLayer", 256),
-                ("DaBlocco", 0),
-                ("Rosso", 1),
-                ("Giallo", 2),
-                ("Verde", 3),
-                ("Ciano", 4),
-                ("Blu", 5),
-                ("Magenta", 6),
-                ("Bianco", 7),
-                ("Grigio", 8),
-                ("Grigio chiaro", 9),
-            ] {
-                if ui.button(n).clicked() {
-                    set = Some(Action::Run("color", json!({ "color": c })));
-                    ui.close();
-                }
+    let shown = match aci {
+        256 => "DaLayer".to_string(),
+        0 => "DaBlocco".to_string(),
+        n => crate::i18n::t(&Color::from_aci(n).name()).to_string(),
+    };
+    // ByLayer shows the current layer's colour, as in the reference program.
+    let layer_color = d.layers.iter().find(|l| l.name.eq_ignore_ascii_case(&h.str("CLAYER", "0"))).map_or(Color::from_aci(7), |l| l.color);
+    let swatch_of = |c: i16| if matches!(c, 0 | 256) { layer_color } else { Color::from_aci(c) };
+    list_box(ui, row(0), "Colore oggetto", Sample::Color(swatch_of(aci)), &shown, |ui| {
+        for (n, c) in [
+            ("DaLayer", 256),
+            ("DaBlocco", 0),
+            ("Rosso", 1),
+            ("Giallo", 2),
+            ("Verde", 3),
+            ("Ciano", 4),
+            ("Blu", 5),
+            ("Magenta", 6),
+            ("Bianco", 7),
+            ("Grigio", 8),
+            ("Grigio chiaro", 9),
+        ] {
+            if list_row(ui, Sample::Color(swatch_of(c)), n, c == aci) {
+                set = Some(Action::Run("color", json!({ "color": c })));
             }
-        });
+        }
     });
-    ui.scope_builder(egui::UiBuilder::new().max_rect(row(1)), |ui| {
-        ui.spacing_mut().button_padding = vec2(4.0, 1.0);
-        ui.menu_button(format!("— {}", italian(&ltype)), |ui| {
-            for l in ["ByLayer".to_string(), "ByBlock".to_string()].into_iter().chain(linetypes) {
-                if ui.button(italian(&l)).clicked() {
-                    set = Some(Action::Run("linetype", json!({ "current": l })));
-                    ui.close();
-                }
+    list_box(ui, row(1), "Spessore di linea", Sample::Weight(sample_px(&lw.name())), &italian(&lw.name()), |ui| {
+        for n in ["ByLayer", "ByBlock", "Default"] {
+            if list_row(ui, Sample::Weight(1.0), &italian(n), lw.name().eq_ignore_ascii_case(n)) {
+                set = Some(Action::Run("lweight", json!({ "lineweight": n })));
             }
-        });
+        }
+        for v in cadcraft_doc::Lineweight::STANDARD {
+            let mm = f64::from(v) / 100.0;
+            let name = format!("{mm:.2} mm");
+            if list_row(ui, Sample::Weight(sample_px(&name)), &name, sample_mm(&lw.name()) == Some(mm)) {
+                set = Some(Action::Run("lweight", json!({ "lineweight": mm })));
+            }
+        }
     });
-    ui.scope_builder(egui::UiBuilder::new().max_rect(row(2)), |ui| {
-        ui.spacing_mut().button_padding = vec2(4.0, 1.0);
-        ui.menu_button(format!("≡ {}", italian(&lw.name())), |ui| {
-            for n in ["ByLayer", "ByBlock", "Default"] {
-                if ui.button(italian(n)).clicked() {
-                    set = Some(Action::Run("lweight", json!({ "lineweight": n })));
-                    ui.close();
-                }
+    list_box(ui, row(2), "Tipo di linea", Sample::Weight(1.0), &italian(&ltype), |ui| {
+        for l in ["ByLayer".to_string(), "ByBlock".to_string()].into_iter().chain(linetypes) {
+            if list_row(ui, Sample::Weight(1.0), &italian(&l), l.eq_ignore_ascii_case(&ltype)) {
+                set = Some(Action::Run("linetype", json!({ "current": l })));
             }
-            for v in cadcraft_doc::Lineweight::STANDARD {
-                if ui.button(format!("{:.2} mm", f64::from(v) / 100.0)).clicked() {
-                    set = Some(Action::Run("lweight", json!({ "lineweight": f64::from(v) / 100.0 })));
-                    ui.close();
-                }
-            }
-        });
+        }
     });
     if set.is_some() {
         *action = set;

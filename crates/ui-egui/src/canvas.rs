@@ -10,6 +10,7 @@ use cadcraft_render::{DisplayList, Kind};
 use egui::{Color32, Pos2, Rect, Sense, Shape, Stroke, pos2, vec2};
 
 use crate::CadApp;
+use crate::i18n::riga;
 use crate::theme::Tokens;
 
 /// World ↔ screen transform for the canvas rect.
@@ -2324,28 +2325,24 @@ fn dynamic_input(app: &mut CadApp, p: &egui::Painter, hover: Pos2, fields: bool)
         && let Some(e) = crate::dyninput::parse(&app.cmd.buffer, &f)
         && let Some(c) = app.canvas.cursor
     {
-        let message = if show_prompt { crate::i18n::t(&prompt.message) } else { "" };
-        let r = dynamic_input_boxes(p, at, message, &f, &e, c, app.cmd.second_locked(), options, length_units(&app.session));
+        let message = if show_prompt { riga::prompt_message(&prompt.message) } else { String::new() };
+        let r = dynamic_input_boxes(p, at, &message, &f, &e, c, app.cmd.second_locked(), options, length_units(&app.session));
         options_menu(app, p, r, hover);
         return;
     }
     if !show_prompt {
         return;
     }
-    let mut text = crate::i18n::t(&prompt.message).to_string();
+    let message = riga::prompt_message(&prompt.message);
+    let mut text = message.clone();
     if fields {
         // The field shows the distance and what is typed.
     } else if !app.cmd.buffer.is_empty() {
-        text = format!("{}: {}", crate::i18n::t(&prompt.message), app.cmd.buffer);
+        text = format!("{}: {}", message, app.cmd.buffer);
     } else if let (Some(base), Some(c)) = (prompt.base, app.canvas.cursor) {
-        text = format!(
-            "{}   {}  <  {}°",
-            crate::i18n::t(&prompt.message),
-            distance_text(&app.session, base.dist(c)),
-            (base.angle_to(c).to_degrees() * 10.0).round() / 10.0
-        );
+        text = format!("{}   {}  <  {}°", message, distance_text(&app.session, base.dist(c)), (base.angle_to(c).to_degrees() * 10.0).round() / 10.0);
     } else if let Some(c) = app.canvas.cursor {
-        text = format!("{}   {}, {}", crate::i18n::t(&prompt.message), distance_text(&app.session, c.x), distance_text(&app.session, c.y));
+        text = format!("{}   {}, {}", message, distance_text(&app.session, c.x), distance_text(&app.session, c.y));
     }
     let t = Tokens::get();
     let galley = p.layout_no_wrap(text, crate::theme::small(), t.text);
@@ -2386,7 +2383,7 @@ fn options_menu(app: &mut CadApp, p: &egui::Painter, r: Rect, hover: Pos2) {
     let Some(mut menu) = app.cmd.options.clone() else { return };
     let t = Tokens::get();
     let font = crate::theme::small();
-    let rows: Vec<_> = menu.keywords.iter().map(|k| p.layout_no_wrap(k.clone(), font.clone(), t.text)).collect();
+    let rows: Vec<_> = riga::options(&menu.keywords).into_iter().map(|k| p.layout_no_wrap(k, font.clone(), t.text)).collect();
     let row_h = rows.iter().map(|g| g.size().y).fold(12.0, f32::max) + 6.0;
     let w = rows.iter().map(|g| g.size().x).fold(60.0, f32::max) + 28.0;
     let h = row_h * rows.len() as f32 + 4.0;

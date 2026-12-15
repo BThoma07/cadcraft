@@ -1,0 +1,644 @@
+# Italian texts of the command line: prompts, history and messages. Original translations written
+# for CADCraft from its own English strings. License: MIT OR Apache-2.0.
+# English<TAB>Italian; {} stands for any text (a number, a name), {0} {1}... name it by position.
+(need {})	(manca {})
+>> Expression	>> Espressione
+ATTSYNC block {}?	Sincronizzare gli attributi del blocco {}?
+Align block with object?	Allineare il blocco all'oggetto?
+Associate the hatch with the new boundary?	Associare il tratteggio al nuovo contorno?
+Associative dimension priority	Priorità delle quote associative
+Attribute {}: enter property to change	Attributo {}: indicare la proprietà da modificare
+Base point	Punto base
+Block {}: enter an option	Blocco {}: indicare un'opzione
+Block "{}" already exists. Redefine it?	Il blocco "{}" esiste già. Ridefinirlo?
+Breakline extension distance	Distanza di estensione della linea di interruzione
+Breakline symbol size	Dimensione del simbolo di interruzione
+Calculate rectangle dimensions based on	Calcolare le dimensioni del rettangolo in base a
+Choose one of the options.	Scegliere una delle opzioni.
+Combine collinear objects that meet end to end	Unire gli oggetti collineari che si toccano alle estremità
+Combine collinear objects that partially overlap	Unire gli oggetti collineari che si sovrappongono in parte
+Combine identical rows?	Unire le righe uguali?
+Combine layer property changes into one undo step?	Riunire le modifiche alle proprietà dei layer in un solo annullamento?
+Combine text into a single MTEXT?	Unire i testi in un solo testo multilinea?
+Combine zooms and pans into one undo step?	Riunire zoom e pan in un solo annullamento?
+Constant?	Costante?
+Create associative array	Creare una serie associativa
+Drafting mode?	Modalità di disegno?
+Edit attributes one at a time?	Modificare gli attributi uno alla volta?
+Edit only attributes visible on screen?	Modificare solo gli attributi visibili sullo schermo?
+Edit path for which xref(s)	Xrif di cui modificare il percorso
+Enter All, None, One, Combine or Layer.	Digitare Tutto, Nessuno, Uno, coMbina o Layer.
+Enter LAYERP mode	Indicare la modalità LAYERP
+Enter ON or OFF.	Digitare ON oppure OFF.
+Enter Plot or No.	Digitare Stampa oppure No.
+Enter Single or Multiple.	Digitare Singolo oppure Multiplo.
+Enter Trim mode option	Indicare l'opzione della modalità Taglia
+Enter UNDO Auto mode	Indicare la modalità automatica di ANNULLA
+Enter X scale factor, specify opposite corner	Digitare il fattore di scala X, specificare l'angolo opposto
+Enter Y scale factor	Digitare il fattore di scala Y
+Enter Yes or No.	Digitare Sì oppure No.
+Enter a boundary loop number to remove (starting at 1)	Digitare il numero del contorno da rimuovere (a partire da 1)
+Enter a color name or a number from 0 to 256.	Digitare il nome di un colore o un numero da 0 a 256.
+Enter a color name or a number from 1 to 255.	Digitare il nome di un colore o un numero da 1 a 255.
+Enter a configuration option	Indicare un'opzione di configurazione
+Enter a default viewport visibility option	Indicare l'opzione di visibilità predefinita nelle finestre
+Enter a group description	Digitare la descrizione del gruppo
+Enter a group name	Digitare il nome del gruppo
+Enter a group option	Indicare un'opzione per i gruppi
+Enter a hatch option	Indicare un'opzione per il tratteggio
+Enter a lineweight from 0.0mm to 2.11mm.	Digitare uno spessore di linea da 0.0mm a 2.11mm.
+Enter a loaded linetype name	Digitare il nome di un tipo di linea caricato
+Enter a name for the new plotter	Digitare il nome del nuovo plotter
+Enter a new name for the group	Digitare un nuovo nome per il gruppo
+Enter a plotter option	Indicare un'opzione per il plotter
+Enter a plotting preference	Indicare la preferenza di stampa
+Enter a positive boundary loop number.	Digitare un numero di contorno positivo.
+Enter a projection option	Indicare un'opzione di proiezione
+Enter a property to turn on or off	Indicare la proprietà da attivare o disattivare
+Enter a ratio such as 1:50.	Digitare un rapporto, per esempio 1:50.
+Enter a scale factor (nX or nXP)	Digitare un fattore di scala (nX o nXP)
+Enter a text edit mode option	Indicare la modalità di modifica del testo
+Enter a transparency value from 0 to 90.	Digitare un valore di trasparenza da 0 a 90.
+Enter a trim mode option	Indicare l'opzione della modalità Taglia
+Enter alignment	Indicare l'allineamento
+Enter an UNDO control option	Indicare l'opzione di controllo di ANNULLA
+Enter an extend mode option	Indicare l'opzione della modalità Estendi
+Enter an implied edge extension mode	Indicare la modalità di estensione dello spigolo
+Enter an option	Indicare un'opzione
+Enter an option to change	Indicare l'opzione da modificare
+Enter array type	Indicare il tipo di serie
+Enter attribute tag	Digitare l'etichetta dell'attributo
+Enter attribute tag specification	Digitare il filtro per l'etichetta degli attributi
+Enter attribute value specification	Digitare il filtro per il valore degli attributi
+Enter attribute visibility setting	Indicare la visibilità degli attributi
+Enter block name or select a block reference	Digitare il nome del blocco o selezionare un blocco
+Enter block name specification	Digitare il filtro per il nome dei blocchi
+Enter block names to extract	Digitare i nomi dei blocchi da estrarre
+Enter block(s) to list	Digitare i blocchi da elencare
+Enter cell margin	Digitare il margine della cella
+Enter cell style name of table style {}	Digitare il nome dello stile di cella dello stile di tabella {}
+Enter color name or number (1-255)	Digitare il nome o il numero del colore (1-255)
+Enter column type	Indicare il tipo di colonne
+Enter data format	Indicare il formato dei dati
+Enter datum reference {}	Digitare il riferimento {}
+Enter dependent {} name(s)	Digitare i nomi dipendenti ({})
+Enter file name	Digitare il nome del file
+Enter fill color or None	Digitare il colore di riempimento o Nessuno
+Enter first angle constraint	Digitare il primo vincolo angolare
+Enter first tolerance value	Digitare il primo valore di tolleranza
+Enter fit tolerance	Digitare la tolleranza di adattamento
+Enter geometric characteristic	Indicare la caratteristica geometrica
+Enter group description	Digitare la descrizione del gruppo
+Enter group name	Digitare il nome del gruppo
+Enter group name(s) to list	Digitare i gruppi da elencare
+Enter inspection rate	Digitare la frequenza di ispezione
+Enter inspection shape	Indicare la forma del riquadro di ispezione
+Enter justification	Indicare la giustificazione
+Enter knot parameterization	Indicare la parametrizzazione dei nodi
+Enter label (press ENTER for none)	Digitare l'etichetta (INVIO per nessuna)
+Enter layer description	Digitare la descrizione del layer
+Enter layer name to make current	Digitare il nome del layer da rendere corrente
+Enter layer name(s) for this plot preference	Digitare i layer a cui applicare la preferenza di stampa
+Enter layer name(s) to change default viewport visibility	Digitare i layer di cui cambiare la visibilità predefinita nelle finestre
+Enter layer name(s) to list	Digitare i layer da elencare
+Enter layer name(s) {}	Digitare i nomi dei layer {}
+Enter layer option for offset objects	Indicare il layer degli oggetti creati con l'offset
+Enter layout name for copy	Digitare il nome del layout copiato
+Enter layout name(s) to list	Digitare i layout da elencare
+Enter layout option	Indicare un'opzione per i layout
+Enter layout to make current	Digitare il layout da rendere corrente
+Enter layout to rename	Digitare il layout da rinominare
+Enter line spacing factor or distance	Digitare il fattore o la distanza di interlinea
+Enter line spacing type	Indicare il tipo di interlinea
+Enter linetype(s) to load	Digitare i tipi di linea da caricare
+Enter lineweight (0.0mm - 2.11mm)	Digitare lo spessore di linea (0.0mm - 2.11mm)
+Enter magnification or height	Digitare l'ingrandimento o l'altezza
+Enter maximum part height or	Digitare l'altezza massima di ogni parte o
+Enter mline editing option	Indicare l'opzione di modifica della multilinea
+Enter mline style name	Digitare il nome dello stile di multilinea
+Enter name for new layer (becomes the current layer)	Digitare il nome del nuovo layer (diventa il layer corrente)
+Enter name for new scale	Digitare il nome della nuova scala
+Enter name for new viewport configuration	Digitare il nome della nuova configurazione di finestre
+Enter name list for new layer(s)	Digitare i nomi dei nuovi layer
+Enter name list of layer(s) for color {}	Digitare i layer a cui assegnare il colore {}
+Enter name list of layer(s) for linetype "{}"	Digitare i layer a cui assegnare il tipo di linea "{}"
+Enter name list of layer(s) for lineweight {}mm	Digitare i layer a cui assegnare lo spessore di linea {}mm
+Enter name list of layer(s) for transparency {}%	Digitare i layer a cui assegnare la trasparenza {}%
+Enter name list of layer(s) to apply description	Digitare i layer a cui assegnare la descrizione
+Enter name list of layer(s) to freeze	Digitare i layer da congelare
+Enter name list of layer(s) to lock	Digitare i layer da bloccare
+Enter name list of layer(s) to thaw	Digitare i layer da scongelare
+Enter name list of layer(s) to turn off	Digitare i layer da disattivare
+Enter name list of layer(s) to turn on	Digitare i layer da attivare
+Enter name list of layer(s) to unlock	Digitare i layer da sbloccare
+Enter name of LISP file to load	Digitare il nome del file LISP da caricare
+Enter name of block to manage	Digitare il nome del blocco da gestire
+Enter name of block to sync	Digitare il nome del blocco da sincronizzare
+Enter name of breakline symbol block (. for the built-in symbol)	Digitare il nome del blocco del simbolo di interruzione (. per quello interno)
+Enter name of drawing file to recover	Digitare il nome del disegno da recuperare
+Enter name of file to {}	Digitare il nome del file ({})
+Enter name of layout to copy	Digitare il nome del layout da copiare
+Enter name of layout to delete	Digitare il nome del layout da eliminare
+Enter name of linetype file	Digitare il nome del file dei tipi di linea
+Enter name of new layout	Digitare il nome del nuovo layout
+Enter name of scale to delete	Digitare il nome della scala da eliminare
+Enter name of script file	Digitare il nome del file di script
+Enter name of viewport configuration to restore	Digitare la configurazione di finestre da ripristinare
+Enter name(s) of new layers frozen in all viewports	Digitare i nuovi layer congelati in tutte le finestre
+Enter name(s) of viewport configurations to delete	Digitare le configurazioni di finestre da eliminare
+Enter name(s) of viewport configurations to list	Digitare le configurazioni di finestre da elencare
+Enter name(s) to purge	Digitare i nomi da eliminare
+Enter named scale to add	Digitare la scala da aggiungere
+Enter named scale to delete	Digitare la scala da eliminare
+Enter new attribute value	Digitare il nuovo valore dell'attributo
+Enter new color	Digitare il nuovo colore
+Enter new default value	Digitare il nuovo valore predefinito
+Enter new dimension text	Digitare il nuovo testo di quota
+Enter new group name	Digitare il nuovo nome del gruppo
+Enter new layer name	Digitare il nuovo nome del layer
+Enter new layout name	Digitare il nuovo nome del layout
+Enter new linetype scale factor	Digitare il nuovo fattore di scala del tipo di linea
+Enter new order	Digitare il nuovo ordine
+Enter new path for "{}"	Digitare il nuovo percorso di "{}"
+Enter new prompt	Digitare la nuova richiesta
+Enter new string	Digitare la nuova stringa
+Enter new tag	Digitare la nuova etichetta
+Enter new value for dimension variable {}	Digitare il nuovo valore della variabile di quota {}
+Enter new value for {}	Digitare il nuovo valore di {}
+Enter new weight (current = {})	Digitare il nuovo peso (corrente = {})
+Enter new {} name	Digitare il nuovo nome ({})
+Enter next line of text (empty line to finish)	Digitare la riga di testo successiva (riga vuota per finire)
+Enter number of actions	Digitare il numero di azioni
+Enter number of items in array	Digitare il numero di elementi della serie
+Enter object ordering option	Indicare l'ordine degli oggetti
+Enter object type to rename	Indicare il tipo di oggetto da rinominare
+Enter obliquing angle (press ENTER for none)	Digitare l'angolo di inclinazione (INVIO per nessuno)
+Enter old group name	Digitare il nome attuale del gruppo
+Enter old layer name	Digitare il nome attuale del layer
+Enter old {} name	Digitare il nome attuale ({})
+Enter option	Indicare un'opzione
+Enter precision (0-8)	Digitare la precisione (0-8)
+Enter properties to match (SELECTSIMILARMODE bit code)	Digitare le proprietà da confrontare (codice di SELECTSIMILARMODE)
+Enter scale ratio (paper units:drawing units)	Digitare il rapporto di scala (unità carta:unità disegno)
+Enter second angle constraint	Digitare il secondo vincolo angolare
+Enter second tolerance value	Digitare il secondo valore di tolleranza
+Enter spline creation method	Indicare il metodo di creazione della spline
+Enter string to change	Digitare la stringa da modificare
+Enter style name	Digitare il nome dello stile
+Enter symbol type to bind	Indicare il tipo di simbolo da unire
+Enter target layer name	Digitare il nome del layer di destinazione
+Enter text (use \P for new paragraphs)	Digitare il testo (\P per un nuovo paragrafo)
+Enter text color (name, index or ByBlock)	Digitare il colore del testo (nome, indice o DaBlocco)
+Enter text for cell {} (=formula)	Digitare il testo della cella {} (=formula)
+Enter text height	Digitare l'altezza del testo
+Enter text style name	Digitare il nome dello stile di testo
+Enter the drawing to compare with (an open drawing's name or a file path)	Digitare il disegno con cui confrontare (un disegno aperto o un file)
+Enter the maximum points for leader line	Digitare il numero massimo di punti della direttrice
+Enter the number of columns	Digitare il numero di colonne
+Enter the number of levels	Digitare il numero di livelli
+Enter the number of operations to undo	Digitare il numero di operazioni da annullare
+Enter the number of rows	Digitare il numero di righe
+Enter the output	Indicare l'uscita
+Enter the paper name	Digitare il nome del foglio
+Enter the paper width,height in mm	Digitare larghezza,altezza del foglio in mm
+Enter the plotter to add a paper size to	Digitare il plotter a cui aggiungere un formato
+Enter the plotter to delete	Digitare il plotter da eliminare
+Enter the position of the first object to move (0-{})	Digitare la posizione del primo oggetto da spostare (0-{})
+Enter the position to move it to (0-{})	Digitare la nuova posizione (0-{})
+Enter three values from 0 to 255, separated by commas.	Digitare tre valori da 0 a 255 separati da virgole.
+Enter tolerance location	Indicare la posizione della tolleranza
+Enter transparency value (0-90)	Digitare il valore di trasparenza (0-90)
+Enter trim method	Indicare il metodo di taglio
+Enter type of dimension editing	Indicare il tipo di modifica della quota
+Enter type of unused objects to purge	Indicare il tipo di oggetti inutilizzati da eliminare
+Enter type of value modification	Indicare il tipo di modifica del valore
+Enter value	Digitare il valore
+Enter value for {}	Digitare il valore di {}
+Enter variable name	Digitare il nome della variabile
+Enter view name to restore	Digitare il nome della vista da ripristinare
+Enter view name to save	Digitare il nome della vista da salvare
+Enter view name(s) to delete	Digitare i nomi delle viste da eliminare
+Enter view name(s) to list	Digitare i nomi delle viste da elencare
+Enter viewport arrangement	Indicare la disposizione delle finestre
+Enter viewport configuration name	Digitare il nome della configurazione di finestre
+Enter what to pick	Indicare che cosa selezionare
+Enter width,height in mm.	Digitare larghezza,altezza in mm.
+Enter xref name(s) to {}	Digitare i nomi degli xrif ({})
+Enter xref(s) to list	Digitare gli xrif da elencare
+Erase polyline?	Cancellare la polilinea?
+Erase source object after offsetting?	Cancellare l'oggetto di origine dopo l'offset?
+Erase source objects?	Cancellare gli oggetti di origine?
+First point of mid	Primo punto per il punto medio
+First tracking point	Primo punto di puntamento
+Fix any errors detected?	Correggere gli errori trovati?
+Get from the drawing	Prendere dal disegno
+Guide crosshairs along cloud path	Guidare il mirino lungo il percorso della nuvola
+Indicate dimension point to add	Indicare il punto di quota da aggiungere
+Indicate dimension point to remove	Indicare il punto di quota da rimuovere
+Internal error; press Enter to end the command	Errore interno; premere INVIO per terminare il comando
+Invisible?	Invisibile?
+Isometric plane?	Piano isometrico?
+Keep associative objects	Mantenere gli oggetti associativi
+Linetype {} is already loaded. Reload it?	Il tipo di linea {} è già caricato. Ricaricarlo?
+Lock the view of viewports?	Bloccare la vista delle finestre?
+Next point (Press ENTER to end tracking)	Punto successivo (INVIO per terminare il puntamento)
+No mark: undo everything?	Nessun contrassegno: annullare tutto?
+Number of objects to move	Numero di oggetti da spostare
+Object selected is not a polyline. Do you want to turn it into one?	L'oggetto selezionato non è una polilinea. Trasformarlo in polilinea?
+Optimize segments within polylines	Ottimizzare i segmenti delle polilinee
+Pick a table cell	Fare clic su una cella della tabella
+Pick an internal point for the new boundary	Fare clic su un punto interno al nuovo contorno
+Pick internal point	Fare clic su un punto interno
+Property to ignore or compare again (ignored: {})	Proprietà da ignorare o confrontare di nuovo (ignorate: {})
+Purge {} "{}"?	Eliminare {} "{}"?
+Really want layer "{}" (the CURRENT layer) off?	Disattivare davvero il layer "{}" (il layer CORRENTE)?
+Red, Green, Blue	Rosso, Verde, Blu
+Reset the scale list to the defaults?	Ripristinare l'elenco predefinito delle scale?
+Rotate arrayed items?	Ruotare gli elementi della serie?
+Save changes to array?	Salvare le modifiche alla serie?
+Save changes to block "{}"?	Salvare le modifiche al blocco "{}"?
+Save layer settings with views?	Salvare le impostazioni dei layer con le viste?
+Scale objects based on alignment points?	Scalare gli oggetti in base ai punti di allineamento?
+Second point of mid	Secondo punto per il punto medio
+Select a block	Selezionare un blocco
+Select a content type	Indicare il tipo di contenuto
+Select a different viewport to join.	Selezionare un'altra finestra da unire.
+Select a dimension.	Selezionare una quota.
+Select a leader type	Indicare il tipo di direttrice
+Select a line, arc, open polyline, elliptical arc or open spline.	Selezionare una linea, un arco, una polilinea aperta, un arco ellittico o una spline aperta.
+Select a line, polyline segment or ellipse	Selezionare una linea, un segmento di polilinea o un'ellisse
+Select a linear or aligned dimension.	Selezionare una quota lineare o allineata.
+Select a multileader	Selezionare una multidirettrice
+Select a multileader.	Selezionare una multidirettrice.
+Select a multiline.	Selezionare una multilinea.
+Select a polyline segment.	Selezionare un segmento di polilinea.
+Select a table	Selezionare una tabella
+Select a viewport	Selezionare una finestra
+Select a viewport.	Selezionare una finestra.
+Select an arc or circle.	Selezionare un arco o un cerchio.
+Select an arc, circle or ellipse	Selezionare un arco, un cerchio o un'ellisse
+Select an arc, circle or line.	Selezionare un arco, un cerchio o una linea.
+Select an arc.	Selezionare un arco.
+Select an item in array to replace	Selezionare un elemento della serie da sostituire
+Select an object on the layer to be frozen	Selezionare un oggetto sul layer da congelare
+Select an object on the layer to be locked	Selezionare un oggetto sul layer da bloccare
+Select an object on the layer to be turned off	Selezionare un oggetto sul layer da disattivare
+Select an object on the layer to be unlocked	Selezionare un oggetto sul layer da sbloccare
+Select annotative objects	Selezionare gli oggetti annotativi
+Select arcs to join to source	Selezionare gli archi da unire all'origine
+Select array	Selezionare la serie
+Select at least one region.	Selezionare almeno una regione.
+Select attributes	Selezionare gli attributi
+Select base dimension	Selezionare la quota base
+Select base point of replacement objects	Selezionare il punto base degli oggetti sostitutivi
+Select block reference	Selezionare un riferimento di blocco
+Select boundary edges ...	Selezionare i limiti ...
+Select boundary objects (Enter finds them)	Selezionare gli oggetti di contorno (INVIO per trovarli)
+Select clipping object	Selezionare l'oggetto di ritaglio
+Select closed boundary objects to add	Selezionare gli oggetti chiusi da aggiungere al contorno
+Select cutting edges ...	Selezionare i limiti di taglio ...
+Select destination object(s)	Selezionare gli oggetti di destinazione
+Select dimension	Selezionare una quota
+Select dimension to add jog	Selezionare la quota a cui aggiungere la zigrinatura
+Select dimension to add/remove break	Selezionare la quota in cui aggiungere o rimuovere l'interruzione
+Select dimensions to space	Selezionare le quote da distanziare
+Select dominant viewport	Selezionare la finestra principale
+Select elliptical arcs to join to source	Selezionare gli archi ellittici da unire all'origine
+Select first mline	Selezionare la prima multilinea
+Select geometry to dimension	Selezionare la geometria da quotare
+Select grip	Selezionare un grip
+Select grip to edit array	Selezionare un grip per modificare la serie
+Select grips	Selezionare i grip
+Select group	Selezionare un gruppo
+Select hatch object	Selezionare un tratteggio
+Select item in array	Selezionare un elemento della serie
+Select jog to remove	Selezionare la zigrinatura da rimuovere
+Select mline	Selezionare una multilinea
+Select multileader to align to	Selezionare la multidirettrice a cui allineare
+Select new datum point	Selezionare il nuovo punto di riferimento
+Select object on layer to delete	Selezionare un oggetto sul layer da eliminare
+Select object on layer to merge	Selezionare un oggetto sul layer da unire
+Select object on target layer	Selezionare un oggetto sul layer di destinazione
+Select object to break dimension	Selezionare l'oggetto che interrompe la quota
+Select object to clip viewport	Selezionare l'oggetto con cui ritagliare la finestra
+Select object to count	Selezionare l'oggetto da contare
+Select objects other than the array.	Selezionare oggetti diversi dalla serie.
+Select objects to add to the group	Selezionare gli oggetti da aggiungere al gruppo
+Select objects to erase	Selezionare gli oggetti da cancellare
+Select objects to join to the spline	Selezionare gli oggetti da unire alla spline
+Select objects to join to the spline.	Selezionare gli oggetti da unire alla spline.
+Select objects to remove from the group	Selezionare gli oggetti da rimuovere dal gruppo
+Select objects to stretch by crossing-window or crossing-polygon...	Selezionare gli oggetti da stirare con finestra o poligono di intersezione...
+Select one or more regions.	Selezionare una o più regioni.
+Select point	Selezionare un punto
+Select reference	Selezionare il riferimento
+Select reference objects	Selezionare gli oggetti di riferimento
+Select regions to subtract ..	Selezionare le regioni da sottrarre ..
+Select regions to subtract from ..	Selezionare le regioni da cui sottrarre ..
+Select regions to subtract from.	Selezionare le regioni da cui sottrarre.
+Select replacement objects	Selezionare gli oggetti sostitutivi
+Select second mline	Selezionare la seconda multilinea
+Select source object	Selezionare l'oggetto di origine
+Select spline-fit polylines to convert	Selezionare le polilinee adattate a spline da convertire
+Select two different multilines.	Selezionare due multilinee diverse.
+Select two different segments of the polyline.	Selezionare due segmenti diversi della polilinea.
+Select two segments.	Selezionare due segmenti.
+Select viewport to clip	Selezionare la finestra da ritagliare
+Select viewport to join	Selezionare la finestra da unire
+Select viewports	Selezionare le finestre
+Select xref	Selezionare un xrif
+Sort text top-down?	Ordinare i testi dall'alto in basso?
+Specify a fit tolerance	Specificare la tolleranza di adattamento
+Specify a point away from the vertex.	Specificare un punto lontano dal vertice.
+Specify a point on the arc	Specificare un punto sull'arco
+Specify a point on the spline	Specificare un punto sulla spline
+Specify a precision	Specificare la precisione
+Specify angle for dimension text	Specificare l'angolo del testo di quota
+Specify block attachment	Specificare l'attacco del blocco
+Specify center location override	Specificare la posizione sostitutiva del centro
+Specify center of isocircle	Specificare il centro del cerchio isometrico
+Specify center of view box	Specificare il centro del riquadro della vista
+Specify center point	Specificare il punto centrale
+Specify chamfer angle from the first line	Specificare l'angolo di cimatura dalla prima linea
+Specify chamfer length on the first line	Specificare la lunghezza di cimatura sulla prima linea
+Specify collected multileader location	Specificare la posizione delle multidirettrici raccolte
+Specify column height	Specificare l'altezza delle colonne
+Specify column width	Specificare la larghezza delle colonne
+Specify control point	Specificare un punto di controllo
+Specify corner of viewport	Specificare l'angolo della finestra
+Specify diameter of isocircle	Specificare il diametro del cerchio isometrico
+Specify dimension line position	Specificare la posizione della linea di quota
+Specify direction	Specificare la direzione
+Specify direction (first point)	Specificare la direzione (primo punto)
+Specify direction (second point)	Specificare la direzione (secondo punto)
+Specify direction of chord for arc	Specificare la direzione della corda dell'arco
+Specify direction of vertex tangent	Specificare la direzione della tangente al vertice
+Specify end parameter	Specificare il parametro finale
+Specify end point or length change	Specificare il punto finale o la variazione di lunghezza
+Specify end tangent	Specificare la tangente finale
+Specify endpoint of the arc	Specificare il punto finale dell'arco
+Specify existing fit point	Specificare un punto di interpolazione esistente
+Specify first break point	Specificare il primo punto di interruzione
+Specify first corner of the unit cell	Specificare il primo angolo della cella unitaria
+Specify first fence point	Specificare il primo punto dell'intercettazione
+Specify first point for arc length dimension	Specificare il primo punto della quota di lunghezza d'arco
+Specify first point for breakline	Specificare il primo punto della linea di interruzione
+Specify first point of first line	Specificare il primo punto della prima linea
+Specify first point of second line	Specificare il primo punto della seconda linea
+Specify first polygon point	Specificare il primo punto del poligono
+Specify fit point	Specificare un punto di interpolazione
+Specify gutter width	Specificare la distanza tra le colonne
+Specify insertion point of the table	Specificare il punto di inserimento della tabella
+Specify jog location	Specificare la posizione della zigrinatura
+Specify jog location (or press ENTER)	Specificare la posizione della zigrinatura (o premere INVIO)
+Specify leader arrowhead location	Specificare la posizione della freccia della direttrice
+Specify leaders to remove	Specificare le direttrici da rimuovere
+Specify length of line	Specificare la lunghezza della linea
+Specify linetype name	Specificare il nome del tipo di linea
+Specify location for break symbol	Specificare la posizione del simbolo di interruzione
+Specify location of the block	Specificare la posizione del blocco
+Specify location of the text	Specificare la posizione del testo
+Specify new angle	Specificare il nuovo angolo
+Specify new fit point	Specificare il nuovo punto di interpolazione
+Specify new length	Specificare la nuova lunghezza
+Specify new location	Specificare la nuova posizione
+Specify new location for dimension text	Specificare la nuova posizione del testo di quota
+Specify new point on spline	Specificare il nuovo punto sulla spline
+Specify new vertex point	Specificare il nuovo vertice
+Specify next fence point	Specificare il punto successivo dell'intercettazione
+Specify number of columns	Specificare il numero di colonne
+Specify other corner	Specificare l'altro angolo
+Specify quadrant	Specificare il quadrante
+Specify radius	Specificare il raggio
+Specify radius of isocircle	Specificare il raggio del cerchio isometrico
+Specify reference angle	Specificare l'angolo di riferimento
+Specify reference length	Specificare la lunghezza di riferimento
+Specify rotation around major axis	Specificare la rotazione attorno all'asse maggiore
+Specify scale factor for XYZ axes	Specificare il fattore di scala per gli assi XYZ
+Specify second chamfer distance	Specificare la seconda distanza di cimatura
+Specify second point for arc length dimension	Specificare il secondo punto della quota di lunghezza d'arco
+Specify second point for breakline	Specificare il secondo punto della linea di interruzione
+Specify second point of first line	Specificare il secondo punto della prima linea
+Specify second point of second line	Specificare il secondo punto della seconda linea
+Specify second point on arc	Specificare il secondo punto sull'arco
+Specify size of view box	Specificare la dimensione del riquadro della vista
+Specify spacing	Specificare la spaziatura
+Specify start parameter	Specificare il parametro iniziale
+Specify start tangent	Specificare la tangente iniziale
+Specify temporary OTRACK point	Specificare il punto di puntamento temporaneo
+Specify text height	Specificare l'altezza del testo
+Specify the angle between items	Specificare l'angolo tra gli elementi
+Specify the angle to fill (+=ccw, -=cw)	Specificare l'angolo da riempire (+=antiorario, -=orario)
+Specify the distance between columns	Specificare la distanza tra le colonne
+Specify the distance between levels	Specificare la distanza tra i livelli
+Specify the distance between rows	Specificare la distanza tra le righe
+Specify the distance between the first and last column	Specificare la distanza tra la prima e l'ultima colonna
+Specify the distance between the first and last level	Specificare la distanza tra il primo e l'ultimo livello
+Specify the distance between the first and last row	Specificare la distanza tra la prima e l'ultima riga
+Specify the incrementing elevation between rows	Specificare l'incremento di elevazione tra le righe
+Specify the new angle	Specificare il nuovo angolo
+Specify the pattern origin	Specificare l'origine del modello
+Specify the reference angle	Specificare l'angolo di riferimento
+Specify the tangent direction for the start point of arc	Specificare la direzione della tangente nel punto iniziale dell'arco
+Specify tolerance	Specificare la tolleranza
+Specify total width	Specificare la larghezza totale
+Specify width	Specificare la larghezza
+Specify starting half-width	Specificare la mezza larghezza iniziale
+Specify ending half-width	Specificare la mezza larghezza finale
+Specify starting width	Specificare la larghezza iniziale
+Specify ending width	Specificare la larghezza finale
+Type of boundary object	Tipo di oggetto di contorno
+Use landing	Usare la linea di attacco
+Verify each name to be purged?	Verificare ogni nome da eliminare?
+Where should the data go?	Dove inserire i dati?
+Word-wrap text?	Mandare a capo il testo?
+** Command not allowed in Model Tab ** (switch to a layout first)	** Comando non consentito nella scheda Modello ** (passare prima a un layout)
+** STRETCH **	** STIRA **
+*Cancel*	*Annullato*
+*Invalid selection*	*Selezione non valida*
+0 found	0 trovati
+1 found	1 trovato
+{} found, {} total	{} trovati, {} in totale
+{} found	{} trovati
+{} total	{} in totale
+1 object was on a locked layer.	1 oggetto era su un layer bloccato.
+{} objects were on a locked layer.	{} oggetti erano su un layer bloccato.
+{} is not available yet.	{} non è ancora disponibile.
+{}: not available yet	{}: non ancora disponibile
+A closed spline has no end tangents.	Una spline chiusa non ha tangenti alle estremità.
+A multileader needs a leader line or content; nothing was drawn.	Una multidirettrice richiede una direttrice o un contenuto; nulla è stato disegnato.
+A rotation axis (3D) is not available yet; specify the center point.	L'asse di rotazione (3D) non è ancora disponibile; specificare il punto centrale.
+A transparent command is already in progress.	Un comando trasparente è già in corso.
+Active Layout: {}	Layout attivo: {}
+All edits have been undone.	Tutte le modifiche sono state annullate.
+Analyzing the selected data... {} loop(s)	Analisi dei dati selezionati... {} contorni
+BOUNDARY created {} polyline(s)	CONTORNI ha creato {} polilinee
+Block {}: {} reference{} in the drawing.	Blocco {0}: {1} riferimenti nel disegno.
+Block "{}" not found.	Blocco "{}" non trovato.
+Block "{}" defined with {} object(s).	Blocco "{}" definito con {} oggetti.
+Block "{}" saved.	Blocco "{}" salvato.
+Cannot copy to xref-dependent layer "{}".	Impossibile copiare sul layer "{}", che dipende da un xrif.
+Cannot delete the current layer "{}".	Impossibile eliminare il layer corrente "{}".
+Cannot find layer "{}".	Layer "{}" non trovato.
+Cannot freeze layer "{}". It is the CURRENT layer.	Impossibile congelare il layer "{}": è il layer CORRENTE.
+Cannot join to a closed spline.	Impossibile unire a una spline chiusa.
+Cannot measure that object.	Impossibile misurare l'oggetto.
+Cannot merge into xref-dependent layer "{}".	Impossibile unire nel layer "{}", che dipende da un xrif.
+Cannot merge layer "{}" into itself.	Impossibile unire il layer "{}" a se stesso.
+Cannot offset that object.	Impossibile creare l'offset dell'oggetto.
+Circle does not exist.	Il cerchio non esiste.
+Clipboard is empty.	Gli Appunti sono vuoti.
+Clipping boundary deleted.	Contorno di ritaglio eliminato.
+Continuity = {}	Continuità = {}
+Current active settings: {}	Impostazioni attive: {}
+Current layer:  "{}"	Layer corrente:  "{}"
+Current linetype: "{}"	Tipo di linea corrente: "{}"
+Current length: {}, included angle: {}	Lunghezza corrente: {}, angolo inscritto: {}
+Current length: {}	Lunghezza corrente: {}
+Current line-width is {}	La larghezza di linea corrente è {}
+Current point modes:  PDMODE={}  PDSIZE={}	Modi punto correnti:  PDMODE={}  PDSIZE={}
+Current settings: Justification = {}, Scale = {}, Style = {}	Impostazioni correnti: Giustificazione = {}, Scala = {}, Stile = {}
+Current settings: Method=CV   Degree={}	Impostazioni correnti: Metodo=VC   Grado={}
+Current settings: Method=Fit   Knots={}	Impostazioni correnti: Metodo=Interpolazione   Nodi={}
+Current settings: Mode = {}, Radius = {}	Impostazioni correnti: Modalità = {}, Raggio = {}
+Current settings: {}	Impostazioni correnti: {}
+Current text style:  "{}"  Text height:  {}  Annotative:  {}  Justify:  Left	Stile di testo corrente:  "{}"  Altezza testo:  {}  Annotativo:  {}  Giustificato:  Sinistra
+Current text style:  "{}"  Text height:  {}  Annotative:  {}	Stile di testo corrente:  "{}"  Altezza testo:  {}  Annotativo:  {}
+Defined blocks: {}	Blocchi definiti: {}
+Dimension text = {}	Testo di quota = {}
+Distance = {}	Distanza = {}
+Do you wish to continue?	Continuare?
+Edit the source objects, then enter ARRAYCLOSE to save or discard the changes.	Modificare gli oggetti di origine, poi digitare ARRAYCLOSE per salvare o scartare le modifiche.
+Everything has been undone	È stato annullato tutto
+Group reordered.	Gruppo riordinato.
+Group {} ungrouped.	Gruppo {} separato.
+Group {} has no objects left and was deleted.	Il gruppo {} non contiene più oggetti ed è stato eliminato.
+Group {} renamed to {}.	Gruppo {} rinominato in {}.
+Group "{}" created with {} object(s).	Gruppo "{}" creato con {} oggetti.
+Unnamed group {} created with {} object(s).	Gruppo senza nome {} creato con {} oggetti.
+Insert mode: Copy (nested objects are copied as independent objects).	Modalità di inserimento: Copia (gli oggetti nidificati sono copiati come oggetti indipendenti).
+Internal error in {}: {}	Errore interno in {}: {}
+Invalid block name.	Nome di blocco non valido.
+Invalid group name.	Nome di gruppo non valido.
+Invalid input: {}	Dato non valido: {}
+Invalid option keyword.	Parola chiave non valida.
+Invalid option.	Opzione non valida.
+Invalid point.	Punto non valido.
+Key points are not available yet; specify a point.	I punti chiave non sono ancora disponibili; specificare un punto.
+Layer "{}" created.	Layer "{}" creato.
+Layer "{}" not found.	Layer "{}" non trovato.
+Layer "{}" is now current.	Il layer "{}" è ora corrente.
+Layout "{}" copied to "{}".	Layout "{}" copiato in "{}".
+Layout "{}" deleted.	Layout "{}" eliminato.
+Layout "{}" not found.	Layout "{}" non trovato.
+Linetype "{}" is not loaded. Load it with the LINETYPE command.	Il tipo di linea "{}" non è caricato. Caricarlo con il comando TIPOLINEA.
+Linetype {} is already loaded.	Il tipo di linea {} è già caricato.
+Linetype {} reloaded.	Tipo di linea {} ricaricato.
+Linetype {} loaded.	Tipo di linea {} caricato.
+Linetype(s) {} loaded.	Tipi di linea {} caricati.
+Loaded linetypes: {}	Tipi di linea caricati: {}
+Loaded linetypes:	Tipi di linea caricati:
+Loaded multiline styles: {}	Stili di multilinea caricati: {}
+Merged {} into "{}": {} moved.	{} uniti in "{}": {} oggetti spostati.
+Minimum arc length: {}   Maximum arc length: {}   Style: Normal   Type: {}	Lunghezza minima arco: {}   Lunghezza massima arco: {}   Stile: Normale   Tipo: {}
+Nested object: {}	Oggetto nidificato: {}
+No annotative objects selected.	Nessun oggetto annotativo selezionato.
+No dimensions selected.	Nessuna quota selezionata.
+No group named "{}".	Nessun gruppo con nome "{}".
+No hatch selected.	Nessun tratteggio selezionato.
+No layout matches "{}".	Nessun layout corrisponde a "{}".
+No leader to remove.	Nessuna direttrice da rimuovere.
+No line or arc to continue.	Nessuna linea o arco da continuare.
+No linear dimension to continue. Create one with DIMLINEAR first.	Nessuna quota lineare da continuare. Crearne prima una con QUOTALINEA.
+No matching groups found.	Nessun gruppo corrispondente trovato.
+No object found.	Nessun oggetto trovato.
+No table cell there.	Nessuna cella di tabella in quel punto.
+No table there.	Nessuna tabella in quel punto.
+No text objects selected.	Nessun testo selezionato.
+No viewport found there.	Nessuna finestra in quel punto.
+No xref matches "{}".	Nessun xrif corrisponde a "{}".
+No xrefs are attached.	Nessun xrif attaccato.
+Nothing to undo.	Niente da annullare.
+Nothing to redo.	Niente da ripetere.
+Number of turns = {}     Twist=CCW	Numero di giri = {}     Torsione=Antioraria
+Object cannot be dimensioned this way.	L'oggetto non può essere quotato in questo modo.
+Object not converted: {}.	Oggetto non convertito: {}.
+Object selected is not a circle or arc.	L'oggetto selezionato non è un cerchio o un arco.
+Object selected is not a dimension.	L'oggetto selezionato non è una quota.
+Performing global editing of attribute values.	Modifica globale dei valori degli attributi.
+Point or option keyword required.	Serve un punto o una parola chiave di opzione.
+Replaced items were restored.	Gli elementi sostituiti sono stati ripristinati.
+Requires a geometric characteristic or None.	Serve una caratteristica geometrica o Nessuno.
+Requires a non-negative number or Auto.	Serve un numero non negativo o Auto.
+Requires a non-negative number.	Serve un numero non negativo.
+Requires a number.	Serve un numero.
+Requires a point.	Serve un punto.
+Requires a positive number or Off.	Serve un numero positivo o OFF.
+Requires a positive number.	Serve un numero positivo.
+Requires a valid angle.	Serve un angolo valido.
+Requires a whole number between {} and {}.	Serve un numero intero tra {} e {}.
+Requires an integer between {} and {}.	Serve un numero intero tra {} e {}.
+Requires the name of a block defined in the drawing.	Serve il nome di un blocco definito nel disegno.
+Resuming {} command.	Ripresa del comando {}.
+Revision cloud finished.	Nuvola di revisione completata.
+Rotating/scaling a copy of the selected objects.	Rotazione/scala di una copia degli oggetti selezionati.
+Row elevations need an associative array; the copies stay at the same elevation.	Le elevazioni delle righe richiedono una serie associativa; le copie restano alla stessa elevazione.
+Scales of the selected objects: {}	Scale degli oggetti selezionati: {}
+Selected layers: {}.	Layer selezionati: {}.
+Table in {} part(s).	Tabella in {} parti.
+Text styles: {}	Stili di testo: {}
+The array no longer exists; the edited objects stay in the drawing.	La serie non esiste più; gli oggetti modificati restano nel disegno.
+The changes to the array were discarded.	Le modifiche alla serie sono state scartate.
+The feature control frame is empty.	Il riquadro delle tolleranze è vuoto.
+The object is not a table.	L'oggetto non è una tabella.
+The selected object has no area.	L'oggetto selezionato non ha area.
+The spline has no fit data.	La spline non ha punti di interpolazione.
+The two points must be different.	I due punti devono essere diversi.
+Third pair ignored (2D align).	Terza coppia ignorata (allineamento 2D).
+Total area = {}	Area totale = {}
+Total xref(s): {}	Totale xrif: {}
+Type = Path  Associative = {}	Tipo = Percorso  Associativo = {}
+Type = Polar  Associative = {}	Tipo = Polare  Associativo = {}
+Type = Rectangular  Associative = {}	Tipo = Rettangolare  Associativo = {}
+Unknown dimension variable "{}".	Variabile di quota "{}" sconosciuta.
+Unknown pattern {}. Available: {}	Modello {} sconosciuto. Disponibili: {}
+Unknown pattern {}.	Modello {} sconosciuto.
+Unknown variable {}. Type SETVAR ? to list variables.	Variabile {} sconosciuta. Digitare SETVAR ? per l'elenco delle variabili.
+View "{}" replaced.	Vista "{}" sostituita.
+View "{}" saved.	Vista "{}" salvata.
+View "{}" restored.	Vista "{}" ripristinata.
+Viewport created, zoomed to the model extents.	Finestra creata, con zoom sulle estensioni del modello.
+Written to {}.	Scritto in {}.
+Xref "{}" bound.	Xrif "{}" unito.
+Xref "{}" detached.	Xrif "{}" distaccato.
+Xref "{}" unloaded.	Xrif "{}" scaricato.
+You are about to delete {} and every object on it from this drawing.	Si sta per eliminare {} e tutti gli oggetti che contiene da questo disegno.
+You are about to merge {} into layer "{}".	Si sta per unire {} nel layer "{}".
+{} = {} (read only)	{} = {} (sola lettura)
+{} attribute{} changed.	{0} attributi modificati.
+{} attribute{} selected.	{0} attributi selezionati.
+{} command alias(es) loaded from {}.	{} alias di comando caricati da {}.
+{} command alias(es) loaded.	{} alias di comando caricati.
+{} dimension(s) created.	{} quote create.
+{} dimension(s) changed.	{} quote modificate.
+{} dimension(s) spaced.	{} quote distanziate.
+{} lines were chamfered	{} linee cimate
+{} lines were filleted	{} linee raccordate
+{} object(s) added to group {}.	{} oggetti aggiunti al gruppo {}.
+{} object(s) removed from group {}.	{} oggetti rimossi dal gruppo {}.
+{} object(s) changed from {} space to {} space.	{} oggetti passati dallo spazio {} allo spazio {}.
+{} object(s) converted to splines	{} oggetti convertiti in spline
+{} object(s) created.	{} oggetti creati.
+{} object(s) direction has been reversed.	Direzione invertita per {} oggetti.
+{} object(s) flattened.	{} oggetti appiattiti.
+{} objects joined into 1 {}	{} oggetti uniti in 1 {}
+{} segments added to polyline	{} segmenti aggiunti alla polilinea
+{} viewport(s) created, zoomed to the model extents.	{} finestre create, con zoom sulle estensioni del modello.
+{} viewport(s) selected.	{} finestre selezionate.
+{} multileader(s) aligned.	{} multidirettrici allineate.
+{} multileader(s) collected.	{} multidirettrici raccolte.
+{} copied and placed on layer "{}".	{} copiati e posti sul layer "{}".
+{} object(s) in the working set.	{} oggetti nel gruppo di lavoro.
+{} object(s) joined into the spline	{} oggetti uniti alla spline
+unknown command `{}`	Comando "{}" sconosciuto. Premere F1 per la Guida.
+command `{}` is not available right now: {}	Il comando {} non è disponibile in questo momento: {}

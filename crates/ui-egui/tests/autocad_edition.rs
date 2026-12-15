@@ -16,9 +16,10 @@ fn harness(tab: &str) -> Harness<'static, CadApp> {
 /// The window at `size` points (1 pixel per point).
 fn harness_sized(tab: &str, size: egui::Vec2) -> Harness<'static, CadApp> {
     let mut app = CadApp::new(Session::default(), Services::default());
+    app.apply_autocad_edition();
     app.run("new", serde_json::json!({})).unwrap();
     app.ui.start_tab = false;
-    app.apply_autocad_edition();
+    app.session.italian = true;
     app.ui.in_window_menu = true;
     app.windows_titlebar = true;
     app.ui.ribbon_tab = tab.into();
@@ -153,4 +154,23 @@ fn annulla_da_menu_non_avvia_unisci() {
     assert_eq!(app.session.doc().unwrap().model.len(), 0, "the line is undone");
     // Typed, U stays the alias of UNISCI.
     assert_eq!(resolve_alias("u"), "join");
+}
+
+/// While a command runs, the command line and its history read in Italian, the Italian options
+/// work from the keyboard, and Recent Commands still finds the command.
+#[test]
+fn riga_di_comando_in_italiano() {
+    let mut h = harness("home");
+    h.state_mut().session.cmdline("linea 10,10 60,10 60,60").unwrap();
+    h.run_steps(3);
+    assert!(h.state().session.italian, "the Italian interface turns the Italian options on");
+    if let Ok(dir) = std::env::var("CRAFT_UI_VISUAL_DIR") {
+        h.render().unwrap().save(format!("{dir}/autocad-it-comando-linea.png")).unwrap();
+    }
+    let before = h.state().session.doc().unwrap().model.iter().count();
+    h.state_mut().session.cmdline("c").unwrap();
+    let s = &h.state().session;
+    assert!(s.running.is_none(), "C is Chiudi");
+    assert_eq!(s.doc().unwrap().model.iter().count(), before + 1);
+    assert_eq!(s.recent_commands(1), ["line"]);
 }

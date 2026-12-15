@@ -558,6 +558,8 @@ fn prop_row(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui)) {
         v.widgets.hovered.bg_stroke = Stroke::NONE;
         v.widgets.active.bg_stroke = Stroke::NONE;
         ui.spacing_mut().button_padding = vec2(4.0, 1.0);
+        // Lists read in the same size as the other values.
+        ui.style_mut().override_font_id = Some(crate::theme::small());
         add(ui);
     });
     let bottom = ui.cursor().top().max(top + PROP_ROW_H);
@@ -633,7 +635,11 @@ fn edit_field(ui: &mut egui::Ui, id: egui::Id, value: String) -> Option<String> 
     let te = id.with("te");
     let resp = ui.add_sized(
         [w, PROP_ROW_H - 1.0],
-        egui::TextEdit::singleline(&mut buf).id(te).font(crate::theme::small()).frame(egui::Frame::NONE).margin(egui::Margin::symmetric(4, 2)),
+        egui::TextEdit::singleline(&mut buf)
+            .id(te)
+            .font(crate::theme::small())
+            .frame(egui::Frame::NONE.inner_margin(egui::Margin::symmetric(4, 0)))
+            .vertical_align(egui::Align::Center),
     );
     let mut out = None;
     // Keyboard focus from memory: `Response::has_focus` is false while the window itself is
@@ -829,9 +835,8 @@ fn read_only(ui: &mut egui::Ui, text: &str) {
     value_box(ui, crate::i18n::t(text), false, false).on_hover_text(crate::tl!("Read-only"));
 }
 
-/// The Properties header: All/My, the selection-type filter and the PICKADD / Select Objects /
-/// Quick Select buttons.
-fn properties_header(app: &mut CadApp, ui: &mut egui::Ui) {
+/// The Properties title with the All/My control.
+fn properties_title(app: &CadApp, ui: &mut egui::Ui) {
     let t = Tokens::get();
     let hr = section_header(ui, "Properties");
     // All | My segmented control ("My" property sets don't exist yet).
@@ -843,6 +848,19 @@ fn properties_header(app: &mut CadApp, ui: &mut egui::Ui) {
     ui.painter().text(half.center(), egui::Align2::CENTER_CENTER, crate::tl!("All"), crate::theme::small(), t.text);
     ui.painter().text(my.center(), egui::Align2::CENTER_CENTER, crate::tl!("My"), crate::theme::small(), t.text_faint);
     ui.interact(my, ui.id().with("prop_my"), Sense::hover()).on_hover_text(crate::tl!("My properties: not available yet"));
+}
+
+/// The Properties header: the title (without the ribbon), the selection-type filter and the
+/// PICKADD / Select Objects / Quick Select buttons.
+fn properties_header(app: &mut CadApp, ui: &mut egui::Ui) {
+    let t = Tokens::get();
+    // With the ribbon (the reference program's Windows layout) the palette's own tab names it,
+    // and the object type comes first.
+    if app.ui.show_ribbon {
+        ui.add_space(5.0);
+    } else {
+        properties_title(app, ui);
+    }
     let sel = app.session.selection();
     let pickadd = app.session.settings.pickadd;
     let Ok(d) = app.session.doc() else { return };
@@ -870,7 +888,12 @@ fn properties_header(app: &mut CadApp, ui: &mut egui::Ui) {
         ui.add_space(8.0);
         ui.spacing_mut().item_spacing = vec2(3.0, 0.0);
         let w = (ui.available_width() - 80.0).max(60.0);
-        let resp = ui.allocate_ui(vec2(w, 20.0), |ui| value_box(ui, &header, true, count > 0)).inner;
+        let (br, resp) = ui.allocate_exact_size(vec2(w - 6.0, 22.0), Sense::click());
+        // A list box, as in the reference program: field, frame and arrow.
+        ui.painter().rect_filled(br, 2.0, if count > 0 && resp.hovered() { t.control } else { t.field });
+        ui.painter().rect_stroke(br, 2.0, Stroke::new(1.0, t.border), egui::StrokeKind::Inside);
+        ui.painter().text(pos2(br.left() + 6.0, br.center().y), egui::Align2::LEFT_CENTER, &header, crate::theme::small(), t.text);
+        icons::paint(ui.painter(), Rect::from_center_size(pos2(br.right() - 10.0, br.center().y), vec2(10.0, 10.0)), Icon::ChevronDown, false);
         if count > 0 {
             // Narrow the selection to one object type.
             egui::Popup::from_toggle_button_response(&resp).width(w - 10.0).close_behavior(egui::PopupCloseBehavior::CloseOnClick).show(|ui| {

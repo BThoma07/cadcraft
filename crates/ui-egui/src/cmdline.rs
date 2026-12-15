@@ -7,6 +7,7 @@ use cadcraft_engine::Input;
 use egui::{Color32, Key, Pos2, Rect, Sense, Stroke, pos2, vec2};
 
 use crate::CadApp;
+use crate::i18n::riga::{self, command_name_shown};
 use crate::theme::Tokens;
 
 #[derive(Default)]
@@ -417,7 +418,7 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
     history(app, ui, canvas, bar);
     // History lines above the bar (the expanded window replaces them).
     let n = if app.cmd.expanded { 0 } else { visible_lines(app, canvas, bar) };
-    let lines: Vec<String> = app.session.log.iter().rev().take(n).rev().cloned().collect();
+    let lines: Vec<String> = app.session.log.iter().rev().take(n).rev().map(|l| riga::history(l)).collect();
     if !lines.is_empty() {
         let lh = 16.0;
         let hr = Rect::from_min_size(pos2(bar.left(), bar.top() - lh * lines.len() as f32 - 4.0), vec2(bar.width(), lh * lines.len() as f32 + 2.0));
@@ -452,25 +453,26 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
     match &prompt {
         Some(pr) => {
             // The grip modes name themselves ("** STRETCH **…").
-            let name = app.session.running.as_ref().filter(|r| r.id != "grip").map(|r| r.id.to_ascii_uppercase() + " ").unwrap_or_default();
+            let name = app.session.running.as_ref().filter(|r| r.id != "grip").map(|r| command_name_shown(&r.id) + " ").unwrap_or_default();
             let g = p.layout_no_wrap(name, font.clone(), t.text_faint);
             let gw = g.size().x;
             p.galley(pos2(x, bar.center().y - g.size().y / 2.0), g, t.text_faint);
             x += gw;
             // A LISP `get…` prompt shows as the routine wrote it (no keywords, default or colon added).
-            let message = if pr.raw { pr.display() } else { crate::i18n::t(&pr.message).to_string() };
+            let message = if pr.raw { pr.display() } else { riga::prompt_message(&pr.message) };
             let g = p.layout_no_wrap(message, font.clone(), t.text);
             let gw = g.size().x;
             p.galley(pos2(x, bar.center().y - g.size().y / 2.0), g, t.text);
             x += gw;
             if !pr.raw && !pr.keywords.is_empty() {
-                let g = p.layout_no_wrap(if pr.message.is_empty() { " [".into() } else { crate::tl!(" or [").into() }, font.clone(), t.text);
+                let open = if pr.message.is_empty() || pr.message.ends_with('?') { " [" } else { crate::tl!(" or [") };
+                let g = p.layout_no_wrap(open.into(), font.clone(), t.text);
                 let gw = g.size().x;
                 p.galley(pos2(x, bar.center().y - g.size().y / 2.0), g, t.text);
                 x += gw;
                 let kws = pr.keywords.clone();
-                for (i, k) in kws.iter().enumerate() {
-                    let g = p.layout_no_wrap(k.clone(), font.clone(), t.cmd_keyword);
+                for (i, (k, shown)) in kws.iter().zip(riga::options(&kws)).enumerate() {
+                    let g = p.layout_no_wrap(shown, font.clone(), t.cmd_keyword);
                     let r = Rect::from_min_size(pos2(x, bar.top() + 3.0), vec2(g.size().x, h - 6.0));
                     let resp = ui.interact(r, ui.id().with(("kw", i)), Sense::click());
                     if resp.hovered() {
@@ -495,7 +497,7 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
                 x += gw;
             }
             if let Some(d) = pr.default.as_ref().filter(|_| !pr.raw) {
-                let g = p.layout_no_wrap(format!(" <{d}>"), font.clone(), t.text);
+                let g = p.layout_no_wrap(format!(" <{}>", riga::prompt_default(d, &pr.keywords)), font.clone(), t.text);
                 let gw = g.size().x;
                 p.galley(pos2(x, bar.center().y - g.size().y / 2.0), g, t.text);
                 x += gw;
@@ -512,7 +514,8 @@ pub fn show(app: &mut CadApp, ui: &mut egui::Ui, canvas: Rect) {
         None => {
             if app.cmd.buffer.is_empty() {
                 p.text(
-                    pos2(x, bar.center().y),
+                    // Clear of the caret.
+                    pos2(x + 5.0, bar.center().y),
                     egui::Align2::LEFT_CENTER,
                     crate::tl!("Type a command"),
                     egui::FontId::proportional(12.5),
@@ -690,7 +693,7 @@ fn history_window(app: &CadApp, ui: &mut egui::Ui, r: Rect) {
             for l in log.get(rows).into_iter().flatten() {
                 let (row, _) = ui.allocate_exact_size(vec2(ui.available_width(), LINE_H), Sense::hover());
                 let p = ui.painter().with_clip_rect(row.intersect(ui.clip_rect()));
-                p.text(pos2(row.left(), row.center().y), egui::Align2::LEFT_CENTER, l, crate::theme::small(), t.text_dim);
+                p.text(pos2(row.left(), row.center().y), egui::Align2::LEFT_CENTER, riga::history(l), crate::theme::small(), t.text_dim);
             }
         },
     );

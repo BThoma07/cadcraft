@@ -28,6 +28,9 @@ mod workspace;
 use cadcraft_engine::Session;
 use cadcraft_ui_egui::{CadApp, Services, i18n};
 
+/// How often the workspace (palettes, docking) is saved while the app runs.
+const WORKSPACE_EVERY: std::time::Duration = std::time::Duration::from_secs(1);
+
 struct App {
     cad: CadApp,
     spacemouse: spacemouse::SpaceMouse,
@@ -37,12 +40,20 @@ struct App {
     system_animations: system_animations::SystemAnimations,
     workspace: workspace::Workspace,
     workspace_error: Option<String>,
+    /// When the workspace was last compared with its file.
+    workspace_checked: std::time::Instant,
     #[cfg(target_os = "macos")]
     native_menu: Option<native_menu::NativeMenu>,
 }
 
 impl App {
     fn persist_workspace(&mut self, final_attempt: bool) {
+        // Once a second, not every frame: comparing costs time while drawing, and dragging a
+        // palette's edge would write (and flush) the file at every step. Exiting saves the rest.
+        if !final_attempt && self.workspace_checked.elapsed() < WORKSPACE_EVERY {
+            return;
+        }
+        self.workspace_checked = std::time::Instant::now();
         let result = if final_attempt { self.workspace.save_on_exit(&self.cad.ui) } else { self.workspace.save_if_changed(&self.cad.ui) };
         if let Err(error) = result {
             if self.workspace_error.as_ref() != Some(&error) {
@@ -90,7 +101,6 @@ impl eframe::App for App {
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.cad.ui(ui);
-        self.persist_workspace(false);
     }
     /// A normal exit: the workspace is saved, and this run's autosave files are not needed (a
     /// crash leaves them for recovery).
@@ -435,6 +445,7 @@ fn main() -> eframe::Result {
                 spacemouse: spacemouse::SpaceMouse::start(cc.egui_ctx.clone()),
                 workspace,
                 workspace_error,
+                workspace_checked: std::time::Instant::now(),
                 #[cfg(target_os = "macos")]
                 native_menu: None,
             }))

@@ -2,6 +2,8 @@
 //! English strings remain lookup keys; command IDs, drawing data and automation stay unchanged.
 //! Add a catalog, a `LANGUAGES` row and a preference variant to introduce another language.
 
+pub mod riga;
+
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::sync::OnceLock;

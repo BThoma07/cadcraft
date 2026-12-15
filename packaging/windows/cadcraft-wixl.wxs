@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  CADCraft MSI made on Linux with wixl (msitools), for when the Windows workflow can't run:
+  see build-su-linux.sh. The same product as cadcraft.wxs (same upgrade code, folder, component
+  ids and registry entries), without its wizard pages: Windows shows its own progress window.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="CADCraft" Manufacturer="Learning Machines LLC" Version="$(var.Version)"
+      UpgradeCode="119D7D76-0167-4A9E-8F37-09DA0235F68E" Language="1033">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"
+        Description="CADCraft computer-aided design" Manufacturer="Learning Machines LLC" />
+    <Media Id="1" Cabinet="cadcraft.cab" EmbedCab="yes" />
+    <!-- Replaces any installed CADCraft up to and including this version. -->
+    <Upgrade Id="119D7D76-0167-4A9E-8F37-09DA0235F68E">
+      <UpgradeVersion Minimum="0.0.0" IncludeMinimum="yes" Maximum="$(var.Version)" IncludeMaximum="yes" Property="OLDCADCRAFT" />
+    </Upgrade>
+    <InstallExecuteSequence>
+      <RemoveExistingProducts After="InstallInitialize" />
+    </InstallExecuteSequence>
+    <Icon Id="CadcraftIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="CadcraftIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="CADCraft">
+          <Component Id="CadcraftApp" Guid="2AC18056-48DE-4079-AB79-4FDEF4FBB075" Win64="yes">
+            <File Id="CadcraftExe" Name="cadcraft.exe" Source="$(var.BinDir)/cadcraft.exe" KeyPath="yes" />
+            <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\cadcraft.exe" Value="[#CadcraftExe]" Type="string" />
+            <RegistryValue Root="HKLM" Key="Software\Classes\Applications\cadcraft.exe\shell\open\command" Value="&quot;[#CadcraftExe]&quot; &quot;%1&quot;" Type="string" />
+            <RegistryValue Root="HKLM" Key="Software\Classes\.dxf\OpenWithProgids" Name="CADCraft.Drawing" Value="" Type="string" />
+            <RegistryValue Root="HKLM" Key="Software\Classes\.dwg\OpenWithProgids" Name="CADCraft.Drawing" Value="" Type="string" />
+            <RegistryValue Root="HKLM" Key="Software\Classes\CADCraft.Drawing\shell\open\command" Value="&quot;[#CadcraftExe]&quot; &quot;%1&quot;" Type="string" />
+          </Component>
+          <Component Id="CadcraftCli" Guid="*" Win64="yes">
+            <File Id="CadcraftCliExe" Name="cadcraft-cli.exe" Source="$(var.BinDir)/cadcraft-cli.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenu" Guid="6E0B7B7C-0F0B-4B7E-9A51-3B1C9D6F4A21">
+          <Shortcut Id="StartMenuShortcut" Name="CADCraft" Description="CADCraft computer-aided design"
+              Target="[INSTALLFOLDER]cadcraft.exe" WorkingDirectory="INSTALLFOLDER" Icon="CadcraftIcon.ico" IconIndex="0" />
+          <RegistryValue Root="HKCU" Key="Software\Learning Machines LLC\CADCraft" Name="StartMenu" Value="1" Type="string" KeyPath="yes" />
+        </Component>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="DesktopShortcut" Guid="76029CD7-EBDB-420F-AC34-FF0E82A99E32">
+          <Shortcut Id="DesktopShortcut" Name="CADCraft" Description="CADCraft computer-aided design"
+              Target="[INSTALLFOLDER]cadcraft.exe" WorkingDirectory="INSTALLFOLDER" Icon="CadcraftIcon.ico" IconIndex="0" />
+          <RegistryValue Root="HKCU" Key="Software\Learning Machines LLC\CADCraft" Name="DesktopShortcut" Value="1" Type="string" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="CADCraft" Level="1">
+      <ComponentRef Id="CadcraftApp" />
+      <ComponentRef Id="CadcraftCli" />
+      <ComponentRef Id="StartMenu" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+  </Product>
+</Wix>
