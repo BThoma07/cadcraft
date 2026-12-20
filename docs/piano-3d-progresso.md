@@ -108,4 +108,6 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   ricordata, Chiudi). Trovato guardando la schermata 2560x1440: due pulsanti del Ribbon avevano
   lo stesso id (egui scriveva in rosso "First use of widget ID…"); ora l'id comprende il nome del
   pannello, con prova `nessun_pulsante_con_lo_stesso_id`. Tutte le prove di `cadcraft-ui-egui`
-  verdi, clippy pulito. Installatore it-22 creato dal cloud (`build-su-linux.sh`).
+  verdi, clippy pulito. Installatore it-22 creato dal cloud (`build-su-linux.sh`, provato con
+  Wine: `cadcraft-cli.exe` disegna ed esporta); la Release su GitHub **non si può creare da
+  questa sessione** (permesso negato), quindi il file `.msi` è stato mandato all'utente nella chat.
