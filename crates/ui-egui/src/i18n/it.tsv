@@ -1401,3 +1401,9 @@ menu	Help	?
 	LAYERP tracking is on.	Il rilevamento delle modifiche per LAYERP è attivo.
 	LAYERP tracking is off.	Il rilevamento delle modifiche per LAYERP è disattivato.
 	Restored previous layer states.	Ripristinati gli stati precedenti dei layer.
+# Barra di navigazione sotto il ViewCube.
+	Navigation Bar	Barra di navigazione
+	Full Navigation Wheel	Ruota di navigazione completa
+	ShowMotion	ShowMotion
+	Navigation wheels aren't available yet.	Le ruote di navigazione non sono ancora disponibili.
+	ShowMotion isn't available yet.	ShowMotion non è ancora disponibile.

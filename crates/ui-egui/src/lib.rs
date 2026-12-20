@@ -37,6 +37,7 @@ pub mod icons;
 pub mod layers;
 pub mod managers;
 pub mod menus;
+pub mod navbar;
 pub mod opening;
 pub mod options;
 pub mod palettes;
@@ -89,6 +90,10 @@ pub struct UiState {
     pub show_status_bar: bool,
     pub show_command_line: bool,
     pub show_viewcube: bool,
+    /// The navigation bar under the ViewCube (NAVBAR).
+    pub show_navbar: bool,
+    /// The tool of the navigation bar's Zoom button (a `zoom.*` command id).
+    pub navbar_zoom: String,
     pub show_ucs_icon: bool,
     pub show_layer_list: bool,
     /// Keep the system cursor visible over the drawing area (a small crosshair at the centre of the
@@ -180,6 +185,8 @@ impl Default for UiState {
             show_status_bar: true,
             show_command_line: true,
             show_viewcube: true,
+            show_navbar: true,
+            navbar_zoom: "zoom.extents".into(),
             show_ucs_icon: true,
             show_layer_list: false,
             system_cursor: std::env::var("CADCRAFT_SYSTEM_CURSOR").is_ok_and(|v| !matches!(v.trim(), "" | "0" | "false" | "off")),

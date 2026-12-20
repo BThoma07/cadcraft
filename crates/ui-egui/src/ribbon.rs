@@ -832,17 +832,17 @@ fn draw_panel(app: &mut CadApp, ui: &mut egui::Ui, panel: &Panel, pr: Rect, acti
         let w = col_width(ui, col);
         let cr = Rect::from_min_size(pos2(x, content.top()), vec2(w, content.height()));
         match col {
-            Col::Big((icon, cmd, label)) => big_button(ui, cr, *icon, cmd, label, action),
+            Col::Big((icon, cmd, label)) => big_button(ui, panel.title, cr, *icon, cmd, label, action),
             Col::Small(bs) => {
                 for (i, (icon, cmd, label)) in bs.iter().enumerate() {
                     let rr = Rect::from_min_size(pos2(cr.left(), cr.top() + i as f32 * ROW_H + 1.0), vec2(w - 4.0, ROW_H - 2.0));
-                    small_button(ui, rr, *icon, cmd, label, true, action);
+                    small_button(ui, panel.title, rr, *icon, cmd, label, true, action);
                 }
             }
             Col::Icons(bs) => {
                 for (i, (icon, cmd, label)) in bs.iter().enumerate() {
                     let rr = Rect::from_min_size(pos2(cr.left(), cr.top() + i as f32 * ROW_H + 1.0), vec2(w - 4.0, ROW_H - 2.0));
-                    small_button(ui, rr, *icon, cmd, label, false, action);
+                    small_button(ui, panel.title, rr, *icon, cmd, label, false, action);
                 }
             }
             Col::Layer => layer_column(app, ui, cr, action),
@@ -852,7 +852,8 @@ fn draw_panel(app: &mut CadApp, ui: &mut egui::Ui, panel: &Panel, pr: Rect, acti
     }
 }
 
-fn big_button(ui: &mut egui::Ui, r: Rect, icon: Icon, cmd: &'static str, label: &'static str, action: &mut Option<Action>) {
+/// `scope` (the panel title) keeps ids apart when one tool sits in two panels of a tab.
+fn big_button(ui: &mut egui::Ui, scope: &'static str, r: Rect, icon: Icon, cmd: &'static str, label: &'static str, action: &mut Option<Action>) {
     let t = Tokens::get();
     let list = variants(cmd);
     let full = r.shrink2(vec2(2.0, 0.0));
@@ -864,14 +865,14 @@ fn big_button(ui: &mut egui::Ui, r: Rect, icon: Icon, cmd: &'static str, label: 
         }
         None => (full, None),
     };
-    let resp = ui.interact(main, ui.id().with(("rb_big", cmd, label)), Sense::click());
+    let resp = ui.interact(main, ui.id().with(("rb_big", scope, cmd, label)), Sense::click());
     let p = ui.painter().clone();
     if resp.hovered() {
         p.rect_filled(full, 3.0, t.control_hover.gamma_multiply(0.45));
         p.rect_filled(main, 3.0, t.control_hover.gamma_multiply(0.3));
     }
     if let (Some(ar), Some(list)) = (arrow, list) {
-        let aresp = ui.interact(ar, ui.id().with(("rb_big_arrow", cmd, label)), Sense::click());
+        let aresp = ui.interact(ar, ui.id().with(("rb_big_arrow", scope, cmd, label)), Sense::click());
         if aresp.hovered() {
             p.rect_filled(full, 3.0, t.control_hover.gamma_multiply(0.3));
             p.rect_filled(ar, 3.0, t.control_hover.gamma_multiply(0.45));
@@ -892,7 +893,17 @@ fn big_button(ui: &mut egui::Ui, r: Rect, icon: Icon, cmd: &'static str, label: 
     }
 }
 
-fn small_button(ui: &mut egui::Ui, r: Rect, icon: Icon, cmd: &'static str, label: &'static str, with_label: bool, action: &mut Option<Action>) {
+#[allow(clippy::too_many_arguments)]
+fn small_button(
+    ui: &mut egui::Ui,
+    scope: &'static str,
+    r: Rect,
+    icon: Icon,
+    cmd: &'static str,
+    label: &'static str,
+    with_label: bool,
+    action: &mut Option<Action>,
+) {
     let t = Tokens::get();
     let list = variants(cmd);
     // A split button: the small arrow at the right opens the variants.
@@ -904,13 +915,13 @@ fn small_button(ui: &mut egui::Ui, r: Rect, icon: Icon, cmd: &'static str, label
         }
         None => (r, None),
     };
-    let resp = ui.interact(r, ui.id().with(("rb_small", cmd, label)), Sense::click());
+    let resp = ui.interact(r, ui.id().with(("rb_small", scope, cmd, label)), Sense::click());
     let p = ui.painter().clone();
     if resp.hovered() {
         p.rect_filled(r, 2.0, t.control_hover.gamma_multiply(0.6));
     }
     if let (Some(ar), Some(list)) = (arrow, list) {
-        let aresp = ui.interact(ar, ui.id().with(("rb_small_arrow", cmd, label)), Sense::click());
+        let aresp = ui.interact(ar, ui.id().with(("rb_small_arrow", scope, cmd, label)), Sense::click());
         if aresp.hovered() {
             p.rect_filled(ar, 2.0, t.control_hover.gamma_multiply(0.6));
         }
@@ -1043,11 +1054,11 @@ fn layer_column(app: &mut CadApp, ui: &mut egui::Ui, cr: Rect, action: &mut Opti
         let y = cr.top() + (i as f32 + 1.0) * ROW_H + 1.0;
         let mut x = cr.left();
         for (icon, cmd, label) in icons_row.iter() {
-            small_button(ui, Rect::from_min_size(pos2(x, y), vec2(19.0, ROW_H - 2.0)), *icon, cmd, label, false, action);
+            small_button(ui, "Layer", Rect::from_min_size(pos2(x, y), vec2(19.0, ROW_H - 2.0)), *icon, cmd, label, false, action);
             x += 19.0;
         }
         let (icon, cmd, label) = labelled;
-        small_button(ui, Rect::from_min_size(pos2(x + 4.0, y), vec2(cr.right() - x - 10.0, ROW_H - 2.0)), *icon, cmd, label, true, action);
+        small_button(ui, "Layer", Rect::from_min_size(pos2(x + 4.0, y), vec2(cr.right() - x - 10.0, ROW_H - 2.0)), *icon, cmd, label, true, action);
     }
 }
 
@@ -1199,6 +1210,30 @@ mod tests {
         for c in super::commands() {
             let ui_cmd = c.starts_with("ui.");
             assert!(ui_cmd || cadcraft_engine::cmd::find_command(c).is_some(), "il comando {c} non esiste");
+        }
+    }
+
+    /// Button ids are (panel title, command, label): one tab must not repeat a panel title, and
+    /// one panel must not repeat a button (egui would flag the clash in red on the ribbon).
+    #[test]
+    fn nessun_pulsante_con_lo_stesso_id() {
+        use super::{Col, TABS};
+        for tab in TABS {
+            let mut titles = std::collections::HashSet::new();
+            for panel in tab.panels {
+                assert!(titles.insert(panel.title), "pannello {} ripetuto in una scheda", panel.title);
+                let mut ids = std::collections::HashSet::new();
+                for col in panel.cols {
+                    let buttons: Vec<_> = match col {
+                        Col::Big(b) => vec![*b],
+                        Col::Small(bs) | Col::Icons(bs) => bs.to_vec(),
+                        Col::Layer | Col::Props => vec![],
+                    };
+                    for (_, cmd, label) in buttons {
+                        assert!(ids.insert((cmd, label)), "pulsante {cmd} ripetuto nel pannello {}", panel.title);
+                    }
+                }
+            }
         }
     }
 }

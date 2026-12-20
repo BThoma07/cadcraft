@@ -38,6 +38,8 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("ui.toggle.statusbar", "Status Bar", &["Window", "Status Bar"], None),
     ("ui.toggle.cmdline", "Command Line", &["Window", "Command Line"], Some("Cmd+9")),
     ("ui.toggle.viewcube", "ViewCube", &["View", "ViewCube", "On"], None),
+    ("ui.toggle.navbar", "Navigation Bar", &["View", "Navigation Bar", "On"], None),
+    ("ui.navbar.zoom", "Navigation Bar", &[], None),
     ("ui.toggle.ucsicon", "UCS Icon", &["View", "UCS Icon", "On"], None),
     ("ui.theme.system", "Use System Setting", &["View", "Interface Theme", "Use System Setting"], None),
     ("ui.theme.light", "Light", &["View", "Interface Theme", "Light"], None),
@@ -265,6 +267,21 @@ fn run_ui_command_inner(app: &mut CadApp, id: &str, params: &Value) -> Option<Re
         "ui.toggle.viewcube" => {
             toggle(&mut app.ui.show_viewcube, params);
             Ok(Value::Null)
+        }
+        "ui.toggle.navbar" => {
+            toggle(&mut app.ui.show_navbar, params);
+            Ok(Value::Null)
+        }
+        // The tool of the navigation bar's Zoom button: `{"tool": "zoom.window"}`.
+        "ui.navbar.zoom" => {
+            let tool = params.get("tool").and_then(Value::as_str).unwrap_or("");
+            match crate::navbar::ZOOMS.iter().find(|z| z.0 == tool) {
+                Some(z) => {
+                    app.ui.navbar_zoom = z.0.to_string();
+                    Ok(Value::Null)
+                }
+                None => Err(format!("ui.navbar.zoom: unknown zoom tool {tool:?}")),
+            }
         }
         "ui.toggle.ucsicon" => {
             toggle(&mut app.ui.show_ucs_icon, params);
