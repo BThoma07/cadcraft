@@ -125,6 +125,21 @@ pub struct UiState {
     pub save_version: String,
     /// Drawings opened from a path, newest first (File ▸ Open Recent and the Start page).
     pub recent_files: Vec<String>,
+    /// Clean screen (CLEANSCREENON, Ctrl+0): what was shown before the ribbon, palettes and tool
+    /// bars were hidden; `None` when the screen is not clean.
+    pub clean_screen: Option<CleanScreen>,
+}
+
+/// What CLEANSCREENON hid, so CLEANSCREENOFF shows it again.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct CleanScreen {
+    /// The palette layout, put back as it was (which palettes, where, how wide).
+    pub docking: Option<docking::Workspace>,
+    pub ribbon: bool,
+    pub palettes: bool,
+    pub toolsets: bool,
+    pub toolbar: bool,
 }
 
 /// A DXF/DWG file version (2000 … 2018).
@@ -203,6 +218,7 @@ impl Default for UiState {
             save_format: SaveFormat::default(),
             save_version: SaveVersion::default().year().to_string(),
             recent_files: Vec::new(),
+            clean_screen: None,
         }
     }
 }
@@ -754,7 +770,7 @@ impl CadApp {
             chrome::file_tabs(self, ui);
         }
         let has_doc = !self.session.docs.is_empty() && !self.ui.start_tab;
-        if has_doc && !self.ui.show_toolsets && !self.ui.show_ribbon {
+        if has_doc && !self.ui.show_toolsets && !self.ui.show_ribbon && self.ui.clean_screen.is_none() {
             palettes::toolsets_strip(self, ui);
         }
         egui::CentralPanel::default().frame(egui::Frame::NONE.fill(t.canvas)).show(ui, |ui| {

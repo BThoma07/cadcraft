@@ -607,6 +607,7 @@ const EXTRA: &[(&str, &[Btn])] = &[
             (Icon::LayerPrev, "layerp", "Layer precedente"),
             (Icon::Join, "laymrg", "Unisci layer"),
             (Icon::Copy, "copytolayer", "Copia oggetti su nuovo layer"),
+            (Icon::Layers, "laywalk", "Esplora layer"),
             (Icon::Erase, "laydel", "Elimina layer"),
             (Icon::LayerLock, "laylck", "Blocca layer"),
             (Icon::Unlock, "layulk", "Sblocca layer"),

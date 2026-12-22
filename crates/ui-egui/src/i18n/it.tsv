@@ -1407,3 +1407,45 @@ menu	Help	?
 	ShowMotion	ShowMotion
 	Navigation wheels aren't available yet.	Le ruote di navigazione non sono ancora disponibili.
 	ShowMotion isn't available yet.	ShowMotion non è ancora disponibile.
+	Clean Screen	Schermo pulito
+	Clean Screen On	Attiva schermo pulito
+	Clean Screen Off	Disattiva schermo pulito
+	Graphics Performance	Prestazioni grafiche
+	Layer Walk	Esplora layer
+	Layer Walk...	Esplora layer...
+	Click a layer to show only it; Ctrl or Shift to choose more.	Fare clic su un layer per vedere solo quello; con Ctrl o Maiusc se ne scelgono altri.
+	Restore on exit	Ripristina all'uscita
+	Drawing Units	Unità del disegno
+	Insertion scale	Scala di inserimento
+	Units to scale inserted content	Unità per scalare il contenuto inserito
+	Sample output	Esempio
+	Decimal Degrees	Gradi decimali
+	Deg/Min/Sec	Gradi/minuti/secondi
+	Grads	Gradi centesimali
+	Radians	Radianti
+	Surveyor's Units	Unità topografiche
+	Unitless	Senza unità
+	Inches	Pollici
+	Feet	Piedi
+	Miles	Miglia
+	Millimeters	Millimetri
+	Centimeters	Centimetri
+	Meters	Metri
+	Kilometers	Chilometri
+	Microinches	Micropollici
+	Mils	Millesimi di pollice
+	Yards	Iarde
+	Angstroms	Angstrom
+	Nanometers	Nanometri
+	Microns	Micron
+	Decimeters	Decimetri
+	Decameters	Decametri
+	Hectometers	Ettometri
+	Gigameters	Gigametri
+	Astronomical Units	Unità astronomiche
+	Light Years	Anni luce
+	Parsecs	Parsec
+	US Survey Feet	Piedi topografici USA
+	US Survey Inch	Pollici topografici USA
+	US Survey Yard	Iarde topografiche USA
+	US Survey Mile	Miglia topografiche USA

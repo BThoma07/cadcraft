@@ -329,6 +329,7 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
         // Right side: toggles, right-aligned.
         let s = app.session.settings.clone();
         let anno_all = app.session.doc().is_ok_and(|d| d.anno_all_visible());
+        let isolated = app.session.doc().is_ok_and(|d| !d.hidden_objects.is_empty());
         use cadcraft_engine::snap::mode;
         let toggles: Vec<(Icon, bool, &str, &str)> = vec![
             (Icon::Grid, s.gridmode, "grid", "Grid (F7)"),
@@ -345,6 +346,11 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             (Icon::Annotation, anno_all, "annovisible.toggle", "Annotation Visibility"),
             (Icon::Workspace, false, "ui.noop", "Workspace Switching"),
             (Icon::Gear, false, "ui.dialog.dsettings", "Drafting Settings"),
+            // As at the right end of the reference program's status bar: object isolation (a
+            // menu), graphics performance, clean screen.
+            (Icon::Isolate, isolated, "ui.isolate", "Isolate Objects"),
+            (Icon::GraphicsPerf, true, "graphicsconfig", "Graphics Performance"),
+            (Icon::CleanScreen, app.ui.clean_screen.is_some(), "ui.cleanscreen", "Clean Screen"),
         ];
         let size = 20.0;
         let mut rx = r.right() - 8.0 - toggles.len() as f32 * (size + 4.0);
@@ -501,6 +507,7 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             }
         }
         let mut toggle_cmd = None;
+        let mut isolate_button = None;
         for (icon, on, cmd, tip) in toggles {
             let br = Rect::from_min_size(pos2(rx, r.center().y - size / 2.0), vec2(size, size));
             let resp = ui.interact(br, ui.id().with(("tg", tip)), Sense::click());
@@ -515,14 +522,30 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
                 p.hline(br.x_range().shrink(4.0), br.bottom() - 1.0, Stroke::new(1.5, t.toggle_on));
             }
             icons::describe_control(ui, &resp, tip, Some(on), false);
-            if resp.on_hover_text(crate::i18n::t(tip)).clicked() {
+            let resp = resp.on_hover_text(crate::i18n::t(tip));
+            if cmd == "ui.isolate" {
+                isolate_button = Some(resp);
+            } else if resp.clicked() {
                 toggle_cmd = Some(cmd);
             }
             rx += size + 4.0;
         }
+        // Object isolation opens its menu above the button.
+        if let Some(resp) = &isolate_button {
+            egui::Popup::from_toggle_button_response(resp).width(200.0).close_behavior(egui::PopupCloseBehavior::CloseOnClick).show(|ui| {
+                for (cmd, label) in
+                    [("isolateobjects", "Isolate Objects"), ("hideobjects", "Hide Objects"), ("unisolateobjects", "End Object Isolation")]
+                {
+                    let enabled = cmd != "unisolateobjects" || isolated;
+                    if ui.add_enabled(enabled, egui::Button::new(crate::i18n::t(label))).clicked() {
+                        toggle_cmd = Some(cmd);
+                    }
+                }
+            });
+        }
         // The toggles don't cancel the active command (#1108); the dialog buttons start theirs.
         match toggle_cmd {
-            Some(c) if c.starts_with("ui.") => app.start(c),
+            Some(c) if c.starts_with("ui.") || matches!(c, "isolateobjects" | "hideobjects" | "unisolateobjects") => app.start(c),
             Some(c) => crate::menus::run_transparent(app, c),
             None => {}
         }

@@ -27,6 +27,7 @@ pub fn show(app: &mut CadApp, ctx: &egui::Context) {
         "preview" => crate::exchange::dialog(app, ctx, &mut open),
         "commands" => commands(app, ctx, &mut open),
         "blocks" => blocks(app, ctx, &mut open),
+        "laywalk" => laywalk(app, ctx, &mut open),
         "bedit" => crate::bedit::dialog(app, ctx, &mut open),
         "authoring" => crate::bedit::authoring_dialog(app, ctx, &mut open),
         "stylesmanager" => crate::plotstyles::dialog(app, ctx, &mut open),
@@ -250,47 +251,50 @@ fn units(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
             .unwrap_or([2, 4, 0, 0, 1])
     });
     let (mut apply, mut cancel) = (false, false);
-    egui::Window::new("Drawing Units").open(open).resizable(false).collapsible(false).show(ctx, |ui| {
-        let [lu, lp, au, ap, ins] = &mut v;
-        let types = |t: &[(i64, &str)]| t.iter().map(|(k, l)| (*k, l.to_string())).collect::<Vec<_>>();
-        egui::Grid::new("units_grid").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
-            ui.strong("Length");
-            ui.end_row();
-            ui.label("Type");
-            pick(ui, "units_lunits", lu, &types(&LENGTH_TYPES));
-            ui.end_row();
-            ui.label("Precision");
-            pick(ui, "units_luprec", lp, &(0..=8).map(|p| (p, format_distance(1.5, *lu, p))).collect::<Vec<_>>());
-            ui.end_row();
-            ui.strong("Angle");
-            ui.end_row();
-            ui.label("Type");
-            pick(ui, "units_aunits", au, &types(&ANGLE_TYPES));
-            ui.end_row();
-            ui.label("Precision");
-            pick(ui, "units_auprec", ap, &(0..=8).map(|p| (p, format_angle(45f64.to_radians(), *au, p))).collect::<Vec<_>>());
-            ui.end_row();
-            ui.strong("Insertion scale");
-            ui.end_row();
-            ui.label("Units to scale inserted content");
-            let names = INSERTION_UNITS.iter().enumerate().map(|(k, l)| (k as i64, l.to_string())).collect::<Vec<_>>();
-            pick(ui, "units_insunits", ins, &names);
-            ui.end_row();
-            ui.strong("Sample output");
-            ui.end_row();
-            ui.label("");
-            ui.label(format!("{},{},{}", format_distance(1.5, *lu, *lp), format_distance(2.0039, *lu, *lp), format_distance(0.0, *lu, *lp)));
-            ui.end_row();
-            ui.label("");
-            ui.label(format_angle(45f64.to_radians(), *au, *ap));
-            ui.end_row();
-        });
-        ui.separator();
-        ui.horizontal(|ui| {
-            apply = ui.button("OK").clicked();
-            cancel = ui.button("Cancel").clicked();
-        });
-    });
+    egui::Window::new(crate::tl!("Drawing Units")).id(egui::Id::new("Drawing Units")).open(open).resizable(false).collapsible(false).show(
+        ctx,
+        |ui| {
+            let [lu, lp, au, ap, ins] = &mut v;
+            let types = |t: &[(i64, &str)]| t.iter().map(|(k, l)| (*k, crate::i18n::t(l).to_string())).collect::<Vec<_>>();
+            egui::Grid::new("units_grid").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
+                ui.strong(crate::tl!("Length"));
+                ui.end_row();
+                ui.label(crate::tl!("Type"));
+                pick(ui, "units_lunits", lu, &types(&LENGTH_TYPES));
+                ui.end_row();
+                ui.label(crate::tl!("Precision"));
+                pick(ui, "units_luprec", lp, &(0..=8).map(|p| (p, format_distance(1.5, *lu, p))).collect::<Vec<_>>());
+                ui.end_row();
+                ui.strong(crate::tl!("Angle"));
+                ui.end_row();
+                ui.label(crate::tl!("Type"));
+                pick(ui, "units_aunits", au, &types(&ANGLE_TYPES));
+                ui.end_row();
+                ui.label(crate::tl!("Precision"));
+                pick(ui, "units_auprec", ap, &(0..=8).map(|p| (p, format_angle(45f64.to_radians(), *au, p))).collect::<Vec<_>>());
+                ui.end_row();
+                ui.strong(crate::tl!("Insertion scale"));
+                ui.end_row();
+                ui.label(crate::tl!("Units to scale inserted content"));
+                let names = INSERTION_UNITS.iter().enumerate().map(|(k, l)| (k as i64, crate::i18n::t(l).to_string())).collect::<Vec<_>>();
+                pick(ui, "units_insunits", ins, &names);
+                ui.end_row();
+                ui.strong(crate::tl!("Sample output"));
+                ui.end_row();
+                ui.label("");
+                ui.label(format!("{},{},{}", format_distance(1.5, *lu, *lp), format_distance(2.0039, *lu, *lp), format_distance(0.0, *lu, *lp)));
+                ui.end_row();
+                ui.label("");
+                ui.label(format_angle(45f64.to_radians(), *au, *ap));
+                ui.end_row();
+            });
+            ui.separator();
+            ui.horizontal(|ui| {
+                apply = ui.button(crate::tl!("OK")).clicked();
+                cancel = ui.button(crate::tl!("Cancel")).clicked();
+            });
+        },
+    );
     if apply {
         let [lu, lp, au, ap, ins] = v;
         let _ = app.run("units", json!({ "lunits": lu, "luprec": lp, "aunits": au, "auprec": ap, "insunits": ins }));
@@ -396,6 +400,76 @@ fn blocks(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
     });
     if let Some(n) = pick {
         insert_block(app, &n);
+    }
+}
+
+/// LAYWALK: the drawing's layers in a list; the layers chosen in it are the only ones shown
+/// while the dialog is open (click one, Ctrl+click or Shift+click for more). Closing puts the
+/// layers back as they were, unless "Restore on exit" is cleared.
+fn laywalk(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
+    let id = egui::Id::new("laywalk_dialog");
+    let names: Vec<String> = app.session.doc().map(|d| d.layers.iter().map(|l| l.name.clone()).collect()).unwrap_or_default();
+    // The choice lives with the dialog: (chosen layers, restore on exit, last clicked row).
+    type WalkState = (Vec<String>, bool, Option<usize>);
+    let (mut chosen, mut restore, mut anchor) = ctx.data(|d| d.get_temp::<WalkState>(id)).unwrap_or_else(|| {
+        // Opening: the layers shown now are the ones chosen.
+        let shown = app.session.doc().map(|d| d.layers.iter().filter(|l| l.on && !l.frozen).map(|l| l.name.clone()).collect()).unwrap_or_default();
+        (shown, true, None)
+    });
+    let mut changed = false;
+    let mut close = false;
+    egui::Window::new(crate::tl!("Layer Walk")).id(id).open(open).default_size(vec2(300.0, 420.0)).show(ctx, |ui| {
+        ui.label(RichText::new(crate::tl!("Click a layer to show only it; Ctrl or Shift to choose more.")).small());
+        ui.separator();
+        egui::ScrollArea::vertical().max_height(320.0).auto_shrink([false, true]).show(ui, |ui| {
+            for (i, name) in names.iter().enumerate() {
+                let is_chosen = chosen.iter().any(|c| c == name);
+                let resp = ui.add(egui::Button::selectable(is_chosen, name.as_str()).truncate());
+                if resp.clicked() {
+                    let m = ui.input(|input| input.modifiers);
+                    if m.shift
+                        && let Some(a) = anchor
+                    {
+                        let (lo, hi) = if a <= i { (a, i) } else { (i, a) };
+                        chosen = names.get(lo..=hi).map(<[String]>::to_vec).unwrap_or_default();
+                    } else if m.command || m.ctrl {
+                        if is_chosen {
+                            chosen.retain(|c| c != name);
+                        } else {
+                            chosen.push(name.clone());
+                        }
+                        anchor = Some(i);
+                    } else {
+                        chosen = vec![name.clone()];
+                        anchor = Some(i);
+                    }
+                    changed = true;
+                }
+            }
+        });
+        ui.separator();
+        ui.checkbox(&mut restore, crate::tl!("Restore on exit"));
+        ui.horizontal(|ui| {
+            if ui.button(crate::tl!("Select All")).clicked() {
+                chosen = names.clone();
+                changed = true;
+            }
+            if ui.button(crate::tl!("Close")).clicked() {
+                close = true;
+            }
+        });
+    });
+    if changed && !chosen.is_empty() {
+        let _ = app.session.execute("laywalk", &json!({ "layers": chosen }));
+    }
+    if close {
+        *open = false;
+    }
+    if *open {
+        ctx.data_mut(|d| d.insert_temp(id, (chosen, restore, anchor)));
+    } else {
+        ctx.data_mut(|d| d.remove::<WalkState>(id));
+        let _ = app.session.execute("laywalk", &json!({ "end": true, "restore": restore }));
     }
 }
 

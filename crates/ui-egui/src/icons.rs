@@ -115,6 +115,12 @@ pub enum Icon {
     Isodraft,
     DynInput,
     QuickProps,
+    /// Status bar: object isolation (a light bulb).
+    Isolate,
+    /// Status bar: graphics performance (a screen with a speed curve).
+    GraphicsPerf,
+    /// Status bar: clean screen (four corner marks).
+    CleanScreen,
     Gear,
     Annotation,
     Workspace,
@@ -935,6 +941,28 @@ pub fn paint(p: &Painter, rect: Rect, icon: Icon, dim: bool) {
                 pen.la(11.0, y, 16.0, y);
             }
             pen.poly(&[(15.0, 14.0), (15.0, 22.0), (17.0, 20.0), (19.5, 22.5), (20.5, 21.5), (18.0, 19.0), (21.0, 18.5)], true, b);
+        }
+        Isolate => {
+            // A light bulb: the glass, its neck and two bands of the screw base.
+            pen.arc(12.0, 9.5, 6.0, -50.0, 230.0, b);
+            pen.l(8.1, 14.1, 9.5, 16.5);
+            pen.l(15.9, 14.1, 14.5, 16.5);
+            pen.l(9.5, 16.5, 14.5, 16.5);
+            pen.la(9.5, 19.0, 14.5, 19.0);
+            pen.l(10.5, 21.5, 13.5, 21.5);
+        }
+        GraphicsPerf => {
+            // A screen on its foot with a rising curve on it.
+            pen.rect(3.0, 4.0, 18.0, 12.0, b);
+            pen.l(12.0, 16.0, 12.0, 19.0);
+            pen.l(8.0, 20.0, 16.0, 20.0);
+            pen.poly(&[(5.5, 13.5), (9.0, 10.5), (12.0, 12.0), (18.5, 6.5)], false, a);
+        }
+        CleanScreen => {
+            for (x, y, dx, dy) in [(3.0, 3.0, 1.0, 1.0), (21.0, 3.0, -1.0, 1.0), (3.0, 21.0, 1.0, -1.0), (21.0, 21.0, -1.0, -1.0)] {
+                pen.poly(&[(x + 6.0 * dx, y), (x, y), (x, y + 6.0 * dy)], false, b);
+            }
+            pen.rect(8.0, 8.0, 8.0, 8.0, a);
         }
         Equal => {
             pen.l(5.0, 9.0, 19.0, 9.0);

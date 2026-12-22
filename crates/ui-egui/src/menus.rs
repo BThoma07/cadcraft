@@ -57,6 +57,9 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("ui.saveversion", "Default Save Version", &[], None),
     ("ui.toggle.menubar", "In-window Menu Bar", &["Window", "In-window Menu Bar"], None),
     ("ui.hidepalettes", "Hide Palettes", &["Window", "Hide Palettes"], None),
+    ("cleanscreenon", "Clean Screen On", &[], None),
+    ("cleanscreenoff", "Clean Screen Off", &[], None),
+    ("ui.cleanscreen", "Clean Screen", &["View", "Clean Screen"], Some("Cmd+0")),
     ("ui.resetpalettes", "Reset Palettes", &["Window", "Reset Palettes"], None),
     ("ui.start", "Start", &["Window", "Start"], None),
     ("ui.dialog.layers", "Layer Properties Manager", &["Window", "Layers"], None),
@@ -74,6 +77,37 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("ui.noop", "", &[], None),
     ("ui.quit", "Quit CADCraft", &[], Some("Cmd+Q")),
 ];
+
+/// Turn clean screen on or off (see `ui.cleanscreen`). Turning it on twice keeps what the first
+/// time hid; turning it off shows that again.
+pub(crate) fn set_clean_screen(app: &mut CadApp, on: bool) {
+    match (on, app.ui.clean_screen.take()) {
+        (true, None) => {
+            app.ui.clean_screen = Some(crate::CleanScreen {
+                docking: Some(app.ui.docking.clone()),
+                ribbon: app.ui.show_ribbon,
+                palettes: app.ui.show_palettes,
+                toolsets: app.ui.show_toolsets,
+                toolbar: app.ui.show_toolbar,
+            });
+            app.ui.show_ribbon = false;
+            app.ui.show_palettes = false;
+            app.ui.show_toolsets = false;
+            app.ui.show_toolbar = false;
+        }
+        (false, Some(saved)) => {
+            if let Some(docking) = saved.docking {
+                app.ui.docking = docking;
+            }
+            app.ui.show_ribbon = saved.ribbon;
+            app.ui.show_palettes = saved.palettes;
+            app.ui.show_toolsets = saved.toolsets;
+            app.ui.show_toolbar = saved.toolbar;
+        }
+        // Already as asked: on stays on with what it hid first.
+        (_, kept) => app.ui.clean_screen = kept,
+    }
+}
 
 /// GRAPHICSCONFIG: how the drawing is shown (graphics card, present mode) and how long recent
 /// frames took, on the command line.
@@ -352,6 +386,18 @@ fn run_ui_command_inner(app: &mut CadApp, id: &str, params: &Value) -> Option<Re
             app.ui.show_toolsets = false;
             Ok(Value::Null)
         }
+        // Clean screen (Ctrl+0, the status bar's last button): the ribbon, palettes and tool bars
+        // out of the way, the drawing area as large as the window allows; the command line, the
+        // status bar and the file tabs stay. `{on: bool}` sets it; without it the button toggles.
+        "cleanscreenon" | "cleanscreenoff" | "ui.cleanscreen" => {
+            let on = match id {
+                "cleanscreenon" => true,
+                "cleanscreenoff" => false,
+                _ => params.get("on").and_then(Value::as_bool).unwrap_or(app.ui.clean_screen.is_none()),
+            };
+            set_clean_screen(app, on);
+            Ok(json!({ "cleanScreen": app.ui.clean_screen.is_some() }))
+        }
         "ui.resetpalettes" => {
             let (menu, theme, interface_language, save_format) = (app.ui.in_window_menu, app.ui.theme, app.ui.interface_language, app.ui.save_format);
             let (animations, save_version) = (app.ui.animations, std::mem::take(&mut app.ui.save_version));
@@ -429,6 +475,11 @@ fn run_ui_command_inner(app: &mut CadApp, id: &str, params: &Value) -> Option<Re
             if app.ui.dialog.as_deref() == Some("parameters") {
                 app.ui.dialog = None;
             }
+            Ok(Value::Null)
+        }
+        // Typed or from a menu: the Layer Walk dialog. JSON calls keep the JSON form.
+        "laywalk" if params.is_null() && app.session.state().is_ok() => {
+            app.ui.dialog = Some("laywalk".into());
             Ok(Value::Null)
         }
         "dsettings" | "ds" | "se" if params.is_null() => {
@@ -760,6 +811,7 @@ pub fn shortcuts(app: &mut CadApp, ctx: &egui::Context) {
         (sc(cmd, Key::Num1), "ui.panel.properties"),
         (sc(cmd, Key::Num3), "ui.toggle.toolsets"),
         (sc(cmd, Key::Num9), "ui.toggle.cmdline"),
+        (sc(cmd, Key::Num0), "ui.cleanscreen"),
         (sc(Modifiers::NONE, Key::F1), "ui.dialog.commands"),
         (sc(Modifiers::NONE, Key::F2), "ui.toggle.history"),
         (sc(Modifiers::NONE, Key::F3), "osnap"),

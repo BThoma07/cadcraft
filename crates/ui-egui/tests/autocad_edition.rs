@@ -15,7 +15,8 @@ fn harness(tab: &str) -> Harness<'static, CadApp> {
 
 /// The window at `size` points (1 pixel per point).
 fn harness_sized(tab: &str, size: egui::Vec2) -> Harness<'static, CadApp> {
-    let mut app = CadApp::new(Session::default(), Services::default());
+    // As the app starts: no drawing until NEW makes Disegno1.
+    let mut app = CadApp::new(Session::empty(), Services::default());
     app.apply_autocad_edition();
     app.run("new", serde_json::json!({})).unwrap();
     app.ui.start_tab = false;
@@ -173,4 +174,60 @@ fn riga_di_comando_in_italiano() {
     assert!(s.running.is_none(), "C is Chiudi");
     assert_eq!(s.doc().unwrap().model.iter().count(), before + 1);
     assert_eq!(s.recent_commands(1), ["line"]);
+}
+
+/// Clean screen (Ctrl+0, CLEANSCREENON/OFF, the status bar's last button) hides the ribbon and
+/// the palettes and gives them back as they were; the status bar has the isolation, graphics and
+/// clean screen buttons at its right end.
+#[test]
+fn schermo_pulito() {
+    use serde_json::json;
+    let mut h = harness("home");
+    for label in ["Isola oggetti", "Prestazioni grafiche", "Schermo pulito"] {
+        assert!(h.query_all_by_label(label).next().is_some(), "no status bar button {label}");
+    }
+    assert!(h.state().ui.show_ribbon && h.state().ui.show_palettes);
+    let layout = serde_json::to_string(&h.state().ui.docking).unwrap();
+    h.state_mut().run("cleanscreenon", json!({})).unwrap();
+    h.run_steps(3);
+    assert!(!h.state().ui.show_ribbon && !h.state().ui.show_palettes, "clean screen hides the ribbon and the palettes");
+    assert!(h.state().ui.show_command_line && h.state().ui.show_status_bar);
+    if let Ok(dir) = std::env::var("CRAFT_UI_VISUAL_DIR") {
+        std::fs::create_dir_all(&dir).unwrap();
+        h.render().unwrap().save(format!("{dir}/autocad-it-schermo-pulito.png")).unwrap();
+    }
+    // On twice keeps what the first time hid.
+    h.state_mut().run("cleanscreenon", json!({})).unwrap();
+    h.state_mut().cmdline("cleanscreenoff");
+    h.run_steps(3);
+    assert!(h.state().ui.show_ribbon && h.state().ui.show_palettes, "clean screen off shows them again");
+    assert_eq!(serde_json::to_string(&h.state().ui.docking).unwrap(), layout, "the palettes come back where they were");
+    // The button toggles.
+    assert_eq!(h.state_mut().run("ui.cleanscreen", json!({})).unwrap()["cleanScreen"], true);
+    assert_eq!(h.state_mut().run("ui.cleanscreen", json!({})).unwrap()["cleanScreen"], false);
+    assert!(h.state().ui.clean_screen.is_none() && h.state().ui.show_ribbon);
+}
+
+/// LAYWALK typed opens the Layer Walk dialog: clicking a layer shows only that one, Close puts
+/// the layers back as they were.
+#[test]
+fn esplora_layer() {
+    use serde_json::json;
+    let mut h = harness("home");
+    h.state_mut().run("layer.new", json!({ "name": "Muri" })).unwrap();
+    h.state_mut().cmdline("laywalk");
+    h.run_steps(3);
+    assert_eq!(h.state().ui.dialog.as_deref(), Some("laywalk"));
+    let shown = |h: &Harness<'static, CadApp>, name: &str| h.state().session.doc().unwrap().layer(name).is_some_and(|l| l.on && !l.frozen);
+    h.query_all_by_label("Muri").last().expect("the layer Muri in the list").click();
+    h.run_steps(3);
+    assert!(shown(&h, "Muri") && !shown(&h, "0"), "only Muri is shown");
+    if let Ok(dir) = std::env::var("CRAFT_UI_VISUAL_DIR") {
+        std::fs::create_dir_all(&dir).unwrap();
+        h.render().unwrap().save(format!("{dir}/autocad-it-esplora-layer.png")).unwrap();
+    }
+    h.query_all_by_label("Chiudi").last().expect("the Close button").click();
+    h.run_steps(3);
+    assert!(h.state().ui.dialog.is_none(), "Close closes the dialog");
+    assert!(shown(&h, "Muri") && shown(&h, "0"), "the layers are back as they were");
 }

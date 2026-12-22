@@ -1366,3 +1366,16 @@
 	ShowMotion	ShowMotion
 	Navigation wheels aren't available yet.	Навігаційні колеса поки недоступні.
 	ShowMotion isn't available yet.	ShowMotion поки недоступний.
+	Clean Screen	Чистий екран
+	Clean Screen On	Увімкнути чистий екран
+	Clean Screen Off	Вимкнути чистий екран
+	Graphics Performance	Продуктивність графіки
+	Layer Walk	Перегляд шарів
+	Layer Walk...	Перегляд шарів...
+	Click a layer to show only it; Ctrl or Shift to choose more.	Клацніть шар, щоб показати лише його; Ctrl або Shift — щоб вибрати більше.
+	Restore on exit	Відновити під час виходу
+	Drawing Units	Одиниці креслення
+	Insertion scale	Масштаб вставлення
+	Units to scale inserted content	Одиниці для масштабування вставленого вмісту
+	Sample output	Зразок
+	Precision	Точність
