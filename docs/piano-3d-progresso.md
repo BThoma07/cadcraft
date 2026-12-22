@@ -120,3 +120,8 @@ LOFT / SWEEP, sezioni e viste, materiali e render.
   valori ostili) ed `esplora_layer`. La prova delle schermate ora parte come l'app vera (nessun
   "Drawing1" inglese nelle schede). Prove `cadcraft-ui-egui` (lib e `autocad_edition`) verdi,
   clippy pulito su engine e ui-egui.
+  Installatore it-23 creato dal cloud (`build-su-linux.sh`); la Release su GitHub non si può creare
+  da questa sessione (permesso negato), quindi il file `.msi` è stato mandato all'utente nella chat.
+  Da verificare: nelle schermate di prova, con una finestra di dialogo aperta, la riga delle schede
+  dei file resta vuota (succede anche con la finestra Unità, quindi non dipende dalle modifiche di
+  oggi); controllare sul PC se capita anche nell'app vera.
