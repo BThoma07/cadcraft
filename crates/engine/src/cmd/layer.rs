@@ -74,6 +74,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .menu(&["Format", "Layer Tools", "Copy Objects to New Layer"])
             .params("{handles?, layer, delta? | from, to} (copies of the objects on `layer`, created if missing, moved by delta)")
             .interactive(|_| Ok(Box::new(copyto::CopyToLayer::default()))),
+        CommandSpec::new("layvpi", "Isolate Layer to Current Viewport", vpi::run_layvpi)
+            .menu(&["Format", "Layer Tools", "Isolate Layer to Current Viewport"])
+            .params("{handles?, viewports?: \"layout\" (default) | \"all\"} (inside a layout viewport: the objects' layers are frozen in every other viewport)")
+            .interactive(|_| Ok(Box::new(SelectRun::new("layvpi", "LAYVPI")))),
         CommandSpec::new("laywalk", "Layer Walk", walk::run_laywalk)
             .menu(&["Format", "Layer Tools", "Layer Walk..."])
             .params("{layers?: [names] (show only these, the others off), end?: bool, restore?: bool (default true)} → {walking, shown}")
@@ -573,6 +577,7 @@ fn run_state_rename(s: &mut Session, p: &Value) -> Result<Value> {
 // LAYMRG and LAYDEL.
 mod copyto;
 mod merge;
+mod vpi;
 mod walk;
 
 #[cfg(test)]

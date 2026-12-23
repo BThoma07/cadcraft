@@ -1414,6 +1414,7 @@ menu	Help	?
 	Clean Screen On	Attiva schermo pulito
 	Clean Screen Off	Disattiva schermo pulito
 	Graphics Performance	Prestazioni grafiche
+	Isolate Layer to Current Viewport	Isola layer nella finestra corrente
 	Layer Walk	Esplora layer
 	Layer Walk...	Esplora layer...
 	Click a layer to show only it; Ctrl or Shift to choose more.	Fare clic su un layer per vedere solo quello; con Ctrl o Maiusc se ne scelgono altri.
