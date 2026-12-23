@@ -8,6 +8,26 @@ use serde_json::json;
 use crate::CadApp;
 use crate::theme::Tokens;
 
+/// Dialogs open centred on the window the first time, as in the reference program, then stay
+/// where the user left them.
+pub trait Centered {
+    /// Centred on the first showing; `id` is the window's id (its `.id(...)`, else its title).
+    fn centered(self, ctx: &egui::Context, id: egui::Id) -> Self;
+}
+
+impl Centered for egui::Window<'_> {
+    fn centered(self, ctx: &egui::Context, id: egui::Id) -> Self {
+        match egui::AreaState::load(ctx, id) {
+            // Already placed by the user, or converted below: left where it is.
+            Some(state) if state.pivot == egui::Align2::LEFT_TOP => self,
+            // Shown centred once and measured: from now on kept by its top-left corner, so a
+            // dialog that grows or shrinks doesn't jump about.
+            Some(state) if state.size.is_some() => self.current_pos(state.left_top_pos()),
+            _ => self.pivot(egui::Align2::CENTER_CENTER).default_pos(ctx.content_rect().center()),
+        }
+    }
+}
+
 pub fn show(app: &mut CadApp, ctx: &egui::Context) {
     crate::mtext_editor::show(app, ctx);
     crate::quick::quick_properties(app, ctx);
@@ -43,104 +63,109 @@ pub fn show(app: &mut CadApp, ctx: &egui::Context) {
 fn dsettings(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
     let settings = app.session.drafting_settings();
     let (mut snapunit, mut gridunit) = (settings.snapunit, settings.gridunit);
-    egui::Window::new(crate::tl!("Drafting Settings")).id(egui::Id::new("Drafting Settings")).open(open).resizable(false).show(ctx, |ui| {
-        let s = &mut app.session.settings;
-        ui.heading(crate::tl!("Snap and Grid"));
-        ui.checkbox(&mut s.snapmode, crate::tl!("Snap On (F9)"));
-        // SNAPSTYL: the isometric snap and grid (ISODRAFT).
-        ui.horizontal(|ui| {
-            ui.radio_value(&mut s.isodraft, false, crate::tl!("Rectangular snap"));
-            ui.radio_value(&mut s.isodraft, true, crate::tl!("Isometric snap"));
-        });
-        ui.horizontal(|ui| {
-            ui.label(crate::tl!("Snap X spacing"));
-            ui.add(egui::DragValue::new(&mut snapunit.x).speed(0.05).range(0.0001..=1e6).clamp_existing_to_range(false));
-            ui.label(crate::tl!("Y"));
-            ui.add(egui::DragValue::new(&mut snapunit.y).speed(0.05).range(0.0001..=1e6).clamp_existing_to_range(false));
-        });
-        // SNAPTYPE and POLARDIST.
-        ui.horizontal(|ui| {
-            ui.label(crate::tl!("Snap type"));
-            ui.radio_value(&mut s.polarsnap, false, crate::tl!("Grid snap"));
-            ui.radio_value(&mut s.polarsnap, true, crate::tl!("PolarSnap"));
-        });
-        ui.add_enabled_ui(s.polarsnap, |ui| {
+    egui::Window::new(crate::tl!("Drafting Settings"))
+        .id(egui::Id::new("Drafting Settings"))
+        .open(open)
+        .resizable(false)
+        .centered(ctx, egui::Id::new("Drafting Settings"))
+        .show(ctx, |ui| {
+            let s = &mut app.session.settings;
+            ui.heading(crate::tl!("Snap and Grid"));
+            ui.checkbox(&mut s.snapmode, crate::tl!("Snap On (F9)"));
+            // SNAPSTYL: the isometric snap and grid (ISODRAFT).
             ui.horizontal(|ui| {
-                ui.label(crate::tl!("Polar distance"));
-                ui.add(egui::DragValue::new(&mut s.polardist).speed(0.05).range(0.0..=1e6));
+                ui.radio_value(&mut s.isodraft, false, crate::tl!("Rectangular snap"));
+                ui.radio_value(&mut s.isodraft, true, crate::tl!("Isometric snap"));
             });
-        });
-        ui.checkbox(&mut s.gridmode, crate::tl!("Grid On (F7)"));
-        ui.horizontal(|ui| {
-            ui.label(crate::tl!("Grid spacing"));
-            ui.add(egui::DragValue::new(&mut gridunit.x).speed(0.05).range(0.0..=1e6).clamp_existing_to_range(false));
-            ui.label(crate::tl!("Major line every"));
-            ui.add(egui::DragValue::new(&mut s.gridmajor).range(1..=100));
-        });
-        ui.separator();
-        ui.heading(crate::tl!("Polar Tracking"));
-        ui.checkbox(&mut s.polarmode, crate::tl!("Polar Tracking On (F10)"));
-        // POLARANG is held in radians and 15 or 30 come back as 14.999999999999998: round like
-        // the additional angles, and write back only a newly picked angle.
-        let current = (s.polarang.to_degrees() * 1e6).round() / 1e6;
-        let mut deg = current;
-        ui.horizontal(|ui| {
-            ui.label(crate::tl!("Increment angle"));
-            egui::ComboBox::from_id_salt("polarang").selected_text(format!("{deg}")).show_ui(ui, |ui| {
-                for a in [90.0, 45.0, 30.0, 22.5, 18.0, 15.0, 10.0, 5.0] {
-                    ui.selectable_value(&mut deg, a, format!("{a}"));
-                }
+            ui.horizontal(|ui| {
+                ui.label(crate::tl!("Snap X spacing"));
+                ui.add(egui::DragValue::new(&mut snapunit.x).speed(0.05).range(0.0001..=1e6).clamp_existing_to_range(false));
+                ui.label(crate::tl!("Y"));
+                ui.add(egui::DragValue::new(&mut snapunit.y).speed(0.05).range(0.0001..=1e6).clamp_existing_to_range(false));
             });
-        });
-        if deg != current {
-            s.polarang = deg.to_radians();
-        }
-        tracking_options(ui, s);
-        ui.separator();
-        ui.heading(crate::tl!("Object Snap"));
-        let mut on = s.osmode & cadcraft_engine::snap::mode::OFF == 0;
-        if ui.checkbox(&mut on, crate::tl!("Object Snap On (F3)")).changed() {
-            if on {
-                s.osmode &= !cadcraft_engine::snap::mode::OFF;
-            } else {
-                s.osmode |= cadcraft_engine::snap::mode::OFF;
+            // SNAPTYPE and POLARDIST.
+            ui.horizontal(|ui| {
+                ui.label(crate::tl!("Snap type"));
+                ui.radio_value(&mut s.polarsnap, false, crate::tl!("Grid snap"));
+                ui.radio_value(&mut s.polarsnap, true, crate::tl!("PolarSnap"));
+            });
+            ui.add_enabled_ui(s.polarsnap, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(crate::tl!("Polar distance"));
+                    ui.add(egui::DragValue::new(&mut s.polardist).speed(0.05).range(0.0..=1e6));
+                });
+            });
+            ui.checkbox(&mut s.gridmode, crate::tl!("Grid On (F7)"));
+            ui.horizontal(|ui| {
+                ui.label(crate::tl!("Grid spacing"));
+                ui.add(egui::DragValue::new(&mut gridunit.x).speed(0.05).range(0.0..=1e6).clamp_existing_to_range(false));
+                ui.label(crate::tl!("Major line every"));
+                ui.add(egui::DragValue::new(&mut s.gridmajor).range(1..=100));
+            });
+            ui.separator();
+            ui.heading(crate::tl!("Polar Tracking"));
+            ui.checkbox(&mut s.polarmode, crate::tl!("Polar Tracking On (F10)"));
+            // POLARANG is held in radians and 15 or 30 come back as 14.999999999999998: round like
+            // the additional angles, and write back only a newly picked angle.
+            let current = (s.polarang.to_degrees() * 1e6).round() / 1e6;
+            let mut deg = current;
+            ui.horizontal(|ui| {
+                ui.label(crate::tl!("Increment angle"));
+                egui::ComboBox::from_id_salt("polarang").selected_text(format!("{deg}")).show_ui(ui, |ui| {
+                    for a in [90.0, 45.0, 30.0, 22.5, 18.0, 15.0, 10.0, 5.0] {
+                        ui.selectable_value(&mut deg, a, format!("{a}"));
+                    }
+                });
+            });
+            if deg != current {
+                s.polarang = deg.to_radians();
             }
-        }
-        egui::Grid::new("osnap_grid").num_columns(2).show(ui, |ui| {
-            for (i, (bit, name)) in cadcraft_engine::snap::mode::ALL.iter().enumerate() {
-                let mut v = s.osmode & bit != 0;
-                if ui.checkbox(&mut v, crate::i18n::t(name)).changed() {
-                    if v {
-                        s.osmode |= bit;
-                    } else {
-                        s.osmode &= !bit;
+            tracking_options(ui, s);
+            ui.separator();
+            ui.heading(crate::tl!("Object Snap"));
+            let mut on = s.osmode & cadcraft_engine::snap::mode::OFF == 0;
+            if ui.checkbox(&mut on, crate::tl!("Object Snap On (F3)")).changed() {
+                if on {
+                    s.osmode &= !cadcraft_engine::snap::mode::OFF;
+                } else {
+                    s.osmode |= cadcraft_engine::snap::mode::OFF;
+                }
+            }
+            egui::Grid::new("osnap_grid").num_columns(2).show(ui, |ui| {
+                for (i, (bit, name)) in cadcraft_engine::snap::mode::ALL.iter().enumerate() {
+                    let mut v = s.osmode & bit != 0;
+                    if ui.checkbox(&mut v, crate::i18n::t(name)).changed() {
+                        if v {
+                            s.osmode |= bit;
+                        } else {
+                            s.osmode &= !bit;
+                        }
+                    }
+                    if i % 2 == 1 {
+                        ui.end_row();
                     }
                 }
-                if i % 2 == 1 {
-                    ui.end_row();
-                }
-            }
-        });
-        ui.separator();
-        ui.checkbox(&mut s.dynmode, crate::tl!("Enable Dynamic Input (F12)"));
-        // Pointer input format for second and next points (DYNPIFORMAT, DYNPICOORDS).
-        ui.indent("dynpi", |ui| {
-            ui.add_enabled_ui(s.dynmode, |ui| {
-                ui.label(crate::tl!("Second and next points:"));
-                ui.horizontal(|ui| {
-                    ui.radio_value(&mut s.dynpi_cartesian, false, crate::tl!("Polar (distance < angle)"));
-                    ui.radio_value(&mut s.dynpi_cartesian, true, crate::tl!("Cartesian (x, y)"));
-                });
-                ui.horizontal(|ui| {
-                    ui.radio_value(&mut s.dynpi_absolute, false, crate::tl!("Relative"));
-                    ui.radio_value(&mut s.dynpi_absolute, true, crate::tl!("Absolute"));
-                });
-                // DYNPROMPT: the prompt and its options (Down Arrow) beside the cursor.
-                ui.checkbox(&mut s.dynprompt, crate::tl!("Show command prompting near the crosshairs"));
             });
+            ui.separator();
+            ui.checkbox(&mut s.dynmode, crate::tl!("Enable Dynamic Input (F12)"));
+            // Pointer input format for second and next points (DYNPIFORMAT, DYNPICOORDS).
+            ui.indent("dynpi", |ui| {
+                ui.add_enabled_ui(s.dynmode, |ui| {
+                    ui.label(crate::tl!("Second and next points:"));
+                    ui.horizontal(|ui| {
+                        ui.radio_value(&mut s.dynpi_cartesian, false, crate::tl!("Polar (distance < angle)"));
+                        ui.radio_value(&mut s.dynpi_cartesian, true, crate::tl!("Cartesian (x, y)"));
+                    });
+                    ui.horizontal(|ui| {
+                        ui.radio_value(&mut s.dynpi_absolute, false, crate::tl!("Relative"));
+                        ui.radio_value(&mut s.dynpi_absolute, true, crate::tl!("Absolute"));
+                    });
+                    // DYNPROMPT: the prompt and its options (Down Arrow) beside the cursor.
+                    ui.checkbox(&mut s.dynprompt, crate::tl!("Show command prompting near the crosshairs"));
+                });
+            });
+            ui.checkbox(&mut s.orthomode, crate::tl!("Ortho (F8)"));
         });
-        ui.checkbox(&mut s.orthomode, crate::tl!("Ortho (F8)"));
-    });
     // Drawing edits go through the same command as the CLI, including dirty state and undo.
     for (name, before, after) in [("SNAPUNIT", settings.snapunit, snapunit), ("GRIDUNIT", settings.gridunit, gridunit)] {
         if before != after {
@@ -251,9 +276,13 @@ fn units(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
             .unwrap_or([2, 4, 0, 0, 1])
     });
     let (mut apply, mut cancel) = (false, false);
-    egui::Window::new(crate::tl!("Drawing Units")).id(egui::Id::new("Drawing Units")).open(open).resizable(false).collapsible(false).show(
-        ctx,
-        |ui| {
+    egui::Window::new(crate::tl!("Drawing Units"))
+        .id(egui::Id::new("Drawing Units"))
+        .open(open)
+        .resizable(false)
+        .collapsible(false)
+        .centered(ctx, egui::Id::new("Drawing Units"))
+        .show(ctx, |ui| {
             let [lu, lp, au, ap, ins] = &mut v;
             let types = |t: &[(i64, &str)]| t.iter().map(|(k, l)| (*k, crate::i18n::t(l).to_string())).collect::<Vec<_>>();
             egui::Grid::new("units_grid").num_columns(2).spacing(vec2(12.0, 6.0)).show(ui, |ui| {
@@ -293,8 +322,7 @@ fn units(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
                 apply = ui.button(crate::tl!("OK")).clicked();
                 cancel = ui.button(crate::tl!("Cancel")).clicked();
             });
-        },
-    );
+        });
     if apply {
         let [lu, lp, au, ap, ins] = v;
         let _ = app.run("units", json!({ "lunits": lu, "luprec": lp, "aunits": au, "auprec": ap, "insunits": ins }));
@@ -315,6 +343,7 @@ fn about(ctx: &egui::Context, open: &mut bool) {
         .open(open)
         .default_size(vec2(640.0, 420.0))
         .collapsible(false)
+        .centered(ctx, egui::Id::new("About CADCraft"))
         .show(ctx, |ui| {
             let mut tab = ui.data_mut(|d| d.get_temp::<u8>(tab_id)).unwrap_or(0);
             ui.horizontal(|ui| {
@@ -346,9 +375,12 @@ fn about(ctx: &egui::Context, open: &mut bool) {
 
 fn commands(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
     let mut start = None;
-    egui::Window::new(crate::tl!("Command Reference")).id(egui::Id::new("Command Reference")).open(open).default_size(vec2(640.0, 480.0)).show(
-        ctx,
-        |ui| {
+    egui::Window::new(crate::tl!("Command Reference"))
+        .id(egui::Id::new("Command Reference"))
+        .open(open)
+        .default_size(vec2(640.0, 480.0))
+        .centered(ctx, egui::Id::new("Command Reference"))
+        .show(ctx, |ui| {
             let id = ui.id().with("cmdfilter");
             let mut filter = ui.data_mut(|d| d.get_temp::<String>(id)).unwrap_or_default();
             ui.horizontal(|ui| {
@@ -376,8 +408,7 @@ fn commands(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
                     }
                 });
             });
-        },
-    );
+        });
     if let Some(c) = start {
         app.ui.dialog = None;
         app.start(c);
@@ -386,18 +417,23 @@ fn commands(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
 
 fn blocks(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
     let mut pick = None;
-    egui::Window::new(crate::tl!("Blocks")).id(egui::Id::new("Blocks")).open(open).default_size(vec2(320.0, 360.0)).show(ctx, |ui| {
-        let Ok(d) = app.session.doc() else { return };
-        let names: Vec<&String> = d.blocks.keys().filter(|k| !k.starts_with('*')).collect();
-        if names.is_empty() {
-            ui.label(crate::tl!("No blocks defined in this drawing."));
-        }
-        for n in names {
-            if ui.button(n).on_hover_text(crate::tl!("Insert this block")).clicked() {
-                pick = Some(n.clone());
+    egui::Window::new(crate::tl!("Blocks"))
+        .id(egui::Id::new("Blocks"))
+        .open(open)
+        .default_size(vec2(320.0, 360.0))
+        .centered(ctx, egui::Id::new("Blocks"))
+        .show(ctx, |ui| {
+            let Ok(d) = app.session.doc() else { return };
+            let names: Vec<&String> = d.blocks.keys().filter(|k| !k.starts_with('*')).collect();
+            if names.is_empty() {
+                ui.label(crate::tl!("No blocks defined in this drawing."));
             }
-        }
-    });
+            for n in names {
+                if ui.button(n).on_hover_text(crate::tl!("Insert this block")).clicked() {
+                    pick = Some(n.clone());
+                }
+            }
+        });
     if let Some(n) = pick {
         insert_block(app, &n);
     }
@@ -418,7 +454,7 @@ fn laywalk(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
     });
     let mut changed = false;
     let mut close = false;
-    egui::Window::new(crate::tl!("Layer Walk")).id(id).open(open).default_size(vec2(300.0, 420.0)).show(ctx, |ui| {
+    egui::Window::new(crate::tl!("Layer Walk")).id(id).open(open).default_size(vec2(300.0, 420.0)).centered(ctx, id).show(ctx, |ui| {
         ui.label(RichText::new(crate::tl!("Click a layer to show only it; Ctrl or Shift to choose more.")).small());
         ui.separator();
         egui::ScrollArea::vertical().max_height(320.0).auto_shrink([false, true]).show(ui, |ui| {
@@ -486,16 +522,21 @@ fn insert_block(app: &mut CadApp, name: &str) {
 }
 
 fn language(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
-    egui::Window::new(crate::tl!("Interface Language")).id(egui::Id::new("interface_language")).open(open).resizable(false).show(ctx, |ui| {
-        egui::ComboBox::from_id_salt("interface_language_choice").selected_text(app.ui.interface_language.name()).show_ui(ui, |ui| {
-            for preference in crate::i18n::Preference::ALL {
-                if ui.selectable_label(app.ui.interface_language == preference, preference.name()).clicked() {
-                    let _ = app.run("ui.language", serde_json::json!({"lang": preference.code()}));
-                    ui.ctx().request_repaint();
+    egui::Window::new(crate::tl!("Interface Language"))
+        .id(egui::Id::new("interface_language"))
+        .open(open)
+        .resizable(false)
+        .centered(ctx, egui::Id::new("interface_language"))
+        .show(ctx, |ui| {
+            egui::ComboBox::from_id_salt("interface_language_choice").selected_text(app.ui.interface_language.name()).show_ui(ui, |ui| {
+                for preference in crate::i18n::Preference::ALL {
+                    if ui.selectable_label(app.ui.interface_language == preference, preference.name()).clicked() {
+                        let _ = app.run("ui.language", serde_json::json!({"lang": preference.code()}));
+                        ui.ctx().request_repaint();
+                    }
                 }
-            }
+            });
         });
-    });
 }
 
 #[cfg(test)]

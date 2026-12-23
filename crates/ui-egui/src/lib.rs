@@ -128,6 +128,9 @@ pub struct UiState {
     /// Clean screen (CLEANSCREENON, Ctrl+0): what was shown before the ribbon, palettes and tool
     /// bars were hidden; `None` when the screen is not clean.
     pub clean_screen: Option<CleanScreen>,
+    /// Status bar items the user turned off in its Customization menu (the ≡ button at its right
+    /// end), by their English name ("Coordinates", "Grid (F7)", …).
+    pub hidden_status: Vec<String>,
 }
 
 /// What CLEANSCREENON hid, so CLEANSCREENOFF shows it again.
@@ -219,6 +222,7 @@ impl Default for UiState {
             save_version: SaveVersion::default().year().to_string(),
             recent_files: Vec::new(),
             clean_screen: None,
+            hidden_status: Vec::new(),
         }
     }
 }

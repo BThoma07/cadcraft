@@ -282,6 +282,9 @@ fn elided(p: &egui::Painter, text: &str, font: egui::FontId, color: egui::Color3
 
 /// Widest layout tab name before it is cut with "…".
 const LAYOUT_TAB_TEXT: f32 = 150.0;
+/// Room the toggles leave on the left for the Model tab, "+", the coordinates, the space name and
+/// the scale list.
+const STATUS_LEFT_MIN: f32 = 360.0;
 /// Room the layout tabs leave for the coordinates and messages.
 const STATUS_READOUT_MIN: f32 = 150.0;
 
@@ -299,6 +302,29 @@ fn visible_tabs(widths: &[f32], active: Option<usize>, room: f32) -> std::ops::R
         start -= 1;
     }
     start..active + 1
+}
+
+/// The status bar's Customization button and the two readouts its menu can hide, by English name.
+const CUSTOMIZATION: &str = "Customization";
+const COORDINATES: &str = "Coordinates";
+const MODEL_SPACE: &str = "Model Space";
+
+/// An item's name in the Customization menu: the translated name without its function key.
+fn customization_label(name: &str) -> String {
+    let shown = crate::i18n::t(name).to_string();
+    match shown.rfind(" (F") {
+        Some(at) if shown.ends_with(')') => shown.get(..at).unwrap_or(&shown).to_string(),
+        _ => shown,
+    }
+}
+
+/// Turns a status bar item on or off in the Customization menu's list of hidden items.
+fn toggle_status_item(hidden: &mut Vec<String>, name: &str) {
+    if let Some(at) = hidden.iter().position(|h| h == name) {
+        hidden.remove(at);
+    } else if hidden.len() < 64 {
+        hidden.push(name.to_string());
+    }
 }
 
 /// Status bar: layout tabs on the left, coordinates and drafting toggles on the right.
@@ -352,10 +378,22 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             (Icon::GraphicsPerf, true, "graphicsconfig", "Graphics Performance"),
             (Icon::CleanScreen, app.ui.clean_screen.is_some(), "ui.cleanscreen", "Clean Screen"),
         ];
+        // The Customization menu (≡, last on the right) lists every item; the ones turned off
+        // there leave the bar.
+        let all_items: Vec<&str> = [COORDINATES, MODEL_SPACE].into_iter().chain(toggles.iter().map(|(_, _, _, tip)| *tip)).collect();
+        let shown_item = |name: &str| !app.ui.hidden_status.iter().any(|h| h == name);
+        let show_coords = shown_item(COORDINATES);
+        let show_model = shown_item(MODEL_SPACE);
+        let mut toggles: Vec<_> = toggles.into_iter().filter(|(_, _, _, tip)| shown_item(tip)).collect();
         let size = 20.0;
-        let mut rx = r.right() - 8.0 - toggles.len() as f32 * (size + 4.0);
+        // A narrow window keeps the Model tab and the space name: the first toggles give way.
+        let need_left = x + STATUS_LEFT_MIN;
+        while !toggles.is_empty() && r.right() - 8.0 - (toggles.len() + 1) as f32 * (size + 4.0) < need_left {
+            toggles.remove(0);
+        }
+        let mut rx = r.right() - 8.0 - (toggles.len() + 1) as f32 * (size + 4.0);
         // Coordinates.
-        let coord = app.canvas.cursor.map(|c| {
+        let coord = app.canvas.cursor.filter(|_| show_coords).map(|c| {
             let (lu, lp) = app.session.doc().map(|d| (d.header.i64("LUNITS", 2), d.header.i64("LUPREC", 4))).unwrap_or((2, 4));
             format!(
                 "{}, {}, {}",
@@ -383,7 +421,7 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             coord_right = br.left() - 10.0;
             // Scale and lock of the active or selected viewport.
             coord_right = crate::vpscale::status(app, ui, coord_right + 4.0, r.center().y) - 10.0;
-        } else {
+        } else if show_model {
             // Model space shows its name there too, in capitals.
             let g = p.layout_no_wrap(crate::i18n::t("MODEL").to_string(), crate::theme::small(), t.text);
             let at = pos2(coord_right - g.size().x, r.center().y - g.size().y / 2.0);
@@ -530,6 +568,31 @@ pub fn status_bar(app: &mut CadApp, ui: &mut egui::Ui) {
             }
             rx += size + 4.0;
         }
+        // Customization: a check list of the items, kept open while ticking.
+        let mut flip = None;
+        {
+            let br = Rect::from_min_size(pos2(rx, r.center().y - size / 2.0), vec2(size, size));
+            let resp = ui.interact(br, ui.id().with("sb_customize"), Sense::click());
+            if resp.hovered() {
+                p.rect_filled(br, 3.0, t.control_hover.gamma_multiply(0.5));
+            }
+            icons::paint(&p, br.shrink(2.5), Icon::Menu, false);
+            icons::describe_control(ui, &resp, CUSTOMIZATION, None, false);
+            let resp = resp.on_hover_text(crate::i18n::t(CUSTOMIZATION));
+            egui::Popup::from_toggle_button_response(&resp).width(220.0).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+                egui::ScrollArea::vertical().max_height(480.0).show(ui, |ui| {
+                    for name in &all_items {
+                        let mut on = !app.ui.hidden_status.iter().any(|h| h == name);
+                        if ui.checkbox(&mut on, customization_label(name)).changed() {
+                            flip = Some((*name).to_string());
+                        }
+                    }
+                });
+            });
+        }
+        if let Some(name) = flip {
+            toggle_status_item(&mut app.ui.hidden_status, &name);
+        }
         // Object isolation opens its menu above the button.
         if let Some(resp) = &isolate_button {
             egui::Popup::from_toggle_button_response(resp).width(200.0).close_behavior(egui::PopupCloseBehavior::CloseOnClick).show(|ui| {
@@ -647,6 +710,24 @@ mod tests {
         // A short title is centred; one too wide for that starts after the lights.
         assert_eq!(title_left(100.0, 1000.0, 200.0), 500.0);
         assert_eq!(title_left(100.0, 900.0, 800.0), 100.0 + MAC_CONTENT_LEFT);
+    }
+
+    #[test]
+    fn customization_menu_hides_and_shows_status_items() {
+        let mut hidden = Vec::new();
+        toggle_status_item(&mut hidden, COORDINATES);
+        toggle_status_item(&mut hidden, "Grid (F7)");
+        assert_eq!(hidden, vec![COORDINATES.to_string(), "Grid (F7)".to_string()]);
+        toggle_status_item(&mut hidden, COORDINATES);
+        assert_eq!(hidden, vec!["Grid (F7)".to_string()]);
+        // A hostile saved list cannot grow without bound.
+        for i in 0..200 {
+            toggle_status_item(&mut hidden, &format!("x{i}"));
+        }
+        assert!(hidden.len() <= 64);
+        // The function key is left out of the menu's names.
+        assert!(!customization_label("Grid (F7)").contains("(F7)"));
+        assert_eq!(customization_label("Isometric Drafting"), crate::i18n::t("Isometric Drafting").to_string());
     }
 
     #[test]

@@ -5,6 +5,7 @@
 //! the command. The dialogs read the drawing and change it only through the same commands
 //! (`app.run`), so every change is undoable and scriptable.
 
+use crate::dialogs::Centered;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use egui::{RichText, Sense, Stroke, vec2};
@@ -87,7 +88,7 @@ fn set_temp<T: Clone + Send + Sync + 'static>(ctx: &egui::Context, id: &str, v: 
 }
 
 fn no_drawing(ctx: &egui::Context, title: &str, open: &mut bool) {
-    egui::Window::new(title).open(open).collapsible(false).resizable(false).show(ctx, |ui| {
+    egui::Window::new(title).open(open).collapsible(false).resizable(false).centered(ctx, egui::Id::new(title)).show(ctx, |ui| {
         ui.label("Open a drawing first.");
     });
 }
@@ -113,71 +114,76 @@ fn linetype(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) -> Action {
     let library: Vec<String> = cadcraft_doc::library::standard_linetypes().into_iter().map(|l| l.name).filter(|n| d.linetype(n).is_none()).collect();
     let mut sel = temp::<String>(ctx, "ltmgr_sel").filter(|s| rows.iter().any(|r| r.0.eq_ignore_ascii_case(s))).unwrap_or_else(|| current.clone());
     let mut action = None;
-    egui::Window::new("Linetype Manager").open(open).default_size(vec2(520.0, 360.0)).resizable(true).show(ctx, |ui| {
-        ui.horizontal(|ui| {
-            egui::ComboBox::from_id_salt("ltmgr_load").selected_text("Load...").width(110.0).show_ui(ui, |ui| {
-                if library.is_empty() {
-                    ui.label("Every library linetype is loaded.");
-                } else if ui.selectable_label(false, "All").clicked() {
-                    action = Some(("linetype", json!({ "load": "*" })));
-                }
-                for n in &library {
-                    if ui.selectable_label(false, n).clicked() {
-                        action = Some(("linetype", json!({ "load": n })));
+    egui::Window::new("Linetype Manager")
+        .open(open)
+        .default_size(vec2(520.0, 360.0))
+        .resizable(true)
+        .centered(ctx, egui::Id::new("Linetype Manager"))
+        .show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                egui::ComboBox::from_id_salt("ltmgr_load").selected_text("Load...").width(110.0).show_ui(ui, |ui| {
+                    if library.is_empty() {
+                        ui.label("Every library linetype is loaded.");
+                    } else if ui.selectable_label(false, "All").clicked() {
+                        action = Some(("linetype", json!({ "load": "*" })));
                     }
-                }
-                // The user's own .lin file (where the host has a file picker).
-                if let Some(pick) = app.services.pick_open.as_ref() {
-                    ui.separator();
-                    if ui.selectable_label(false, "From File...").clicked()
-                        && let Some(path) = pick()
-                    {
-                        action = Some(("linetype", json!({ "load": "*", "file": path })));
+                    for n in &library {
+                        if ui.selectable_label(false, n).clicked() {
+                            action = Some(("linetype", json!({ "load": n })));
+                        }
                     }
+                    // The user's own .lin file (where the host has a file picker).
+                    if let Some(pick) = app.services.pick_open.as_ref() {
+                        ui.separator();
+                        if ui.selectable_label(false, "From File...").clicked()
+                            && let Some(path) = pick()
+                        {
+                            action = Some(("linetype", json!({ "load": "*", "file": path })));
+                        }
+                    }
+                });
+                let is_current = sel.eq_ignore_ascii_case(&current);
+                if ui.add_enabled(!is_current, egui::Button::new("Current")).on_hover_text("Draw new objects with the selected linetype").clicked() {
+                    action = Some(("linetype", json!({ "current": sel })));
                 }
             });
-            let is_current = sel.eq_ignore_ascii_case(&current);
-            if ui.add_enabled(!is_current, egui::Button::new("Current")).on_hover_text("Draw new objects with the selected linetype").clicked() {
-                action = Some(("linetype", json!({ "current": sel })));
-            }
-        });
-        ui.label(RichText::new(format!("Current linetype: {current}")).color(t.text_dim));
-        ui.separator();
-        egui::ScrollArea::vertical().max_height(240.0).auto_shrink([false, true]).show(ui, |ui| {
-            egui::Grid::new("ltmgr_grid").striped(true).num_columns(3).spacing(vec2(16.0, 4.0)).show(ui, |ui| {
-                for h in ["Linetype", "Appearance", "Description"] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
-                for (name, desc, pattern) in &rows {
-                    let mut label = RichText::new(name);
-                    if name.eq_ignore_ascii_case(&current) {
-                        label = label.strong();
+            ui.label(RichText::new(format!("Current linetype: {current}")).color(t.text_dim));
+            ui.separator();
+            egui::ScrollArea::vertical().max_height(240.0).auto_shrink([false, true]).show(ui, |ui| {
+                egui::Grid::new("ltmgr_grid").striped(true).num_columns(3).spacing(vec2(16.0, 4.0)).show(ui, |ui| {
+                    for h in ["Linetype", "Appearance", "Description"] {
+                        ui.label(RichText::new(h).strong());
                     }
-                    let r = ui.selectable_label(sel.eq_ignore_ascii_case(name), label);
-                    if r.clicked() {
-                        sel = name.clone();
-                    }
-                    if r.double_clicked() {
-                        action = Some(("linetype", json!({ "current": name })));
-                    }
-                    let (rect, _) = ui.allocate_exact_size(vec2(120.0, 14.0), Sense::hover());
-                    if !matches!(name.as_str(), "ByLayer" | "ByBlock") {
-                        draw_pattern(ui.painter(), rect, pattern, Stroke::new(1.5, t.text));
-                    }
-                    ui.label(RichText::new(desc).color(t.text_dim));
                     ui.end_row();
+                    for (name, desc, pattern) in &rows {
+                        let mut label = RichText::new(name);
+                        if name.eq_ignore_ascii_case(&current) {
+                            label = label.strong();
+                        }
+                        let r = ui.selectable_label(sel.eq_ignore_ascii_case(name), label);
+                        if r.clicked() {
+                            sel = name.clone();
+                        }
+                        if r.double_clicked() {
+                            action = Some(("linetype", json!({ "current": name })));
+                        }
+                        let (rect, _) = ui.allocate_exact_size(vec2(120.0, 14.0), Sense::hover());
+                        if !matches!(name.as_str(), "ByLayer" | "ByBlock") {
+                            draw_pattern(ui.painter(), rect, pattern, Stroke::new(1.5, t.text));
+                        }
+                        ui.label(RichText::new(desc).color(t.text_dim));
+                        ui.end_row();
+                    }
+                });
+            });
+            ui.separator();
+            ui.horizontal(|ui| {
+                ui.label("Global scale factor");
+                if let Some(v) = num_field(ui, "ltmgr_scale", ltscale).filter(|v| *v > 0.0) {
+                    action = Some(("ltscale", json!({ "scale": v })));
                 }
             });
         });
-        ui.separator();
-        ui.horizontal(|ui| {
-            ui.label("Global scale factor");
-            if let Some(v) = num_field(ui, "ltmgr_scale", ltscale).filter(|v| *v > 0.0) {
-                action = Some(("ltscale", json!({ "scale": v })));
-            }
-        });
-    });
     set_temp(ctx, "ltmgr_sel", sel);
     action
 }
@@ -252,7 +258,7 @@ fn point_style(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) -> Action
     let size = if pdsize == 0.0 { 5.0 } else { pdsize.abs() };
     let set = |m: i64, size: f64, rel: bool| Some(("ddptype", json!({ "pdmode": m, "pdsize": if rel { -size } else { size } })));
     let mut action = None;
-    egui::Window::new("Point Style").open(open).collapsible(false).resizable(false).show(ctx, |ui| {
+    egui::Window::new("Point Style").open(open).collapsible(false).resizable(false).centered(ctx, egui::Id::new("Point Style")).show(ctx, |ui| {
         egui::Grid::new("ptype_grid").spacing(vec2(6.0, 6.0)).show(ui, |ui| {
             for (i, v) in PDMODES.iter().enumerate() {
                 let (rect, r) = ui.allocate_exact_size(vec2(44.0, 36.0), Sense::click());
@@ -394,7 +400,7 @@ fn style_manager(ctx: &egui::Context, open: &mut bool, title: &str, cmd: &'stati
     let mut sel = temp::<String>(ctx, &sel_key).filter(|s| styles.iter().any(|x| x.name == *s)).unwrap_or_else(|| current.to_string());
     let mut new_name = temp::<String>(ctx, &new_key).unwrap_or_default();
     let mut action = None;
-    egui::Window::new(title).open(open).default_size(vec2(520.0, 280.0)).resizable(true).show(ctx, |ui| {
+    egui::Window::new(title).open(open).default_size(vec2(520.0, 280.0)).resizable(true).centered(ctx, egui::Id::new(title)).show(ctx, |ui| {
         ui.label(RichText::new(format!("Current style: {current}")).color(t.text_dim));
         ui.separator();
         ui.columns(2, |cols| {
@@ -482,34 +488,39 @@ fn page_setup(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) -> Action 
         .unwrap_or_default();
     let mut action = None;
     let choices = PageChoices::new(ctx, d);
-    egui::Window::new("Page Setup Manager").open(open).default_size(vec2(560.0, 300.0)).resizable(true).show(ctx, |ui| {
-        if layouts.is_empty() {
-            ui.label("This drawing has no layouts.");
-            return;
-        }
-        ui.columns(2, |cols| {
-            let [left, right] = cols else { return };
-            left.label(RichText::new("Layouts").strong());
-            egui::ScrollArea::vertical().id_salt("pagesetup_list").max_height(200.0).auto_shrink([false, true]).show(left, |ui| {
-                for (_, name, _) in &layouts {
-                    if ui.selectable_label(*name == sel, name).clicked() {
-                        sel = name.clone();
+    egui::Window::new("Page Setup Manager")
+        .open(open)
+        .default_size(vec2(560.0, 300.0))
+        .resizable(true)
+        .centered(ctx, egui::Id::new("Page Setup Manager"))
+        .show(ctx, |ui| {
+            if layouts.is_empty() {
+                ui.label("This drawing has no layouts.");
+                return;
+            }
+            ui.columns(2, |cols| {
+                let [left, right] = cols else { return };
+                left.label(RichText::new("Layouts").strong());
+                egui::ScrollArea::vertical().id_salt("pagesetup_list").max_height(200.0).auto_shrink([false, true]).show(left, |ui| {
+                    for (_, name, _) in &layouts {
+                        if ui.selectable_label(*name == sel, name).clicked() {
+                            sel = name.clone();
+                        }
                     }
-                }
+                });
+                let Some((_, name, page)) = layouts.iter().find(|l| l.1 == sel) else { return };
+                right.label(RichText::new(format!("Page setup of {name}")).strong());
+                // Layout plotting always prints the whole sheet, so only that area is offered.
+                let rows = PageRows { areas: &["layout"], scale: true, center: true };
+                egui::Grid::new("pagesetup_grid").num_columns(2).spacing(vec2(10.0, 6.0)).show(right, |ui| {
+                    if let Some((k, v)) = page_rows(ui, egui::Id::new(("pagesetup", name)), page, &rows, &choices, None) {
+                        action = Some(("pagesetup", json!({ "layout": name, k: v })));
+                    }
+                });
+                let (w, h) = if page.landscape { (page.height_mm, page.width_mm) } else { (page.width_mm, page.height_mm) };
+                right.label(RichText::new(format!("{w:.1} × {h:.1} mm")).color(t.text_dim));
             });
-            let Some((_, name, page)) = layouts.iter().find(|l| l.1 == sel) else { return };
-            right.label(RichText::new(format!("Page setup of {name}")).strong());
-            // Layout plotting always prints the whole sheet, so only that area is offered.
-            let rows = PageRows { areas: &["layout"], scale: true, center: true };
-            egui::Grid::new("pagesetup_grid").num_columns(2).spacing(vec2(10.0, 6.0)).show(right, |ui| {
-                if let Some((k, v)) = page_rows(ui, egui::Id::new(("pagesetup", name)), page, &rows, &choices, None) {
-                    action = Some(("pagesetup", json!({ "layout": name, k: v })));
-                }
-            });
-            let (w, h) = if page.landscape { (page.height_mm, page.width_mm) } else { (page.width_mm, page.height_mm) };
-            right.label(RichText::new(format!("{w:.1} × {h:.1} mm")).color(t.text_dim));
         });
-    });
     set_temp(ctx, "pagesetup_sel", sel);
     action
 }
@@ -1085,57 +1096,60 @@ fn constraint_settings(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) -
     let types = cadcraft_doc::ParametricSettings::default().auto_types;
     let mut action = None;
     let set = |k: &str, v: Value| Some(("constraintsettings", json!({ k: v })));
-    egui::Window::new("Constraint Settings").open(open).collapsible(false).resizable(false).show(ctx, |ui| {
-        ui.heading("Geometric");
-        let mut infer = s.infer;
-        if ui.checkbox(&mut infer, "Infer geometric constraints").changed() {
-            action = set("infer", json!(infer));
-        }
-        let mut bars = s.bars_visible;
-        if ui.checkbox(&mut bars, "Show constraint bars").changed() {
-            action = set("barsVisible", json!(bars));
-        }
-        ui.horizontal(|ui| {
-            ui.label("Constraint bar transparency (%)");
-            if let Some(v) = num_field(ui, "csettings_transp", f64::from(s.bar_transparency)) {
-                action = set("barTransparency", json!(v));
+    egui::Window::new("Constraint Settings").open(open).collapsible(false).resizable(false).centered(ctx, egui::Id::new("Constraint Settings")).show(
+        ctx,
+        |ui| {
+            ui.heading("Geometric");
+            let mut infer = s.infer;
+            if ui.checkbox(&mut infer, "Infer geometric constraints").changed() {
+                action = set("infer", json!(infer));
             }
-        });
-        ui.separator();
-        ui.heading("Dimensional");
-        let mut dims = s.dims_visible;
-        if ui.checkbox(&mut dims, "Show dynamic constraints").changed() {
-            action = set("dimsVisible", json!(dims));
-        }
-        ui.separator();
-        ui.heading("AutoConstrain");
-        ui.label(RichText::new("Constraint types AUTOCONSTRAIN applies").color(t.text_dim));
-        egui::Grid::new("csettings_types").num_columns(3).show(ui, |ui| {
-            for (i, ty) in types.iter().enumerate() {
-                let mut on = s.auto_types.iter().any(|a| a.eq_ignore_ascii_case(ty));
-                if ui.checkbox(&mut on, ty.as_str()).changed() {
-                    let list: Vec<&String> =
-                        types.iter().filter(|x| if *x == ty { on } else { s.auto_types.iter().any(|a| a.eq_ignore_ascii_case(x)) }).collect();
-                    action = set("autoTypes", json!(list));
+            let mut bars = s.bars_visible;
+            if ui.checkbox(&mut bars, "Show constraint bars").changed() {
+                action = set("barsVisible", json!(bars));
+            }
+            ui.horizontal(|ui| {
+                ui.label("Constraint bar transparency (%)");
+                if let Some(v) = num_field(ui, "csettings_transp", f64::from(s.bar_transparency)) {
+                    action = set("barTransparency", json!(v));
                 }
-                if i % 3 == 2 {
-                    ui.end_row();
+            });
+            ui.separator();
+            ui.heading("Dimensional");
+            let mut dims = s.dims_visible;
+            if ui.checkbox(&mut dims, "Show dynamic constraints").changed() {
+                action = set("dimsVisible", json!(dims));
+            }
+            ui.separator();
+            ui.heading("AutoConstrain");
+            ui.label(RichText::new("Constraint types AUTOCONSTRAIN applies").color(t.text_dim));
+            egui::Grid::new("csettings_types").num_columns(3).show(ui, |ui| {
+                for (i, ty) in types.iter().enumerate() {
+                    let mut on = s.auto_types.iter().any(|a| a.eq_ignore_ascii_case(ty));
+                    if ui.checkbox(&mut on, ty.as_str()).changed() {
+                        let list: Vec<&String> =
+                            types.iter().filter(|x| if *x == ty { on } else { s.auto_types.iter().any(|a| a.eq_ignore_ascii_case(x)) }).collect();
+                        action = set("autoTypes", json!(list));
+                    }
+                    if i % 3 == 2 {
+                        ui.end_row();
+                    }
                 }
-            }
-        });
-        egui::Grid::new("csettings_tol").num_columns(2).show(ui, |ui| {
-            ui.label("Distance tolerance");
-            if let Some(v) = num_field(ui, "csettings_dist", s.distance_tolerance) {
-                action = set("distanceTolerance", json!(v));
-            }
-            ui.end_row();
-            ui.label("Angle tolerance (degrees)");
-            if let Some(v) = num_field(ui, "csettings_angle", s.angle_tolerance) {
-                action = set("angleTolerance", json!(v));
-            }
-            ui.end_row();
-        });
-    });
+            });
+            egui::Grid::new("csettings_tol").num_columns(2).show(ui, |ui| {
+                ui.label("Distance tolerance");
+                if let Some(v) = num_field(ui, "csettings_dist", s.distance_tolerance) {
+                    action = set("distanceTolerance", json!(v));
+                }
+                ui.end_row();
+                ui.label("Angle tolerance (degrees)");
+                if let Some(v) = num_field(ui, "csettings_angle", s.angle_tolerance) {
+                    action = set("angleTolerance", json!(v));
+                }
+                ui.end_row();
+            });
+        },
+    );
     action
 }
 

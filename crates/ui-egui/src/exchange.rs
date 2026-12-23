@@ -2,6 +2,7 @@
 //! three ask for a file, PREVIEW shows the plot in a window. Calls with parameters (scripts, the
 //! control channel, MCP) never get here and never open a dialog: they run the engine commands.
 
+use crate::dialogs::Centered;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use egui::TextureHandle;
@@ -113,7 +114,7 @@ pub fn dialog(app: &mut CadApp, ctx: &egui::Context, open: &mut bool) {
         }
     };
     let (mut close, mut print) = (false, false);
-    egui::Window::new("Plot Preview").open(open).collapsible(false).resizable(false).show(ctx, |ui| {
+    egui::Window::new("Plot Preview").open(open).collapsible(false).resizable(false).centered(ctx, egui::Id::new("Plot Preview")).show(ctx, |ui| {
         match &preview.shown {
             Ok((tex, info)) => {
                 ui.label(info);

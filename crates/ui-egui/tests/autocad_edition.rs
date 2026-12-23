@@ -231,3 +231,22 @@ fn esplora_layer() {
     assert!(h.state().ui.dialog.is_none(), "Close closes the dialog");
     assert!(shown(&h, "Muri") && shown(&h, "0"), "the layers are back as they were");
 }
+
+/// The ≡ button at the right end of the status bar (Personalizzazione) lists the items with a
+/// tick each; taking the tick off Coordinate hides the coordinates, ticking it again shows them.
+#[test]
+fn personalizzazione_barra_di_stato() {
+    let mut h = harness("home");
+    h.query_all_by_label("Personalizzazione").last().expect("the Customization button").click();
+    h.run_steps(3);
+    if let Ok(dir) = std::env::var("CRAFT_UI_VISUAL_DIR") {
+        std::fs::create_dir_all(&dir).unwrap();
+        h.render().unwrap().save(format!("{dir}/autocad-it-personalizzazione.png")).unwrap();
+    }
+    h.query_all_by_label("Coordinate").last().expect("Coordinate in the menu").click();
+    h.run_steps(3);
+    assert_eq!(h.state().ui.hidden_status, vec!["Coordinates".to_string()]);
+    h.query_all_by_label("Coordinate").last().expect("Coordinate still in the open menu").click();
+    h.run_steps(3);
+    assert!(h.state().ui.hidden_status.is_empty(), "ticked again, the coordinates come back");
+}
